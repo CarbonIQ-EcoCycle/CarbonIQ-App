@@ -415,7 +415,7 @@ export default function GlobalCoordinateEngine() {
               }}
               className="rounded-full border px-3 py-1 text-xs font-semibold transition"
             >
-              {p.label} Â· {p.region}
+              {p.label} · {p.region}
             </button>
           ))}
         </div>
@@ -649,9 +649,9 @@ export default function GlobalCoordinateEngine() {
                     style={{ color: "var(--ciq-accent, #b45309)" }}
                     className="font-semibold underline"
                   >
-                    {item.label} â†—
+                    {item.label} ↗
                   </a>{" "}
-                  <span style={{ color: "var(--ciq-muted, #57534e)" }}>â€” {item.detail}</span>
+                  <span style={{ color: "var(--ciq-muted, #57534e)" }}>— {item.detail}</span>
                 </div>
               ))}
             </div>
