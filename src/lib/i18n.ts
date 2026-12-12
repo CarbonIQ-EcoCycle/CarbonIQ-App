@@ -1,4 +1,6 @@
 "use client";
+import CarbonIQThemeBridge from "../components/CarbonIQThemeBridge";
+import CarbonIQFallbackTranslator from "../components/CarbonIQFallbackTranslator";
 
 import { useCallback, useEffect, useState } from "react";
 
@@ -1748,7 +1750,7 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const value = useI18nStandalone();
-  return React.createElement(I18nContext.Provider, { value }, children);
+  return React.createElement(I18nContext.Provider, { value }, React.createElement(CarbonIQThemeBridge), React.createElement(CarbonIQFallbackTranslator), children);
 }
 
 function useI18nStandalone(): I18nContextValue {

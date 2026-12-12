@@ -58,7 +58,7 @@ export default function CarbonIQThemeToggle() {
   const label = mode === "dark" ? t.themeSwitchLight : t.themeSwitchDark;
 
   return (
-    <button
+    <button data-ciq-theme-toggle="true"
       type="button"
       onClick={toggle}
       className="ciq-inline-btn ciq-theme-toggle-btn"
