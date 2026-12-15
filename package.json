@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/inject-csp.mjs",
+    "build": "next build",
     "start": "next start",
     "keys:gen": "node scripts/generate-keys.mjs",
     "test:pqc": "node scripts/self-test-pqc.mjs",
@@ -15,6 +15,8 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@noble/post-quantum": "^0.7.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^1.92.0",
     "maplibre-gl": "^5.24.1",
     "next": "15.5.29",
     "react": "19.2.7",
