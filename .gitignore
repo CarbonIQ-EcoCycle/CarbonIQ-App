@@ -22,3 +22,6 @@ secrets/batches/
 Raudas_Beauty_Home_*.mp4
 raudas_*_build/
 tsconfig.tsbuildinfo
+
+.env.local
+setup_v2_branch.ps1
