@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SyncStrip from "@/components/SyncStrip";
 import BottomNav, { DesktopNavLinks } from "@/components/BottomNav";
-import { AsankaBrandMark, AsankaTrimBar } from "@/components/CraftIcons";
+import { AsankaBrandMark, AsankaTrimBar, EcoCycleMark } from "@/components/CraftIcons";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -39,9 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-[#FAF6EF] text-[#1E1612] dark:bg-[#15100D] dark:text-[#F7EFE6] antialiased">
         <div className="min-h-screen flex flex-col">
           <header className="sticky top-0 z-30 bg-[#241914] text-[#FAF6EF] shadow-sm">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2.5">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-5 min-w-0">
+                <div className="flex items-center gap-2.5 shrink-0">
                   <AsankaBrandMark className="h-9 w-9 shrink-0" />
                   <div>
                     <h1 className="font-display text-lg font-bold tracking-tight leading-none">
@@ -54,9 +54,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
                 <DesktopNavLinks />
               </div>
-              <span className="rounded-full bg-[#2A5C49] border border-[#4E9477]/40 px-3 py-1 text-[11px] font-semibold text-[#F4FAF7] whitespace-nowrap">
-                EPA EPS Ban &middot; Jan 1, 2027
-              </span>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="hidden lg:inline-flex items-center rounded-full bg-[#2A5C49] border border-[#4E9477]/40 px-3 py-1 text-[11px] font-semibold text-[#F4FAF7] whitespace-nowrap">
+                  EPA EPS Ban &middot; Jan 1, 2027
+                </span>
+
+                <a
+                  href="https://eco-cycle-app-iota.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Switch to EcoCycle Field OS (Recycling, Weighbridge & CBAM)"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#193B33] hover:bg-[#225045] border border-[#4E9477]/60 pl-1.5 pr-3 py-1 text-[11px] font-bold text-[#FAF6EF] whitespace-nowrap transition shadow-xs"
+                >
+                  <EcoCycleMark className="h-5 w-5 shrink-0" />
+                  <span>EcoCycle</span>
+                  <span className="text-[#AEEDCB]" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
             <AsankaTrimBar />
           </header>

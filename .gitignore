@@ -36,3 +36,5 @@ add_onboarding_and_accept.ps1
 apply_artisanal_theme.ps1
 
 fix_matches_ecocycle.ps1
+
+move_ecocycle_to_header.ps1

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/offlineQueue";
 import {
   CsvManifestIcon,
-  EcoCycleMark,
   EmptySealArt,
   PodChatIcon,
   PotterSealIcon,
@@ -228,38 +227,15 @@ export default function MatchesPage() {
         </div>
       )}
 
-      {/* Matched Action Row: EPA CSV Export + Branded EcoCycle Sister-App Card */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+      <div className="flex justify-center">
         <button
           onClick={exportCsv}
           disabled={matches.length === 0}
-          className="md:col-span-5 flex items-center justify-center gap-2 rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] px-4 py-3.5 text-xs font-bold disabled:opacity-50 hover:border-[#A64226]/50 transition"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] px-5 py-3 text-xs font-bold disabled:opacity-50 hover:border-[#A64226]/50 transition"
         >
           <CsvManifestIcon className="h-4 w-4 text-[#A64226] shrink-0" />
           <span>Export Verified EPA / Transition CSV</span>
         </button>
-
-        <a
-          href="https://eco-cycle-app-iota.vercel.app/scan"
-          target="_blank"
-          rel="noreferrer"
-          className="md:col-span-7 flex items-center justify-between gap-3 rounded-2xl bg-[#193B33] hover:bg-[#132E27] border border-[#306D52] px-4 py-3 text-white transition shadow-xs"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <EcoCycleMark className="h-9 w-9 shrink-0" />
-            <div className="min-w-0">
-              <div className="font-display text-sm font-bold text-[#FAF6EF] leading-tight">
-                EcoCycle Recovery Hub
-              </div>
-              <div className="text-[11px] text-[#AEEDCB] truncate">
-                List rinsed PET bottles, rigid tubs &amp; sorted recyclables for pickup
-              </div>
-            </div>
-          </div>
-          <span className="shrink-0 rounded-lg bg-[#306D52] px-3 py-1.5 text-[11px] font-bold text-white whitespace-nowrap">
-            Open EcoCycle &rarr;
-          </span>
-        </a>
       </div>
 
       <p className="text-[11px] text-[#66564C] dark:text-[#B3A193] text-center flex items-center justify-center gap-1.5">
@@ -269,7 +245,6 @@ export default function MatchesPage() {
         </span>
       </p>
 
-      {/* Delivery & Weighed Backhaul Modal */}
       {loggingMatch && (
         <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
           <form
