@@ -96,12 +96,12 @@ export default function MatchesPage() {
     setSavingDelivery(false);
     if (error) {
       setStatusMsg(
-        `Could not update match (${error.message}). Make sure 002_onboarding_and_accept.sql was run in Supabase.`
+        "Could not save delivery log right now. Please try again."
       );
       return;
     }
     setLoggingMatch(null);
-    setStatusMsg("Verified delivery & weighed backhaul recorded in Supabase.");
+    setStatusMsg("Delivery and weighed backhaul recorded.");
     setReloadTick((t) => t + 1);
   }
 
@@ -156,7 +156,7 @@ export default function MatchesPage() {
 
       {loading ? (
         <div className="rounded-2xl border border-[#E5D8C7] bg-[#FFFDF9] dark:bg-[#211813] p-6 text-xs text-[#66564C]">
-          Loading verified matches from Supabase...
+          Loading confirmed matches...
         </div>
       ) : matches.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#D8C5B0] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-8 text-center space-y-2.5">

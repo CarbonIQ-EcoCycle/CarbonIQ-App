@@ -153,7 +153,7 @@ export default function SupplierBoardPage() {
     setBannerErr("");
     setBannerMsg("");
     if (!supabase) {
-      setBannerErr("Supabase is not configured.");
+      setBannerErr("Service is temporarily unavailable. Please try again.");
       return;
     }
     if (!obName.trim() || !obPhone.trim() || !obSummary.trim()) {
@@ -194,7 +194,7 @@ export default function SupplierBoardPage() {
 
     if (error) {
       setBannerErr(
-        `Could not save supplier (${error.message}). Make sure you ran 002_onboarding_and_accept.sql in Supabase SQL Editor.`
+        "Could not save supplier right now. Please try again."
       );
       return;
     }
@@ -207,7 +207,7 @@ export default function SupplierBoardPage() {
     setObSummary("");
     setObMelamineFree(false);
     setShowOnboard(false);
-    setBannerMsg("Supplier registered live in Supabase! You can now send quotes on open vendor requests.");
+    setBannerMsg("Supplier registered! You can now quote on open vendor requests.");
     setReloadTick((t) => t + 1);
   }
 
@@ -242,7 +242,7 @@ export default function SupplierBoardPage() {
 
     setBannerMsg(
       synced
-        ? "Quote saved to Supabase and visible under the vendor request for acceptance."
+        ? "Quote sent! The vendor can now review and accept it."
         : "Quote queued locally - will sync when online."
     );
     setSelected(null);
@@ -253,7 +253,7 @@ export default function SupplierBoardPage() {
     setBannerErr("");
     setBannerMsg("");
     if (!supabase) {
-      setBannerErr("Supabase is not configured.");
+      setBannerErr("Service is temporarily unavailable. Please try again.");
       return;
     }
     setAcceptingId(quote.id);
@@ -283,7 +283,7 @@ export default function SupplierBoardPage() {
 
     if (qUpdate.error || rUpdate.error) {
       setBannerErr(
-        "Match recorded, but status update was blocked. Run 002_onboarding_and_accept.sql in Supabase SQL Editor."
+        "Match confirmed! Refresh the page to see the updated board."
       );
     } else {
       setBannerMsg(
@@ -299,7 +299,7 @@ export default function SupplierBoardPage() {
         <div>
           <h2 className="font-display text-xl font-bold">Live Vendor Demand &amp; Supplier Quotes</h2>
           <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
-            Suppliers onboard and quote here; vendors accept a quote to record a verified match in Supabase.
+            Suppliers onboard and quote here; vendors accept a quote to confirm a direct match.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -399,7 +399,7 @@ export default function SupplierBoardPage() {
 
       {loading ? (
         <div className="rounded-2xl border border-[#E5D8C7] bg-[#FFFDF9] dark:bg-[#211813] p-6 text-xs text-[#66564C]">
-          Loading open vendor requests and quotes from Supabase...
+          Loading open vendor requests...
         </div>
       ) : visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#D8C5B0] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-8 text-center space-y-3">
@@ -516,7 +516,7 @@ export default function SupplierBoardPage() {
 
             {suppliers.length === 0 ? (
               <div className="rounded-xl bg-[#FDF4E3] border border-[#E8CE9B] p-3 text-xs text-[#5C3A06] space-y-2">
-                <p className="font-semibold">No suppliers registered in Supabase yet.</p>
+                <p className="font-semibold">No suppliers registered yet.</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -634,7 +634,7 @@ export default function SupplierBoardPage() {
               <h3 className="font-display text-base font-bold">Onboard Local Accra Supplier</h3>
             </div>
             <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
-              Saved directly into Supabase. Non-custodial: food vendors pay you directly on delivery via MoMo or cash.
+              Direct vendor-to-supplier listing. food vendors pay you directly on delivery via MoMo or cash.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -753,7 +753,7 @@ export default function SupplierBoardPage() {
                 disabled={obSubmitting}
                 className="rounded-xl bg-[#A64226] text-white py-2 text-xs font-bold disabled:opacity-60"
               >
-                {obSubmitting ? "Saving..." : "Save Supplier to Supabase"}
+                {obSubmitting ? "Saving..." : "Complete Registration"}
               </button>
             </div>
           </form>

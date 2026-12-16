@@ -92,7 +92,7 @@ export default function SourcePage() {
             verdict_summary: data.result.verdict_note,
           });
         } else {
-          setStatusMsg(data?.error || "Pack check API returned an error.");
+          setStatusMsg(data?.error || "Could not read this photo. Try a clearer shot in good light.");
         }
       } catch {
         setStatusMsg("Offline - pack check requires internet; request form still works offline.");
@@ -166,7 +166,7 @@ export default function SourcePage() {
     setStatusMsg(
       synced
         ? "Request live on Supplier Board. Nearby vetted suppliers can now quote."
-        : "Saved locally (offline queue) - will auto-sync to Supabase when online."
+        : "Saved locally (offline queue) - will sync automatically when you are back online."
     );
   }
 
@@ -220,7 +220,7 @@ export default function SourcePage() {
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold">Post Weekly Supply Request</h3>
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F3EAE0] dark:bg-[#2E221B] text-[#66564C] dark:text-[#D5C3B3]">
-                Live Database
+                Accra Directory
               </span>
             </div>
 
@@ -404,7 +404,7 @@ export default function SourcePage() {
 
             <label className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#241914] hover:bg-[#38271F] text-[#FAF6EF] py-2.5 text-xs font-semibold cursor-pointer transition">
               <SteamingBowlScanIcon className="h-4 w-4 text-[#E8B256]" />
-              {packChecking ? "Checking with Gemini Vision..." : "Scan or Upload Container Photo"}
+              {packChecking ? "Scanning container..." : "Scan or Upload Container Photo"}
               <input type="file" accept="image/*" capture="environment" onChange={handlePackUpload} className="hidden" />
             </label>
 
@@ -508,7 +508,7 @@ export default function SourcePage() {
               </div>
             ) : filteredSuppliers.length === 0 ? (
               <div className="rounded-xl border border-dashed border-[#D8C5B0] bg-[#FFFDF9] dark:bg-[#211813] p-4 text-xs text-[#66564C] dark:text-[#C4B3A4]">
-                No suppliers registered in this category yet. Use <strong>Register as a local supplier</strong> to onboard directly into Supabase.
+                No suppliers registered in this category yet. Use <strong>Register as a local supplier</strong> to join the Accra supplier directory.
               </div>
             ) : (
               filteredSuppliers.map((s) => (

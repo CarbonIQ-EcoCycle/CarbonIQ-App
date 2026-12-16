@@ -49,7 +49,7 @@ export default function SyncStrip() {
           />
           <span>
             {online ? "Online" : "Offline Ready"} &middot;{" "}
-            {supabase ? "Live Supabase" : "Supabase Not Configured"} &middot;{" "}
+            {supabase ? "Cloud Sync" : "Local Mode"} &middot;{" "}
             <span className="font-mono">
               {queued > 0 ? `${queued} queued` : "All synced"}
             </span>
