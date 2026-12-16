@@ -1,32 +1,64 @@
 import type { Metadata } from "next";
+import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SyncStrip from "@/components/SyncStrip";
 import BottomNav, { DesktopNavLinks } from "@/components/BottomNav";
+import { AsankaBrandMark, AsankaTrimBar } from "@/components/CraftIcons";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-fraunces",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
-  title: "CarbonIQ - Accra Green Food Supply & Craftware",
+  title: "CarbonIQ - Accra Artisanal Green Supply & Craftware",
   description:
-    "Connect Accra food vendors to EPS-free packaging, lead-free artisan craftware, clean briquettes, and sorted waste backhaul.",
+    "Connect Accra food vendors to EPS-free packaging, lead-free Ghanaian clay craftware, clean briquettes, and sorted waste backhaul.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#F4F7F5] text-[#122621] dark:bg-[#0C1B18] dark:text-[#EDF5F2] antialiased">
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#FAF6EF] text-[#1E1612] dark:bg-[#15100D] dark:text-[#F7EFE6] antialiased">
         <div className="min-h-screen flex flex-col">
-          <header className="sticky top-0 z-30 bg-[#193B33] text-white shadow-sm">
+          <header className="sticky top-0 z-30 bg-[#241914] text-[#FAF6EF] shadow-sm">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-6">
-                <div>
-                  <h1 className="text-base sm:text-lg font-bold tracking-tight">CarbonIQ</h1>
-                  <p className="text-[11px] text-[#AEEDCB]">Accra Green Supply &middot; V2V</p>
+                <div className="flex items-center gap-2.5">
+                  <AsankaBrandMark className="h-9 w-9 shrink-0" />
+                  <div>
+                    <h1 className="font-display text-lg font-bold tracking-tight leading-none">
+                      CarbonIQ
+                    </h1>
+                    <p className="text-[11px] text-[#DECBB9] mt-0.5">
+                      Accra Craft &amp; Green Supply &middot; V2V
+                    </p>
+                  </div>
                 </div>
                 <DesktopNavLinks />
               </div>
-              <span className="rounded-full bg-[#306D52] px-3 py-1 text-[11px] font-semibold whitespace-nowrap">
+              <span className="rounded-full bg-[#2A5C49] border border-[#4E9477]/40 px-3 py-1 text-[11px] font-semibold text-[#F4FAF7] whitespace-nowrap">
                 EPA EPS Ban &middot; Jan 1, 2027
               </span>
             </div>
+            <AsankaTrimBar />
           </header>
 
           <SyncStrip />
@@ -37,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <BottomNav />
         </div>
+        <SpeedInsights />
       </body>
     </html>
   );

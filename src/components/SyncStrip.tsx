@@ -36,22 +36,30 @@ export default function SyncStrip() {
     <div
       className={`border-b text-xs font-medium ${
         !online || queued > 0
-          ? "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-900"
-          : "bg-[#EEF6F2] text-[#193B33] border-[#D6E3DC] dark:bg-[#132924] dark:text-[#AEEDCB] dark:border-[#24483F]"
+          ? "bg-[#FDF4E3] text-[#7A4E0B] border-[#E8CE9B] dark:bg-[#2B200E] dark:text-[#F5D08A] dark:border-[#4D3A17]"
+          : "bg-[#F3EAE0] text-[#4C392E] border-[#E5D8C7] dark:bg-[#1D1511] dark:text-[#D5C3B3] dark:border-[#3A2B22]"
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-1.5 flex items-center justify-between">
-        <span>
-          {online ? "Online" : "Offline Ready"} | {supabase ? "Live Supabase" : "Supabase Not Configured"} |{" "}
-          <span className="font-mono">
-            {queued > 0 ? `${queued} queued` : "All synced"}
+        <span className="flex items-center gap-2">
+          <span
+            className={`inline-block h-2 w-2 rounded-full ${
+              !online || queued > 0 ? "bg-[#C68425]" : "bg-[#2A5C49]"
+            }`}
+          />
+          <span>
+            {online ? "Online" : "Offline Ready"} &middot;{" "}
+            {supabase ? "Live Supabase" : "Supabase Not Configured"} &middot;{" "}
+            <span className="font-mono">
+              {queued > 0 ? `${queued} queued` : "All synced"}
+            </span>
           </span>
         </span>
         {queued > 0 && online && (
           <button
             onClick={handleSync}
             disabled={syncing}
-            className="rounded px-2.5 py-0.5 bg-[#306D52] text-white font-semibold"
+            className="rounded-md px-2.5 py-0.5 bg-[#A64226] text-[#FAF6EF] font-semibold"
           >
             {syncing ? "Syncing..." : "Sync Now"}
           </button>

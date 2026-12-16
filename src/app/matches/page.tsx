@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Download, ExternalLink, MessageCircle } from "lucide-react";
 import { supabase } from "@/lib/offlineQueue";
+import { EmptySealArt, PotterSealIcon } from "@/components/CraftIcons";
 import type { MatchRecord } from "@/lib/types";
 
 function pickOne<T>(val: T | T[] | null | undefined): T | null {
@@ -16,7 +17,6 @@ export default function MatchesPage() {
   const [reloadTick, setReloadTick] = useState(0);
   const [statusMsg, setStatusMsg] = useState("");
 
-  // Delivery / weighed impact modal
   const [loggingMatch, setLoggingMatch] = useState<MatchRecord | null>(null);
   const [epsCut, setEpsCut] = useState("0");
   const [backhaulKg, setBackhaulKg] = useState("0");
@@ -129,34 +129,35 @@ export default function MatchesPage() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-        <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-4">
-          <div className="font-mono text-2xl font-bold text-[#306D52] dark:text-[#AEEDCB]">{totalEps}</div>
-          <div className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">Verified EPS Packs Cut</div>
+        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
+          <div className="font-mono text-2xl font-bold text-[#2A5C49] dark:text-[#98DFC2]">{totalEps}</div>
+          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Verified EPS Packs Cut</div>
         </div>
-        <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-4">
-          <div className="font-mono text-2xl font-bold text-[#193B33] dark:text-white">{totalBackhaulKg.toFixed(1)} kg</div>
-          <div className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">Sorted Backhaul Weighed</div>
+        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
+          <div className="font-mono text-2xl font-bold text-[#A64226] dark:text-[#F09A7A]">{totalBackhaulKg.toFixed(1)} kg</div>
+          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Sorted Backhaul Weighed</div>
         </div>
-        <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-4">
-          <div className="font-mono text-2xl font-bold text-[#D48A29]">{totalWorkdays.toFixed(1)}</div>
-          <div className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">Sorter Workdays Logged</div>
+        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
+          <div className="font-mono text-2xl font-bold text-[#C68425] dark:text-[#F5D08A]">{totalWorkdays.toFixed(1)}</div>
+          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Sorter Workdays Logged</div>
         </div>
       </div>
 
       {statusMsg && (
-        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+        <div className="rounded-xl bg-[#EAF3EE] dark:bg-[#19352B] border border-[#C1DFD0] dark:border-[#2B5947] px-4 py-2.5 text-xs font-semibold text-[#1C4032] dark:text-[#C2EBDA]">
           {statusMsg}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-6 text-xs text-[#4A635C]">
+        <div className="rounded-2xl border border-[#E5D8C7] bg-[#FFFDF9] dark:bg-[#211813] p-6 text-xs text-[#66564C]">
           Loading verified matches from Supabase...
         </div>
       ) : matches.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#D6E3DC] bg-white dark:bg-[#132924] p-8 text-center space-y-2">
-          <p className="text-sm font-bold">No confirmed vendor-supplier matches yet</p>
-          <p className="text-xs text-[#4A635C] max-w-md mx-auto">
+        <div className="rounded-2xl border border-dashed border-[#D8C5B0] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-8 text-center space-y-2.5">
+          <EmptySealArt />
+          <p className="font-display text-base font-bold">No confirmed vendor-supplier matches yet</p>
+          <p className="text-xs text-[#66564C] dark:text-[#C4B3A4] max-w-md mx-auto">
             Accept a live quote on Supplier Board to record a match here. All KPI totals stay at 0 until deliveries are confirmed.
           </p>
         </div>
@@ -169,22 +170,22 @@ export default function MatchesPage() {
             return (
               <div
                 key={m.event_uuid}
-                className="rounded-xl border border-[#D6E3DC] dark:border-[#24483F] bg-white dark:bg-[#132924] p-4 space-y-3"
+                className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-bold">{m.supplier_name}</h3>
-                    <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
+                    <h3 className="font-display text-base font-bold">{m.supplier_name}</h3>
+                    <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
                       {m.vendor_name} &middot; {m.item_needed} &middot; {m.weekly_qty} {m.unit_label}
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EEF6F2] text-[#193B33]">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EAF3EE] text-[#1C4032]">
                     {m.status}
                   </span>
                 </div>
 
                 {m.status === "delivered" && (
-                  <div className="text-[11px] font-mono text-[#306D52] dark:text-[#AEEDCB]">
+                  <div className="text-[11px] font-mono text-[#2A5C49] dark:text-[#98DFC2]">
                     Logged: {m.eps_packs_displaced} EPS cut &middot; {m.sorted_backhaul_kg} kg backhaul &middot; {m.sorting_workdays_supported} workdays
                   </div>
                 )}
@@ -195,7 +196,7 @@ export default function MatchesPage() {
                       href={`https://wa.me/${m.supplier_whatsapp}?text=${waText}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-center gap-1.5 rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold"
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#2A5C49] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       WhatsApp (POD)
@@ -209,7 +210,7 @@ export default function MatchesPage() {
                       setBackhaulKg(String(m.sorted_backhaul_kg || 0));
                       setWorkdays(String(m.sorting_workdays_supported || 0));
                     }}
-                    className="flex items-center justify-center gap-1.5 rounded-lg border border-[#306D52] text-[#193B33] dark:text-[#AEEDCB] py-2 text-xs font-bold"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#A64226] text-[#A64226] dark:text-[#F09A7A] py-2 text-xs font-bold hover:bg-[#FAF1EC] dark:hover:bg-[#2F1B15] transition"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {m.status === "delivered" ? "Edit Delivery Log" : "Confirm Delivery"}
@@ -225,9 +226,9 @@ export default function MatchesPage() {
         <button
           onClick={exportCsv}
           disabled={matches.length === 0}
-          className="flex items-center justify-center gap-1.5 rounded-lg border border-[#D6E3DC] bg-white dark:bg-[#132924] py-2.5 text-xs font-bold disabled:opacity-50"
+          className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] py-2.5 text-xs font-bold disabled:opacity-50"
         >
-          <Download className="h-4 w-4" />
+          <Download className="h-4 w-4 text-[#A64226]" />
           Export Verified EPA / Transition CSV
         </button>
 
@@ -235,26 +236,29 @@ export default function MatchesPage() {
           href="https://eco-cycle-app-iota.vercel.app/scan"
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between rounded-lg bg-[#EEF6F2] dark:bg-[#132924] border border-[#D6E3DC] dark:border-[#24483F] px-4 py-2.5 text-xs font-semibold"
+          className="flex items-center justify-between rounded-xl bg-[#F3EAE0] dark:bg-[#211813] border border-[#E5D8C7] dark:border-[#3D2D23] px-4 py-2.5 text-xs font-semibold hover:border-[#A64226]/50 transition"
         >
           <span>Have sorted plastic or scrap? Open EcoCycle</span>
-          <ExternalLink className="h-4 w-4 shrink-0 text-[#306D52]" />
+          <ExternalLink className="h-4 w-4 shrink-0 text-[#A64226]" />
         </a>
       </div>
 
-      <p className="text-[11px] text-[#4A635C] dark:text-[#8FB3A8] text-center">
-        Non-custodial (Ghana Act 987): CarbonIQ never holds deposits or requests MoMo PINs/OTPs. Settlement happens directly on delivery.
+      <p className="text-[11px] text-[#66564C] dark:text-[#B3A193] text-center flex items-center justify-center gap-1.5">
+        <PotterSealIcon className="h-3.5 w-3.5 text-[#2A5C49] shrink-0" />
+        <span>
+          Non-custodial (Ghana Act 987): CarbonIQ never holds deposits or requests MoMo PINs/OTPs. Settlement happens directly on delivery.
+        </span>
       </p>
 
       {/* Delivery & Weighed Backhaul Modal */}
       {loggingMatch && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
           <form
             onSubmit={saveDeliveryLog}
-            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#10221E] p-5 space-y-3 shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#1C1410] p-5 space-y-3 shadow-xl"
           >
-            <h3 className="text-sm font-bold">Confirm Delivery &amp; Real Impact</h3>
-            <p className="text-xs text-[#4A635C]">
+            <h3 className="font-display text-base font-bold">Confirm Delivery &amp; Real Impact</h3>
+            <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
               {loggingMatch.vendor_name} &larr; {loggingMatch.supplier_name} ({loggingMatch.item_needed})
             </p>
 
@@ -265,7 +269,7 @@ export default function MatchesPage() {
                 min="0"
                 value={epsCut}
                 onChange={(e) => setEpsCut(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
               />
             </label>
 
@@ -277,7 +281,7 @@ export default function MatchesPage() {
                 min="0"
                 value={backhaulKg}
                 onChange={(e) => setBackhaulKg(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
               />
             </label>
 
@@ -289,7 +293,7 @@ export default function MatchesPage() {
                 min="0"
                 value={workdays}
                 onChange={(e) => setWorkdays(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
               />
             </label>
 
@@ -297,14 +301,14 @@ export default function MatchesPage() {
               <button
                 type="button"
                 onClick={() => setLoggingMatch(null)}
-                className="rounded-lg border border-[#D6E3DC] py-2 text-xs font-semibold"
+                className="rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] py-2 text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingDelivery}
-                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-60"
+                className="rounded-xl bg-[#A64226] text-white py-2 text-xs font-bold disabled:opacity-60"
               >
                 {savingDelivery ? "Saving..." : "Record Delivery"}
               </button>

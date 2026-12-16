@@ -2,8 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Layers, Plus, Recycle, Store } from "lucide-react";
+import { CheckCircle2, Layers, Plus, Recycle } from "lucide-react";
 import { enqueueOrSend, supabase } from "@/lib/offlineQueue";
+import {
+  AsankaBowlIcon,
+  BriquetteIcon,
+  EcoPackIcon,
+  EmptyBasketArt,
+  MarketStallIcon,
+  PotterSealIcon,
+} from "@/components/CraftIcons";
 import {
   ACCRA_ZONES,
   type Supplier,
@@ -289,13 +297,13 @@ export default function SupplierBoardPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold">Live Vendor Demand &amp; Supplier Quotes</h2>
-          <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
+          <h2 className="font-display text-xl font-bold">Live Vendor Demand &amp; Supplier Quotes</h2>
+          <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
             Suppliers onboard and quote here; vendors accept a quote to record a verified match in Supabase.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#EEF6F2] text-[#193B33]">
+          <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#F3EAE0] dark:bg-[#2F231C] text-[#4C392E] dark:text-[#DECBB9]">
             {suppliers.length} Suppliers &middot; {requests.length} Open
           </span>
           <button
@@ -304,7 +312,7 @@ export default function SupplierBoardPage() {
               setBannerErr("");
               setShowOnboard(true);
             }}
-            className="flex items-center gap-1.5 rounded-lg bg-[#306D52] hover:bg-[#255740] text-white px-3.5 py-2 text-xs font-bold transition"
+            className="flex items-center gap-1.5 rounded-xl bg-[#A64226] hover:bg-[#8A351D] text-[#FAF6EF] px-3.5 py-2 text-xs font-bold transition shadow-xs"
           >
             <Plus className="h-4 w-4" />
             Register Supplier
@@ -313,7 +321,7 @@ export default function SupplierBoardPage() {
       </div>
 
       {bannerMsg && (
-        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-xs text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl bg-[#EAF3EE] dark:bg-[#19352B] border border-[#C1DFD0] dark:border-[#2B5947] px-4 py-3 text-xs text-[#1C4032] dark:text-[#C2EBDA] flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold">{bannerMsg}</span>
           <Link href="/matches" className="underline font-bold">
             Open Matches &amp; Jobs &rarr;
@@ -322,7 +330,7 @@ export default function SupplierBoardPage() {
       )}
 
       {bannerErr && (
-        <div className="rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 px-4 py-3 text-xs text-red-900 dark:text-red-200 font-semibold">
+        <div className="rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 px-4 py-3 text-xs text-red-900 dark:text-red-200 font-semibold">
           {bannerErr}
         </div>
       )}
@@ -330,13 +338,13 @@ export default function SupplierBoardPage() {
       {activePools.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {activePools.map(([zone, total]) => (
-            <div key={zone} className="rounded-xl bg-[#193B33] text-white p-4 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#AEEDCB]">
+            <div key={zone} className="rounded-2xl bg-[#241914] text-[#FAF6EF] p-4 space-y-1 border border-[#3E2C22]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#E8B256]">
                 <Layers className="h-4 w-4" />
                 Live Bulk-Pool &middot; {zone}
               </div>
-              <p className="text-xs">
-                <span className="font-mono font-bold">{total} units/wk</span> pooled from live requests in this zone.
+              <p className="text-xs text-[#E5D5C5]">
+                <span className="font-mono font-bold text-white">{total} units/wk</span> pooled from live requests in this zone.
               </p>
             </div>
           ))}
@@ -344,41 +352,65 @@ export default function SupplierBoardPage() {
       )}
 
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {(
-          [
-            ["all", "All"],
-            ["eco_packaging", "Eco Packs"],
-            ["artisan_craftware", "Craftware"],
-            ["clean_fuel", "Briquettes"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => setFilter(id)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ${
-              filter === id
-                ? "bg-[#306D52] text-white border-[#306D52]"
-                : "bg-white dark:bg-[#132924] border-[#D6E3DC] dark:border-[#24483F]"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+        <button
+          onClick={() => setFilter("all")}
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+            filter === "all"
+              ? "bg-[#A64226] text-[#FAF6EF] border-[#A64226]"
+              : "bg-[#FFFDF9] dark:bg-[#211813] border-[#E5D8C7] dark:border-[#3D2D23]"
+          }`}
+        >
+          All
+        </button>
+        <button
+          onClick={() => setFilter("eco_packaging")}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+            filter === "eco_packaging"
+              ? "bg-[#A64226] text-[#FAF6EF] border-[#A64226]"
+              : "bg-[#FFFDF9] dark:bg-[#211813] border-[#E5D8C7] dark:border-[#3D2D23]"
+          }`}
+        >
+          <EcoPackIcon className="h-3.5 w-3.5" />
+          Eco Packs
+        </button>
+        <button
+          onClick={() => setFilter("artisan_craftware")}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+            filter === "artisan_craftware"
+              ? "bg-[#A64226] text-[#FAF6EF] border-[#A64226]"
+              : "bg-[#FFFDF9] dark:bg-[#211813] border-[#E5D8C7] dark:border-[#3D2D23]"
+          }`}
+        >
+          <AsankaBowlIcon className="h-3.5 w-3.5" />
+          Craftware
+        </button>
+        <button
+          onClick={() => setFilter("clean_fuel")}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
+            filter === "clean_fuel"
+              ? "bg-[#A64226] text-[#FAF6EF] border-[#A64226]"
+              : "bg-[#FFFDF9] dark:bg-[#211813] border-[#E5D8C7] dark:border-[#3D2D23]"
+          }`}
+        >
+          <BriquetteIcon className="h-3.5 w-3.5" />
+          Briquettes
+        </button>
       </div>
 
       {loading ? (
-        <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-6 text-xs text-[#4A635C]">
+        <div className="rounded-2xl border border-[#E5D8C7] bg-[#FFFDF9] dark:bg-[#211813] p-6 text-xs text-[#66564C]">
           Loading open vendor requests and quotes from Supabase...
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[#D6E3DC] bg-white dark:bg-[#132924] p-8 text-center space-y-3">
-          <p className="text-sm font-bold">No open vendor requests yet</p>
-          <p className="text-xs text-[#4A635C] max-w-md mx-auto">
+        <div className="rounded-2xl border border-dashed border-[#D8C5B0] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-8 text-center space-y-3">
+          <EmptyBasketArt />
+          <p className="font-display text-base font-bold">No open vendor requests yet</p>
+          <p className="text-xs text-[#66564C] dark:text-[#C4B3A4] max-w-md mx-auto">
             Requests posted from the Source tab appear here immediately so registered suppliers can submit quotes.
           </p>
           <Link
             href="/"
-            className="inline-block rounded-lg bg-[#306D52] text-white px-4 py-2 text-xs font-bold"
+            className="inline-block rounded-xl bg-[#A64226] hover:bg-[#8A351D] text-[#FAF6EF] px-4 py-2 text-xs font-bold transition"
           >
             Post Supply Request
           </Link>
@@ -390,52 +422,51 @@ export default function SupplierBoardPage() {
             return (
               <div
                 key={req.id}
-                className="rounded-xl border border-[#D6E3DC] dark:border-[#24483F] bg-white dark:bg-[#132924] p-4 flex flex-col justify-between gap-4"
+                className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold">{req.item_needed}</h3>
-                      <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
+                      <h3 className="font-display text-base font-bold">{req.item_needed}</h3>
+                      <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
                         {req.vendor_name} &middot; {req.accra_zone}
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#EEF6F2] text-[#193B33] whitespace-nowrap">
+                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[#FDF4E3] text-[#7A4E0B] border border-[#E8CE9B] whitespace-nowrap">
                       {req.weekly_qty} {req.unit_label}/wk
                     </span>
                   </div>
 
                   {req.has_sorted_backhaul && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#306D52] dark:text-[#AEEDCB]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2A5C49] dark:text-[#98DFC2]">
                       <Recycle className="h-3.5 w-3.5 shrink-0" />
                       <span>Pre-sorted backhaul ready ({req.backhaul_stream?.replace(/_/g, " ")})</span>
                     </div>
                   )}
 
-                  {/* Live Incoming Supplier Quotes with Vendor Accept Button */}
                   {reqQuotes.length > 0 && (
-                    <div className="pt-2 border-t border-[#D6E3DC] dark:border-[#24483F] space-y-2">
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#4A635C]">
+                    <div className="pt-2.5 border-t border-[#E5D8C7] dark:border-[#3D2D23] space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#66564C]">
                         Incoming Quotes ({reqQuotes.length})
                       </div>
                       {reqQuotes.map((q) => (
                         <div
                           key={q.id}
-                          className="rounded-lg bg-[#F4F7F5] dark:bg-[#0E201C] border border-[#D6E3DC] dark:border-[#24483F] p-3 space-y-2"
+                          className="rounded-xl bg-[#FAF6EF] dark:bg-[#19120E] border border-[#E5D8C7] dark:border-[#3D2D23] p-3 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <div className="text-xs font-bold">{q.supplier_name}</div>
-                              <div className="text-[11px] text-[#4A635C] dark:text-[#A8C7BC]">
+                              <div className="text-[11px] text-[#66564C] dark:text-[#C4B3A4]">
                                 {q.supplier_zone} &middot; Delivery GHS {q.delivery_fee_ghs.toFixed(0)} &middot; {q.lead_time_hours}h lead
                               </div>
                             </div>
-                            <span className="font-mono text-xs font-bold text-[#306D52] dark:text-[#AEEDCB]">
+                            <span className="font-mono text-xs font-bold text-[#2A5C49] dark:text-[#98DFC2]">
                               GHS {q.unit_price_ghs.toFixed(2)}/{req.unit_label}
                             </span>
                           </div>
                           {q.backhaul_pickup_offered && (
-                            <div className="text-[11px] text-[#306D52] dark:text-[#AEEDCB] font-medium">
+                            <div className="text-[11px] text-[#2A5C49] dark:text-[#98DFC2] font-medium">
                               Includes pre-sorted waste backhaul pickup
                             </div>
                           )}
@@ -443,7 +474,7 @@ export default function SupplierBoardPage() {
                             type="button"
                             disabled={acceptingId === q.id}
                             onClick={() => acceptQuote(req, q)}
-                            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#306D52] hover:bg-[#255740] text-white py-1.5 text-xs font-bold disabled:opacity-60 transition"
+                            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#2A5C49] hover:bg-[#1F4738] text-white py-2 text-xs font-bold disabled:opacity-60 transition"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             {acceptingId === q.id ? "Recording Match..." : "Accept Quote & Create Match"}
@@ -461,7 +492,7 @@ export default function SupplierBoardPage() {
                     setMelamineFree(false);
                     setBannerErr("");
                   }}
-                  className="w-full rounded-lg bg-[#193B33] hover:bg-[#122B25] text-white py-2 text-xs font-bold transition"
+                  className="w-full rounded-xl bg-[#241914] hover:bg-[#38271F] text-[#FAF6EF] py-2.5 text-xs font-bold transition"
                 >
                   Send Supplier Quote
                 </button>
@@ -473,18 +504,18 @@ export default function SupplierBoardPage() {
 
       {/* Quote Submission Modal */}
       {selected && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
           <form
             onSubmit={sendQuote}
-            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#10221E] p-5 space-y-3 shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#1C1410] p-5 space-y-3 shadow-xl"
           >
-            <h3 className="text-sm font-bold">Quote for {selected.vendor_name}</h3>
-            <p className="text-xs text-[#4A635C]">
+            <h3 className="font-display text-base font-bold">Quote for {selected.vendor_name}</h3>
+            <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
               {selected.weekly_qty} {selected.unit_label}/wk &middot; {selected.item_needed}
             </p>
 
             {suppliers.length === 0 ? (
-              <div className="rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs text-amber-950 space-y-2">
+              <div className="rounded-xl bg-[#FDF4E3] border border-[#E8CE9B] p-3 text-xs text-[#5C3A06] space-y-2">
                 <p className="font-semibold">No suppliers registered in Supabase yet.</p>
                 <button
                   type="button"
@@ -492,7 +523,7 @@ export default function SupplierBoardPage() {
                     setSelected(null);
                     setShowOnboard(true);
                   }}
-                  className="rounded-md bg-[#306D52] text-white px-3 py-1.5 text-xs font-bold"
+                  className="rounded-lg bg-[#A64226] text-white px-3 py-1.5 text-xs font-bold"
                 >
                   Register Your Supplier Profile First
                 </button>
@@ -503,7 +534,7 @@ export default function SupplierBoardPage() {
                 <select
                   value={supplierId}
                   onChange={(e) => setSupplierId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 >
                   {suppliers.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -523,7 +554,7 @@ export default function SupplierBoardPage() {
                   min="0.05"
                   value={unitPrice}
                   onChange={(e) => setUnitPrice(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 font-mono text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
               <label className="block text-xs font-semibold">
@@ -534,7 +565,7 @@ export default function SupplierBoardPage() {
                   min="0"
                   value={deliveryFee}
                   onChange={(e) => setDeliveryFee(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 font-mono text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
               <label className="block text-xs font-semibold">
@@ -544,17 +575,17 @@ export default function SupplierBoardPage() {
                   min="1"
                   value={leadHours}
                   onChange={(e) => setLeadHours(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 font-mono text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
             </div>
 
-            <label className="flex items-start gap-2 text-xs font-medium text-[#193B33] dark:text-[#AEEDCB]">
+            <label className="flex items-start gap-2 text-xs font-medium text-[#2A5C49] dark:text-[#98DFC2]">
               <input
                 type="checkbox"
                 checked={melamineFree}
                 onChange={(e) => setMelamineFree(e.target.checked)}
-                className="mt-0.5"
+                className="mt-0.5 accent-[#2A5C49]"
               />
               <span>I attest this batch is 100% EPS-free, lead-free, and contains ZERO melamine/bamboo-resin.</span>
             </label>
@@ -565,6 +596,7 @@ export default function SupplierBoardPage() {
                   type="checkbox"
                   checked={offerBackhaul}
                   onChange={(e) => setOfferBackhaul(e.target.checked)}
+                  className="accent-[#A64226]"
                 />
                 <span>Collect vendor&apos;s pre-sorted waste on return trip to EcoCycle hub</span>
               </label>
@@ -574,14 +606,14 @@ export default function SupplierBoardPage() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg border border-[#D6E3DC] py-2 text-xs font-semibold"
+                className="rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] py-2 text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={suppliers.length === 0}
-                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-50"
+                className="rounded-xl bg-[#A64226] text-white py-2 text-xs font-bold disabled:opacity-50"
               >
                 Submit Quote
               </button>
@@ -592,16 +624,16 @@ export default function SupplierBoardPage() {
 
       {/* Live Supplier Onboarding Modal */}
       {showOnboard && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
           <form
             onSubmit={registerSupplier}
-            className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#10221E] p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#1C1410] p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center gap-2">
-              <Store className="h-4 w-4 text-[#306D52]" />
-              <h3 className="text-sm font-bold">Onboard Local Accra Supplier</h3>
+              <MarketStallIcon className="h-5 w-5 text-[#A64226]" />
+              <h3 className="font-display text-base font-bold">Onboard Local Accra Supplier</h3>
             </div>
-            <p className="text-xs text-[#4A635C]">
+            <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
               Saved directly into Supabase. Non-custodial: food vendors pay you directly on delivery via MoMo or cash.
             </p>
 
@@ -610,13 +642,13 @@ export default function SupplierBoardPage() {
                 placeholder="Business / Co-op Name"
                 value={obName}
                 onChange={(e) => setObName(e.target.value)}
-                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+                className="rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
               />
               <input
                 placeholder="WhatsApp (e.g. 23324...)"
                 value={obPhone}
                 onChange={(e) => setObPhone(e.target.value)}
-                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs font-mono bg-transparent"
+                className="rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs font-mono bg-[#FAF6EF] dark:bg-[#15100D]"
               />
             </div>
 
@@ -628,7 +660,7 @@ export default function SupplierBoardPage() {
                   setObCategory(next);
                   setObUnit(next === "clean_fuel" ? "kg" : next === "artisan_craftware" ? "bowl" : "pack");
                 }}
-                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+                className="rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
               >
                 <option value="eco_packaging">Eco Packaging (Bagasse / Sanitized Leaves)</option>
                 <option value="artisan_craftware">Artisan Craftware (Lead-Free Clay / Wood)</option>
@@ -637,7 +669,7 @@ export default function SupplierBoardPage() {
               <select
                 value={obZone}
                 onChange={(e) => setObZone(e.target.value)}
-                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+                className="rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
               >
                 {ACCRA_ZONES.map((z) => (
                   <option key={z} value={z}>{z}</option>
@@ -650,7 +682,7 @@ export default function SupplierBoardPage() {
               placeholder="What do you supply? (e.g. Unlined 750ml bagasse clamshells, lead-free clay asanka, or carbonized coconut briquettes)"
               value={obSummary}
               onChange={(e) => setObSummary(e.target.value)}
-              className="w-full rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+              className="w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
             />
 
             <div className="grid grid-cols-3 gap-2">
@@ -662,7 +694,7 @@ export default function SupplierBoardPage() {
                   min="0.05"
                   value={obPrice}
                   onChange={(e) => setObPrice(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 font-mono text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
               <label className="block text-xs font-semibold">
@@ -670,7 +702,7 @@ export default function SupplierBoardPage() {
                 <input
                   value={obUnit}
                   onChange={(e) => setObUnit(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
               <label className="block text-xs font-semibold">
@@ -680,7 +712,7 @@ export default function SupplierBoardPage() {
                   min="1"
                   value={obMinQty}
                   onChange={(e) => setObMinQty(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                  className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-2.5 py-2 font-mono text-xs bg-[#FAF6EF] dark:bg-[#15100D]"
                 />
               </label>
             </div>
@@ -690,32 +722,36 @@ export default function SupplierBoardPage() {
                 type="checkbox"
                 checked={obSortedFeedstock}
                 onChange={(e) => setObSortedFeedstock(e.target.checked)}
+                className="accent-[#2A5C49]"
               />
               <span>Uses pre-sorted local feedstock / supports paid sorting jobs</span>
             </label>
 
-            <label className="flex items-start gap-2 text-xs font-semibold text-[#193B33] dark:text-[#AEEDCB]">
+            <label className="flex items-start gap-2 text-xs font-semibold text-[#2A5C49] dark:text-[#98DFC2]">
               <input
                 type="checkbox"
                 checked={obMelamineFree}
                 onChange={(e) => setObMelamineFree(e.target.checked)}
-                className="mt-0.5"
+                className="mt-0.5 accent-[#2A5C49]"
               />
-              <span>Mandatory Safety Attestation: 100% EPS-free, lead-free, and ZERO melamine/bamboo-resin tableware.</span>
+              <span className="flex items-start gap-1">
+                <PotterSealIcon className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>Mandatory Safety Attestation: 100% EPS-free, lead-free, and ZERO melamine/bamboo-resin tableware.</span>
+              </span>
             </label>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setShowOnboard(false)}
-                className="rounded-lg border border-[#D6E3DC] py-2 text-xs font-semibold"
+                className="rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] py-2 text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={obSubmitting}
-                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-60"
+                className="rounded-xl bg-[#A64226] text-white py-2 text-xs font-bold disabled:opacity-60"
               >
                 {obSubmitting ? "Saving..." : "Save Supplier to Supabase"}
               </button>

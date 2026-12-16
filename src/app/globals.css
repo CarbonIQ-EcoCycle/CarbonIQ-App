@@ -85,3 +85,14 @@
     animation: none !important;
   }
 }
+/* CarbonIQ Artisanal Typography */
+body {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
