@@ -183,3 +183,43 @@ export function EmptySealArt({ className = "w-28 h-24 mx-auto" }: IconProps) {
     </svg>
   );
 }
+export function EcoCycleMark({ className = "h-9 w-9" }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <rect width="40" height="40" rx="10" fill="#193B33" />
+      <path d="M11.5 16.5A9.5 9.5 0 0 1 28 13.5" stroke="#AEEDCB" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M25.5 10.2L28.8 14L24.5 15.6" stroke="#AEEDCB" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M28.5 23.5A9.5 9.5 0 0 1 12 26.5" stroke="#4E9477" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M14.5 29.8L11.2 26L15.5 24.4" stroke="#4E9477" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 25C20 18.8 23.6 15.5 28 15C27.4 20.2 24.4 24.2 20 25Z" fill="#AEEDCB" />
+    </svg>
+  );
+}
+
+export function CsvManifestIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M6 3.5H14.5L18.5 7.5V20.5H6V3.5Z" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M14 3.5V8H18.5" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M12 11.5V16.8M9.5 14.5L12 17L14.5 14.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function PodChatIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M5 18.5L6.3 14.8A7.5 7.5 0 1 1 9.5 17.8L5 18.5Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.5 11.2H14.5M9.5 13.8H12.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function VerifiedCheckIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="5" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

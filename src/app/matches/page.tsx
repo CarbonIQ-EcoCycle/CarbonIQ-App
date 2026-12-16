@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Download, ExternalLink, MessageCircle } from "lucide-react";
 import { supabase } from "@/lib/offlineQueue";
-import { EmptySealArt, PotterSealIcon } from "@/components/CraftIcons";
+import {
+  CsvManifestIcon,
+  EcoCycleMark,
+  EmptySealArt,
+  PodChatIcon,
+  PotterSealIcon,
+  VerifiedCheckIcon,
+} from "@/components/CraftIcons";
 import type { MatchRecord } from "@/lib/types";
 
 function pickOne<T>(val: T | T[] | null | undefined): T | null {
@@ -198,7 +204,7 @@ export default function MatchesPage() {
                       rel="noreferrer"
                       className="flex items-center justify-center gap-1.5 rounded-xl bg-[#2A5C49] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
                     >
-                      <MessageCircle className="h-3.5 w-3.5" />
+                      <PodChatIcon className="h-4 w-4" />
                       WhatsApp (POD)
                     </a>
                   )}
@@ -212,7 +218,7 @@ export default function MatchesPage() {
                     }}
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-[#A64226] text-[#A64226] dark:text-[#F09A7A] py-2 text-xs font-bold hover:bg-[#FAF1EC] dark:hover:bg-[#2F1B15] transition"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    <VerifiedCheckIcon className="h-4 w-4" />
                     {m.status === "delivered" ? "Edit Delivery Log" : "Confirm Delivery"}
                   </button>
                 </div>
@@ -222,24 +228,37 @@ export default function MatchesPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {/* Matched Action Row: EPA CSV Export + Branded EcoCycle Sister-App Card */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
         <button
           onClick={exportCsv}
           disabled={matches.length === 0}
-          className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] py-2.5 text-xs font-bold disabled:opacity-50"
+          className="md:col-span-5 flex items-center justify-center gap-2 rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] px-4 py-3.5 text-xs font-bold disabled:opacity-50 hover:border-[#A64226]/50 transition"
         >
-          <Download className="h-4 w-4 text-[#A64226]" />
-          Export Verified EPA / Transition CSV
+          <CsvManifestIcon className="h-4 w-4 text-[#A64226] shrink-0" />
+          <span>Export Verified EPA / Transition CSV</span>
         </button>
 
         <a
           href="https://eco-cycle-app-iota.vercel.app/scan"
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between rounded-xl bg-[#F3EAE0] dark:bg-[#211813] border border-[#E5D8C7] dark:border-[#3D2D23] px-4 py-2.5 text-xs font-semibold hover:border-[#A64226]/50 transition"
+          className="md:col-span-7 flex items-center justify-between gap-3 rounded-2xl bg-[#193B33] hover:bg-[#132E27] border border-[#306D52] px-4 py-3 text-white transition shadow-xs"
         >
-          <span>Have sorted plastic or scrap? Open EcoCycle</span>
-          <ExternalLink className="h-4 w-4 shrink-0 text-[#A64226]" />
+          <div className="flex items-center gap-3 min-w-0">
+            <EcoCycleMark className="h-9 w-9 shrink-0" />
+            <div className="min-w-0">
+              <div className="font-display text-sm font-bold text-[#FAF6EF] leading-tight">
+                EcoCycle Recovery Hub
+              </div>
+              <div className="text-[11px] text-[#AEEDCB] truncate">
+                List rinsed PET bottles, rigid tubs &amp; sorted recyclables for pickup
+              </div>
+            </div>
+          </div>
+          <span className="shrink-0 rounded-lg bg-[#306D52] px-3 py-1.5 text-[11px] font-bold text-white whitespace-nowrap">
+            Open EcoCycle &rarr;
+          </span>
         </a>
       </div>
 
