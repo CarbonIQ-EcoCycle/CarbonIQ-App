@@ -25,3 +25,6 @@ tsconfig.tsbuildinfo
 
 .env.local
 setup_v2_branch.ps1
+
+.env.local
+setup_v2_branch.ps1
