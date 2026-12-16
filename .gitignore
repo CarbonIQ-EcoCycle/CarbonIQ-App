@@ -28,3 +28,7 @@ setup_v2_branch.ps1
 
 .env.local
 setup_v2_branch.ps1
+
+fix_v2_ui.ps1
+
+add_onboarding_and_accept.ps1

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, ExternalLink, MessageCircle } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, MessageCircle } from "lucide-react";
 import { supabase } from "@/lib/offlineQueue";
 import type { MatchRecord } from "@/lib/types";
 
@@ -13,12 +13,22 @@ function pickOne<T>(val: T | T[] | null | undefined): T | null {
 export default function MatchesPage() {
   const [matches, setMatches] = useState<MatchRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [reloadTick, setReloadTick] = useState(0);
+  const [statusMsg, setStatusMsg] = useState("");
+
+  // Delivery / weighed impact modal
+  const [loggingMatch, setLoggingMatch] = useState<MatchRecord | null>(null);
+  const [epsCut, setEpsCut] = useState("0");
+  const [backhaulKg, setBackhaulKg] = useState("0");
+  const [workdays, setWorkdays] = useState("0");
+  const [savingDelivery, setSavingDelivery] = useState(false);
 
   useEffect(() => {
     if (!supabase) {
       setLoading(false);
       return;
     }
+    let active = true;
     supabase
       .from("matches")
       .select(
@@ -26,6 +36,7 @@ export default function MatchesPage() {
       )
       .order("created_at", { ascending: false })
       .then(({ data }) => {
+        if (!active) return;
         if (data) {
           const mapped: MatchRecord[] = (data as Record<string, unknown>[]).map((row) => {
             const req = pickOne(row.vendor_requests as Record<string, unknown> | Record<string, unknown>[]);
@@ -53,11 +64,41 @@ export default function MatchesPage() {
         }
         setLoading(false);
       });
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [reloadTick]);
 
   const totalEps = matches.reduce((s, m) => s + m.eps_packs_displaced, 0);
   const totalBackhaulKg = matches.reduce((s, m) => s + m.sorted_backhaul_kg, 0);
   const totalWorkdays = matches.reduce((s, m) => s + m.sorting_workdays_supported, 0);
+
+  async function saveDeliveryLog(e: React.FormEvent) {
+    e.preventDefault();
+    if (!loggingMatch || !supabase) return;
+    setSavingDelivery(true);
+    const { error } = await supabase
+      .from("matches")
+      .update({
+        eps_packs_displaced: Math.max(0, Math.round(Number(epsCut) || 0)),
+        sorted_backhaul_kg: Math.max(0, Number(backhaulKg) || 0),
+        sorting_workdays_supported: Math.max(0, Number(workdays) || 0),
+        status: "delivered",
+        delivered_at: new Date().toISOString(),
+      })
+      .eq("id", loggingMatch.id);
+
+    setSavingDelivery(false);
+    if (error) {
+      setStatusMsg(
+        `Could not update match (${error.message}). Make sure 002_onboarding_and_accept.sql was run in Supabase.`
+      );
+      return;
+    }
+    setLoggingMatch(null);
+    setStatusMsg("Verified delivery & weighed backhaul recorded in Supabase.");
+    setReloadTick((t) => t + 1);
+  }
 
   function exportCsv() {
     const header = "event_uuid,zone,vendor,supplier,item,qty,eps_displaced,sorted_backhaul_kg,sorting_workdays,status\n";
@@ -102,6 +143,12 @@ export default function MatchesPage() {
         </div>
       </div>
 
+      {statusMsg && (
+        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+          {statusMsg}
+        </div>
+      )}
+
       {loading ? (
         <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-6 text-xs text-[#4A635C]">
           Loading verified matches from Supabase...
@@ -110,14 +157,14 @@ export default function MatchesPage() {
         <div className="rounded-xl border border-dashed border-[#D6E3DC] bg-white dark:bg-[#132924] p-8 text-center space-y-2">
           <p className="text-sm font-bold">No confirmed vendor-supplier matches yet</p>
           <p className="text-xs text-[#4A635C] max-w-md mx-auto">
-            All impact counters stay at 0 until real supplier quotes are accepted and recorded in Supabase.
+            Accept a live quote on Supplier Board to record a match here. All KPI totals stay at 0 until deliveries are confirmed.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {matches.map((m) => {
             const waText = encodeURIComponent(
-              `Hello ${m.supplier_name}, connecting via CarbonIQ for ${m.weekly_qty} ${m.unit_label} of ${m.item_needed} (${m.accra_zone}) + sorted backhaul pickup. Pay on delivery.`
+              `Hello ${m.supplier_name}, connecting via CarbonIQ for ${m.weekly_qty} ${m.unit_label} of ${m.item_needed} (${m.accra_zone}) at GHS ${m.unit_price_ghs.toFixed(2)}/${m.unit_label}. Pay on delivery.`
             );
             return (
               <div
@@ -136,17 +183,38 @@ export default function MatchesPage() {
                   </span>
                 </div>
 
-                {m.supplier_whatsapp && (
-                  <a
-                    href={`https://wa.me/${m.supplier_whatsapp}?text=${waText}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-1.5 rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    WhatsApp Supplier (Pay on Delivery)
-                  </a>
+                {m.status === "delivered" && (
+                  <div className="text-[11px] font-mono text-[#306D52] dark:text-[#AEEDCB]">
+                    Logged: {m.eps_packs_displaced} EPS cut &middot; {m.sorted_backhaul_kg} kg backhaul &middot; {m.sorting_workdays_supported} workdays
+                  </div>
                 )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {m.supplier_whatsapp && (
+                    <a
+                      href={`https://wa.me/${m.supplier_whatsapp}?text=${waText}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-center gap-1.5 rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      WhatsApp (POD)
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoggingMatch(m);
+                      setEpsCut(String(m.eps_packs_displaced || (m.unit_label === "packs" ? m.weekly_qty : 0)));
+                      setBackhaulKg(String(m.sorted_backhaul_kg || 0));
+                      setWorkdays(String(m.sorting_workdays_supported || 0));
+                    }}
+                    className="flex items-center justify-center gap-1.5 rounded-lg border border-[#306D52] text-[#193B33] dark:text-[#AEEDCB] py-2 text-xs font-bold"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {m.status === "delivered" ? "Edit Delivery Log" : "Confirm Delivery"}
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -177,6 +245,73 @@ export default function MatchesPage() {
       <p className="text-[11px] text-[#4A635C] dark:text-[#8FB3A8] text-center">
         Non-custodial (Ghana Act 987): CarbonIQ never holds deposits or requests MoMo PINs/OTPs. Settlement happens directly on delivery.
       </p>
+
+      {/* Delivery & Weighed Backhaul Modal */}
+      {loggingMatch && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <form
+            onSubmit={saveDeliveryLog}
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#10221E] p-5 space-y-3 shadow-xl"
+          >
+            <h3 className="text-sm font-bold">Confirm Delivery &amp; Real Impact</h3>
+            <p className="text-xs text-[#4A635C]">
+              {loggingMatch.vendor_name} &larr; {loggingMatch.supplier_name} ({loggingMatch.item_needed})
+            </p>
+
+            <label className="block text-xs font-semibold">
+              Verified EPS Packs Displaced (count)
+              <input
+                type="number"
+                min="0"
+                value={epsCut}
+                onChange={(e) => setEpsCut(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+              />
+            </label>
+
+            <label className="block text-xs font-semibold">
+              Pre-Sorted Backhaul Weighed (kg)
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                value={backhaulKg}
+                onChange={(e) => setBackhaulKg(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+              />
+            </label>
+
+            <label className="block text-xs font-semibold">
+              Sorter Workdays Paid / Supported
+              <input
+                type="number"
+                step="0.5"
+                min="0"
+                value={workdays}
+                onChange={(e) => setWorkdays(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setLoggingMatch(null)}
+                className="rounded-lg border border-[#D6E3DC] py-2 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingDelivery}
+                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-60"
+              >
+                {savingDelivery ? "Saving..." : "Record Delivery"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

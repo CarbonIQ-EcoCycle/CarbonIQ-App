@@ -36,6 +36,24 @@ export interface VendorRequest {
   created_at: string;
 }
 
+export interface SupplierQuoteItem {
+  id: string;
+  event_uuid: string;
+  request_id: string;
+  supplier_id: string;
+  unit_price_ghs: number;
+  delivery_fee_ghs: number;
+  lead_time_hours: number;
+  melamine_free_confirmed: boolean;
+  backhaul_pickup_offered: boolean;
+  note?: string | null;
+  status: "pending" | "accepted" | "declined";
+  created_at: string;
+  supplier_name: string;
+  supplier_zone: string;
+  supplier_whatsapp: string;
+}
+
 export interface MatchRecord {
   id: string;
   event_uuid: string;

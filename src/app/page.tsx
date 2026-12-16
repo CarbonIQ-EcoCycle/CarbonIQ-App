@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";`nimport Link from "next/link";
 import { Camera, Sparkles, ShieldAlert, Recycle } from "lucide-react";
 import { enqueueOrSend, supabase } from "@/lib/offlineQueue";
 import {
@@ -386,8 +386,7 @@ export default function SourcePage() {
 
         <section className="space-y-2.5">
           <h3 className="text-xs font-bold uppercase tracking-wide text-[#4A635C]">
-            Registered Suppliers in Supabase ({filteredSuppliers.length})
-          </h3>
+            Registered Suppliers in Supabase ({filteredSuppliers.length})</h3><Link href="/board?onboard=1" className="inline-block text-xs font-bold text-[#306D52] underline">Register as a local supplier &rarr;</Link>
           {loadingSuppliers ? (
             <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-4 text-xs text-[#4A635C]">
               Loading live suppliers...

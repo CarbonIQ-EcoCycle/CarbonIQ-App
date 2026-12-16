@@ -2,40 +2,133 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Layers, Recycle } from "lucide-react";
+import { CheckCircle2, Layers, Plus, Recycle, Store } from "lucide-react";
 import { enqueueOrSend, supabase } from "@/lib/offlineQueue";
-import type { Supplier, SupplyCategory, VendorRequest } from "@/lib/types";
+import {
+  ACCRA_ZONES,
+  type Supplier,
+  type SupplierQuoteItem,
+  type SupplyCategory,
+  type VendorRequest,
+} from "@/lib/types";
+
+function makeUuid(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+function pickOne<T>(val: T | T[] | null | undefined): T | null {
+  if (!val) return null;
+  return Array.isArray(val) ? val[0] ?? null : val;
+}
 
 export default function SupplierBoardPage() {
   const [requests, setRequests] = useState<VendorRequest[]>([]);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [quotesByReq, setQuotesByReq] = useState<Record<string, SupplierQuoteItem[]>>({});
   const [loading, setLoading] = useState(true);
+  const [reloadTick, setReloadTick] = useState(0);
+
   const [filter, setFilter] = useState<SupplyCategory | "all">("all");
+  const [bannerMsg, setBannerMsg] = useState("");
+  const [bannerErr, setBannerErr] = useState("");
+
+  // Quote modal state
   const [selected, setSelected] = useState<VendorRequest | null>(null);
   const [supplierId, setSupplierId] = useState("");
   const [unitPrice, setUnitPrice] = useState("1.30");
+  const [deliveryFee, setDeliveryFee] = useState("15");
+  const [leadHours, setLeadHours] = useState("24");
   const [melamineFree, setMelamineFree] = useState(false);
   const [offerBackhaul, setOfferBackhaul] = useState(true);
-  const [quoteMsg, setQuoteMsg] = useState("");
+  const [acceptingId, setAcceptingId] = useState<string | null>(null);
+
+  // Live Supplier Onboarding modal state
+  const [showOnboard, setShowOnboard] = useState(false);
+  const [obName, setObName] = useState("");
+  const [obCategory, setObCategory] = useState<SupplyCategory>("eco_packaging");
+  const [obZone, setObZone] = useState(ACCRA_ZONES[0]);
+  const [obPhone, setObPhone] = useState("");
+  const [obSummary, setObSummary] = useState("");
+  const [obUnit, setObUnit] = useState("pack");
+  const [obPrice, setObPrice] = useState("1.40");
+  const [obMinQty, setObMinQty] = useState("100");
+  const [obSortedFeedstock, setObSortedFeedstock] = useState(true);
+  const [obMelamineFree, setObMelamineFree] = useState(false);
+  const [obSubmitting, setObSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search.includes("onboard=1")) {
+      setShowOnboard(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (!supabase) {
       setLoading(false);
       return;
     }
+    let active = true;
     Promise.all([
-      supabase.from("vendor_requests").select("*").eq("status", "open").order("created_at", { ascending: false }),
-      supabase.from("suppliers").select("*").order("business_name", { ascending: true }),
-    ]).then(([reqRes, supRes]) => {
+      supabase
+        .from("vendor_requests")
+        .select("*")
+        .in("status", ["open", "quoted"])
+        .order("created_at", { ascending: false }),
+      supabase.from("suppliers").select("*").order("created_at", { ascending: false }),
+      supabase
+        .from("supplier_quotes")
+        .select(
+          "id, event_uuid, request_id, supplier_id, unit_price_ghs, delivery_fee_ghs, lead_time_hours, melamine_free_confirmed, backhaul_pickup_offered, note, status, created_at, suppliers(business_name, accra_zone, whatsapp_phone)"
+        )
+        .eq("status", "pending")
+        .order("created_at", { ascending: false }),
+    ]).then(([reqRes, supRes, quoteRes]) => {
+      if (!active) return;
       if (reqRes.data) setRequests(reqRes.data as VendorRequest[]);
       if (supRes.data) {
         const list = supRes.data as Supplier[];
         setSuppliers(list);
-        if (list.length > 0) setSupplierId(list[0].id);
+        if (list.length > 0 && !supplierId) setSupplierId(list[0].id);
+      }
+      if (quoteRes.data) {
+        const grouped: Record<string, SupplierQuoteItem[]> = {};
+        for (const raw of quoteRes.data as Record<string, unknown>[]) {
+          const sup = pickOne(raw.suppliers as Record<string, unknown> | Record<string, unknown>[]);
+          const item: SupplierQuoteItem = {
+            id: String(raw.id),
+            event_uuid: String(raw.event_uuid),
+            request_id: String(raw.request_id),
+            supplier_id: String(raw.supplier_id),
+            unit_price_ghs: Number(raw.unit_price_ghs),
+            delivery_fee_ghs: Number(raw.delivery_fee_ghs ?? 0),
+            lead_time_hours: Number(raw.lead_time_hours ?? 24),
+            melamine_free_confirmed: Boolean(raw.melamine_free_confirmed),
+            backhaul_pickup_offered: Boolean(raw.backhaul_pickup_offered),
+            note: raw.note ? String(raw.note) : null,
+            status: (raw.status as SupplierQuoteItem["status"]) || "pending",
+            created_at: String(raw.created_at),
+            supplier_name: String(sup?.business_name ?? "Registered Supplier"),
+            supplier_zone: String(sup?.accra_zone ?? "Accra"),
+            supplier_whatsapp: String(sup?.whatsapp_phone ?? ""),
+          };
+          if (!grouped[item.request_id]) grouped[item.request_id] = [];
+          grouped[item.request_id].push(item);
+        }
+        setQuotesByReq(grouped);
       }
       setLoading(false);
     });
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [reloadTick, supplierId]);
 
   const visible = filter === "all" ? requests : requests.filter((r) => r.category === filter);
 
@@ -47,15 +140,80 @@ export default function SupplierBoardPage() {
   }, {});
   const activePools = Object.entries(zonePools);
 
+  async function registerSupplier(e: React.FormEvent) {
+    e.preventDefault();
+    setBannerErr("");
+    setBannerMsg("");
+    if (!supabase) {
+      setBannerErr("Supabase is not configured.");
+      return;
+    }
+    if (!obName.trim() || !obPhone.trim() || !obSummary.trim()) {
+      setBannerErr("Fill in business name, WhatsApp number, and product summary.");
+      return;
+    }
+    if (!obMelamineFree) {
+      setBannerErr("You must attest zero melamine/bamboo-resin and EPS-free compliance.");
+      return;
+    }
+
+    setObSubmitting(true);
+    const cleanPhone = obPhone.replace(/[^0-9]/g, "");
+    const badges: string[] = ["EPS-Free", "Zero Melamine"];
+    if (obCategory === "artisan_craftware") badges.push("Lead-Free Craftware");
+    if (obSortedFeedstock) badges.push("Sorted Feedstock", "Sorters Paid");
+
+    const { data, error } = await supabase
+      .from("suppliers")
+      .insert({
+        business_name: obName.trim(),
+        category: obCategory,
+        accra_zone: obZone,
+        whatsapp_phone: cleanPhone || obPhone.trim(),
+        product_summary: obSummary.trim(),
+        unit_label: obUnit.trim() || "unit",
+        indicative_price_ghs: Number(obPrice),
+        min_order_qty: Number(obMinQty),
+        badges,
+        melamine_free_attested: true,
+        uses_sorted_feedstock: obSortedFeedstock,
+        verified: false,
+      })
+      .select()
+      .single();
+
+    setObSubmitting(false);
+
+    if (error) {
+      setBannerErr(
+        `Could not save supplier (${error.message}). Make sure you ran 002_onboarding_and_accept.sql in Supabase SQL Editor.`
+      );
+      return;
+    }
+
+    if (data) {
+      setSupplierId(String(data.id));
+    }
+    setObName("");
+    setObPhone("");
+    setObSummary("");
+    setObMelamineFree(false);
+    setShowOnboard(false);
+    setBannerMsg("Supplier registered live in Supabase! You can now send quotes on open vendor requests.");
+    setReloadTick((t) => t + 1);
+  }
+
   async function sendQuote(e: React.FormEvent) {
     e.preventDefault();
+    setBannerErr("");
+    setBannerMsg("");
     if (!selected) return;
     if (!supplierId) {
-      setQuoteMsg("Register at least one supplier in Supabase before submitting a quote.");
+      setBannerErr("Register a supplier first using the Register Supplier button.");
       return;
     }
     if (!melamineFree) {
-      setQuoteMsg("You must confirm zero melamine/resin and EPS-free compliance.");
+      setBannerErr("You must confirm zero melamine/resin and EPS-free compliance.");
       return;
     }
 
@@ -63,30 +221,111 @@ export default function SupplierBoardPage() {
       request_id: selected.id,
       supplier_id: supplierId,
       unit_price_ghs: Number(unitPrice),
-      delivery_fee_ghs: 15,
-      lead_time_hours: 24,
+      delivery_fee_ghs: Number(deliveryFee),
+      lead_time_hours: Number(leadHours),
       melamine_free_confirmed: true,
       backhaul_pickup_offered: offerBackhaul,
       note: "Pay on delivery via MoMo or cash.",
     });
 
-    setQuoteMsg(synced ? "Quote saved to Supabase." : "Quote queued locally - will sync when online.");
+    if (synced && supabase) {
+      await supabase.from("vendor_requests").update({ status: "quoted" }).eq("id", selected.id);
+    }
+
+    setBannerMsg(
+      synced
+        ? "Quote saved to Supabase and visible under the vendor request for acceptance."
+        : "Quote queued locally - will sync when online."
+    );
     setSelected(null);
+    setReloadTick((t) => t + 1);
+  }
+
+  async function acceptQuote(req: VendorRequest, quote: SupplierQuoteItem) {
+    setBannerErr("");
+    setBannerMsg("");
+    if (!supabase) {
+      setBannerErr("Supabase is not configured.");
+      return;
+    }
+    setAcceptingId(quote.id);
+
+    const { error: matchErr } = await supabase.from("matches").insert({
+      event_uuid: makeUuid(),
+      request_id: req.id,
+      quote_id: quote.id,
+      eps_packs_displaced: 0,
+      sorted_backhaul_kg: 0,
+      sorting_workdays_supported: 0,
+      status: "connected",
+    });
+
+    if (matchErr) {
+      setAcceptingId(null);
+      setBannerErr(`Could not create match (${matchErr.message}).`);
+      return;
+    }
+
+    const [qUpdate, rUpdate] = await Promise.all([
+      supabase.from("supplier_quotes").update({ status: "accepted" }).eq("id", quote.id),
+      supabase.from("vendor_requests").update({ status: "matched" }).eq("id", req.id),
+    ]);
+
+    setAcceptingId(null);
+
+    if (qUpdate.error || rUpdate.error) {
+      setBannerErr(
+        "Match recorded, but status update was blocked. Run 002_onboarding_and_accept.sql in Supabase SQL Editor."
+      );
+    } else {
+      setBannerMsg(
+        `Match confirmed between ${req.vendor_name} and ${quote.supplier_name}! Open Matches & Jobs to contact via WhatsApp and log weighed delivery.`
+      );
+    }
+    setReloadTick((t) => t + 1);
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold">Live Vendor Demand</h2>
+          <h2 className="text-base font-bold">Live Vendor Demand &amp; Supplier Quotes</h2>
           <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
-            Real open supply requests submitted by Accra food vendors (zero placeholder data).
+            Suppliers onboard and quote here; vendors accept a quote to record a verified match in Supabase.
           </p>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#EEF6F2] text-[#193B33]">
-          {requests.length} Live Requests
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#EEF6F2] text-[#193B33]">
+            {suppliers.length} Suppliers &middot; {requests.length} Open
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setBannerErr("");
+              setShowOnboard(true);
+            }}
+            className="flex items-center gap-1.5 rounded-lg bg-[#306D52] hover:bg-[#255740] text-white px-3.5 py-2 text-xs font-bold transition"
+          >
+            <Plus className="h-4 w-4" />
+            Register Supplier
+          </button>
+        </div>
       </div>
+
+      {bannerMsg && (
+        <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-xs text-emerald-900 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-semibold">{bannerMsg}</span>
+          <Link href="/matches" className="underline font-bold">
+            Open Matches &amp; Jobs &rarr;
+          </Link>
+        </div>
+      )}
+
+      {bannerErr && (
+        <div className="rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 px-4 py-3 text-xs text-red-900 dark:text-red-200 font-semibold">
+          {bannerErr}
+        </div>
+      )}
 
       {activePools.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -127,68 +366,112 @@ export default function SupplierBoardPage() {
         ))}
       </div>
 
-      {quoteMsg && <p className="text-xs font-semibold text-[#306D52]">{quoteMsg}</p>}
-
       {loading ? (
         <div className="rounded-xl border border-[#D6E3DC] bg-white dark:bg-[#132924] p-6 text-xs text-[#4A635C]">
-          Loading open vendor requests from Supabase...
+          Loading open vendor requests and quotes from Supabase...
         </div>
       ) : visible.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#D6E3DC] bg-white dark:bg-[#132924] p-8 text-center space-y-3">
           <p className="text-sm font-bold">No open vendor requests yet</p>
           <p className="text-xs text-[#4A635C] max-w-md mx-auto">
-            Requests posted from the Source tab appear here immediately for suppliers to quote.
+            Requests posted from the Source tab appear here immediately so registered suppliers can submit quotes.
           </p>
           <Link
             href="/"
             className="inline-block rounded-lg bg-[#306D52] text-white px-4 py-2 text-xs font-bold"
           >
-            Post First Supply Request
+            Post Supply Request
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visible.map((req) => (
-            <div
-              key={req.id}
-              className="rounded-xl border border-[#D6E3DC] dark:border-[#24483F] bg-white dark:bg-[#132924] p-4 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm font-bold">{req.item_needed}</h3>
-                    <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
-                      {req.vendor_name} &middot; {req.accra_zone}
-                    </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {visible.map((req) => {
+            const reqQuotes = quotesByReq[req.id] || [];
+            return (
+              <div
+                key={req.id}
+                className="rounded-xl border border-[#D6E3DC] dark:border-[#24483F] bg-white dark:bg-[#132924] p-4 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm font-bold">{req.item_needed}</h3>
+                      <p className="text-xs text-[#4A635C] dark:text-[#A8C7BC]">
+                        {req.vendor_name} &middot; {req.accra_zone}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#EEF6F2] text-[#193B33] whitespace-nowrap">
+                      {req.weekly_qty} {req.unit_label}/wk
+                    </span>
                   </div>
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#EEF6F2] text-[#193B33] whitespace-nowrap">
-                    {req.weekly_qty} {req.unit_label}/wk
-                  </span>
+
+                  {req.has_sorted_backhaul && (
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#306D52] dark:text-[#AEEDCB]">
+                      <Recycle className="h-3.5 w-3.5 shrink-0" />
+                      <span>Pre-sorted backhaul ready ({req.backhaul_stream?.replace(/_/g, " ")})</span>
+                    </div>
+                  )}
+
+                  {/* Live Incoming Supplier Quotes with Vendor Accept Button */}
+                  {reqQuotes.length > 0 && (
+                    <div className="pt-2 border-t border-[#D6E3DC] dark:border-[#24483F] space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#4A635C]">
+                        Incoming Quotes ({reqQuotes.length})
+                      </div>
+                      {reqQuotes.map((q) => (
+                        <div
+                          key={q.id}
+                          className="rounded-lg bg-[#F4F7F5] dark:bg-[#0E201C] border border-[#D6E3DC] dark:border-[#24483F] p-3 space-y-2"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="text-xs font-bold">{q.supplier_name}</div>
+                              <div className="text-[11px] text-[#4A635C] dark:text-[#A8C7BC]">
+                                {q.supplier_zone} &middot; Delivery GHS {q.delivery_fee_ghs.toFixed(0)} &middot; {q.lead_time_hours}h lead
+                              </div>
+                            </div>
+                            <span className="font-mono text-xs font-bold text-[#306D52] dark:text-[#AEEDCB]">
+                              GHS {q.unit_price_ghs.toFixed(2)}/{req.unit_label}
+                            </span>
+                          </div>
+                          {q.backhaul_pickup_offered && (
+                            <div className="text-[11px] text-[#306D52] dark:text-[#AEEDCB] font-medium">
+                              Includes pre-sorted waste backhaul pickup
+                            </div>
+                          )}
+                          <button
+                            type="button"
+                            disabled={acceptingId === q.id}
+                            onClick={() => acceptQuote(req, q)}
+                            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#306D52] hover:bg-[#255740] text-white py-1.5 text-xs font-bold disabled:opacity-60 transition"
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            {acceptingId === q.id ? "Recording Match..." : "Accept Quote & Create Match"}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {req.has_sorted_backhaul && (
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#306D52] dark:text-[#AEEDCB]">
-                    <Recycle className="h-3.5 w-3.5 shrink-0" />
-                    <span>Pre-sorted backhaul ready ({req.backhaul_stream?.replace(/_/g, " ")})</span>
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(req);
+                    setMelamineFree(false);
+                    setBannerErr("");
+                  }}
+                  className="w-full rounded-lg bg-[#193B33] hover:bg-[#122B25] text-white py-2 text-xs font-bold transition"
+                >
+                  Send Supplier Quote
+                </button>
               </div>
-
-              <button
-                onClick={() => {
-                  setSelected(req);
-                  setMelamineFree(false);
-                  setQuoteMsg("");
-                }}
-                className="w-full rounded-lg bg-[#193B33] hover:bg-[#122B25] text-white py-2 text-xs font-bold transition"
-              >
-                Send Quote
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
+      {/* Quote Submission Modal */}
       {selected && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <form
@@ -200,7 +483,21 @@ export default function SupplierBoardPage() {
               {selected.weekly_qty} {selected.unit_label}/wk &middot; {selected.item_needed}
             </p>
 
-            {suppliers.length > 0 && (
+            {suppliers.length === 0 ? (
+              <div className="rounded-lg bg-amber-50 border border-amber-300 p-3 text-xs text-amber-950 space-y-2">
+                <p className="font-semibold">No suppliers registered in Supabase yet.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(null);
+                    setShowOnboard(true);
+                  }}
+                  className="rounded-md bg-[#306D52] text-white px-3 py-1.5 text-xs font-bold"
+                >
+                  Register Your Supplier Profile First
+                </button>
+              </div>
+            ) : (
               <label className="block text-xs font-semibold">
                 Quoting Supplier
                 <select
@@ -209,22 +506,48 @@ export default function SupplierBoardPage() {
                   className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
                 >
                   {suppliers.map((s) => (
-                    <option key={s.id} value={s.id}>{s.business_name} ({s.accra_zone})</option>
+                    <option key={s.id} value={s.id}>
+                      {s.business_name} ({s.accra_zone})
+                    </option>
                   ))}
                 </select>
               </label>
             )}
 
-            <label className="block text-xs font-semibold">
-              Unit Price (GHS / {selected.unit_label})
-              <input
-                type="number"
-                step="0.05"
-                value={unitPrice}
-                onChange={(e) => setUnitPrice(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-3 py-2 font-mono text-sm bg-transparent"
-              />
-            </label>
+            <div className="grid grid-cols-3 gap-2">
+              <label className="block text-xs font-semibold">
+                Unit GHS
+                <input
+                  type="number"
+                  step="0.05"
+                  min="0.05"
+                  value={unitPrice}
+                  onChange={(e) => setUnitPrice(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                />
+              </label>
+              <label className="block text-xs font-semibold">
+                Delivery GHS
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  value={deliveryFee}
+                  onChange={(e) => setDeliveryFee(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                />
+              </label>
+              <label className="block text-xs font-semibold">
+                Lead (hrs)
+                <input
+                  type="number"
+                  min="1"
+                  value={leadHours}
+                  onChange={(e) => setLeadHours(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                />
+              </label>
+            </div>
 
             <label className="flex items-start gap-2 text-xs font-medium text-[#193B33] dark:text-[#AEEDCB]">
               <input
@@ -255,8 +578,146 @@ export default function SupplierBoardPage() {
               >
                 Cancel
               </button>
-              <button type="submit" className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold">
+              <button
+                type="submit"
+                disabled={suppliers.length === 0}
+                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-50"
+              >
                 Submit Quote
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Live Supplier Onboarding Modal */}
+      {showOnboard && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <form
+            onSubmit={registerSupplier}
+            className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#10221E] p-5 space-y-3 shadow-xl max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center gap-2">
+              <Store className="h-4 w-4 text-[#306D52]" />
+              <h3 className="text-sm font-bold">Onboard Local Accra Supplier</h3>
+            </div>
+            <p className="text-xs text-[#4A635C]">
+              Saved directly into Supabase. Non-custodial: food vendors pay you directly on delivery via MoMo or cash.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input
+                placeholder="Business / Co-op Name"
+                value={obName}
+                onChange={(e) => setObName(e.target.value)}
+                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+              />
+              <input
+                placeholder="WhatsApp (e.g. 23324...)"
+                value={obPhone}
+                onChange={(e) => setObPhone(e.target.value)}
+                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs font-mono bg-transparent"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <select
+                value={obCategory}
+                onChange={(e) => {
+                  const next = e.target.value as SupplyCategory;
+                  setObCategory(next);
+                  setObUnit(next === "clean_fuel" ? "kg" : next === "artisan_craftware" ? "bowl" : "pack");
+                }}
+                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+              >
+                <option value="eco_packaging">Eco Packaging (Bagasse / Sanitized Leaves)</option>
+                <option value="artisan_craftware">Artisan Craftware (Lead-Free Clay / Wood)</option>
+                <option value="clean_fuel">Clean Fuel (Coconut-Shell / Husk Briquettes)</option>
+              </select>
+              <select
+                value={obZone}
+                onChange={(e) => setObZone(e.target.value)}
+                className="rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+              >
+                {ACCRA_ZONES.map((z) => (
+                  <option key={z} value={z}>{z}</option>
+                ))}
+              </select>
+            </div>
+
+            <textarea
+              rows={2}
+              placeholder="What do you supply? (e.g. Unlined 750ml bagasse clamshells, lead-free clay asanka, or carbonized coconut briquettes)"
+              value={obSummary}
+              onChange={(e) => setObSummary(e.target.value)}
+              className="w-full rounded-lg border border-[#D6E3DC] px-3 py-2 text-xs bg-transparent"
+            />
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="block text-xs font-semibold">
+                Price (GHS)
+                <input
+                  type="number"
+                  step="0.05"
+                  min="0.05"
+                  value={obPrice}
+                  onChange={(e) => setObPrice(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                />
+              </label>
+              <label className="block text-xs font-semibold">
+                Unit Label
+                <input
+                  value={obUnit}
+                  onChange={(e) => setObUnit(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 text-xs bg-transparent"
+                />
+              </label>
+              <label className="block text-xs font-semibold">
+                Min Order Qty
+                <input
+                  type="number"
+                  min="1"
+                  value={obMinQty}
+                  onChange={(e) => setObMinQty(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#D6E3DC] px-2.5 py-2 font-mono text-xs bg-transparent"
+                />
+              </label>
+            </div>
+
+            <label className="flex items-center gap-2 text-xs">
+              <input
+                type="checkbox"
+                checked={obSortedFeedstock}
+                onChange={(e) => setObSortedFeedstock(e.target.checked)}
+              />
+              <span>Uses pre-sorted local feedstock / supports paid sorting jobs</span>
+            </label>
+
+            <label className="flex items-start gap-2 text-xs font-semibold text-[#193B33] dark:text-[#AEEDCB]">
+              <input
+                type="checkbox"
+                checked={obMelamineFree}
+                onChange={(e) => setObMelamineFree(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>Mandatory Safety Attestation: 100% EPS-free, lead-free, and ZERO melamine/bamboo-resin tableware.</span>
+            </label>
+
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setShowOnboard(false)}
+                className="rounded-lg border border-[#D6E3DC] py-2 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={obSubmitting}
+                className="rounded-lg bg-[#306D52] text-white py-2 text-xs font-bold disabled:opacity-60"
+              >
+                {obSubmitting ? "Saving..." : "Save Supplier to Supabase"}
               </button>
             </div>
           </form>
