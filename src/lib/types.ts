@@ -52,7 +52,6 @@ export interface MatchRecord {
   sorting_workdays_supported: number;
   status: "connected" | "delivered" | "reordered";
   created_at: string;
-  is_sample?: boolean;
 }
 
 export interface PackCheckResult {
@@ -74,52 +73,4 @@ export const ACCRA_ZONES = [
   "Osu / Oxford St",
   "Ablekuma Central",
   "Chorkor / Jamestown",
-];
-
-export const SAMPLE_SUPPLIERS: Supplier[] = [
-  {
-    id: "00000000-0000-4000-8000-000000000101",
-    business_name: "Accra Leaf & Bagasse Co-op",
-    category: "eco_packaging",
-    accra_zone: "Madina Market",
-    whatsapp_phone: "233500000101",
-    product_summary: "Unlined sugarcane bagasse clamshells & saline-washed waakye leaf bundles",
-    unit_label: "pack",
-    indicative_price_ghs: 1.35,
-    min_order_qty: 100,
-    badges: ["EPS-Free", "Unlined Compostable", "Saline-Washed"],
-    melamine_free_attested: true,
-    uses_sorted_feedstock: true,
-    verified: true,
-  },
-  {
-    id: "00000000-0000-4000-8000-000000000102",
-    business_name: "Dodowa Clay & Asanka Guild",
-    category: "artisan_craftware",
-    accra_zone: "East Legon",
-    whatsapp_phone: "233500000102",
-    product_summary: "High-fired lead-free clay stew bowls, asanka, & solid wood servers",
-    unit_label: "bowl",
-    indicative_price_ghs: 28.0,
-    min_order_qty: 20,
-    badges: ["Lead-Free Ceramic", "Zero Melamine", "Local Artisan"],
-    melamine_free_attested: true,
-    uses_sorted_feedstock: false,
-    verified: true,
-  },
-  {
-    id: "00000000-0000-4000-8000-000000000103",
-    business_name: "Coastal Husk Briquettes",
-    category: "clean_fuel",
-    accra_zone: "Ablekuma Central",
-    whatsapp_phone: "233500000103",
-    product_summary: "Carbonized coconut-shell briquettes (khebab/fish) & non-carb kenkey logs",
-    unit_label: "kg",
-    indicative_price_ghs: 4.4,
-    min_order_qty: 50,
-    badges: ["Sorted Husk Feedstock", "Sorters Paid", "Low Smoke"],
-    melamine_free_attested: true,
-    uses_sorted_feedstock: true,
-    verified: true,
-  },
 ];
