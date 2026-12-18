@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SyncStrip from "@/components/SyncStrip";
 import BottomNav, { DesktopNavLinks } from "@/components/BottomNav";
-import { AsankaBrandMark, AsankaTrimBar, EcoCycleMark } from "@/components/CraftIcons";
+import { AsankaTrimBar } from "@/components/CraftIcons";
+import HeaderBrandMark, { EcoCycleSwitchMark } from "@/components/HeaderBrandMark";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -41,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="sticky top-0 z-30 bg-[#241914] text-[#FAF6EF] shadow-sm">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-5 min-w-0">
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <AsankaBrandMark className="h-9 w-9 shrink-0" />
+                <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+                  <HeaderBrandMark className="h-9 w-9 shrink-0 transition-transform group-hover:scale-105" />
                   <div>
                     <h1 className="font-display text-lg font-bold tracking-tight leading-none">
                       CarbonIQ
@@ -51,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       Accra Craft &amp; Green Supply &middot; V2V
                     </p>
                   </div>
-                </div>
+                </Link>
                 <DesktopNavLinks />
               </div>
 
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   title="Switch to EcoCycle Field OS (Recycling, Weighbridge & CBAM)"
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#193B33] hover:bg-[#225045] border border-[#4E9477]/60 pl-1.5 pr-3 py-1 text-[11px] font-bold text-[#FAF6EF] whitespace-nowrap transition shadow-xs"
                 >
-                  <EcoCycleMark className="h-5 w-5 shrink-0" />
+                  <EcoCycleSwitchMark className="h-5 w-5 shrink-0" />
                   <span>EcoCycle</span>
                   <span className="text-[#AEEDCB]" aria-hidden="true">&rarr;</span>
                 </a>
