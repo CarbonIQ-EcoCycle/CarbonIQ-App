@@ -2,7 +2,7 @@
 
 **Accra Vendor-to-Vendor (V2V) Green Food Supply, Container Safety & Pre-Sorting Backhaul**
 
-CarbonIQ connects Accra food vendors (waakye, kenkey, chop bars, and campus canteens) directly to vetted local suppliers of **EPS-free packaging**, **lead-free Ghanaian clay craftware (*asanka*)**, and **clean biomass briquettes** ahead of Ghana's **January 1, 2027 EPA Expanded Polystyrene (Styrofoam) ban** â€” while pairing deliveries with pre-sorted dry-waste backhaul to support paid sorting work.
+CarbonIQ connects Accra food vendors (waakye, kenkey, chop bars, and campus canteens) directly to vetted local suppliers of **EPS-free packaging**, **lead-free Ghanaian clay craftware (*asanka*)**, and **clean biomass briquettes** ahead of Ghana's **January 1, 2027 EPA Expanded Polystyrene (Styrofoam) ban** — while pairing deliveries with pre-sorted dry-waste backhaul to support paid sorting work.
 
 - **Live App:** [carbon-iq-app.vercel.app](https://carbon-iq-app.vercel.app)
 - **Repository:** [Marzuq-sci/Carbon-IQ](https://github.com/Marzuq-sci/Carbon-IQ)
@@ -69,8 +69,8 @@ GEMINI_MODEL=gemini-2.5-flash-lite
 
 ### 3. Run Supabase Migrations
 In your Supabase **SQL Editor**, run the migrations in order:
-1. `supabase/migrations/001_carboniq_v2v.sql` â€” creates `suppliers`, `batch_manifests`, `vendor_requests`, `supplier_quotes`, `matches`, and `pack_checks`.
-2. `supabase/migrations/002_onboarding_and_accept.sql` â€” enables live supplier onboarding and quote/request/match status updates.
+1. `supabase/migrations/001_carboniq_v2v.sql` — creates `suppliers`, `batch_manifests`, `vendor_requests`, `supplier_quotes`, `matches`, and `pack_checks`.
+2. `supabase/migrations/002_onboarding_and_accept.sql` — enables live supplier onboarding and quote/request/match status updates.
 
 ### 4. Start the Dev Server
 ```bash
