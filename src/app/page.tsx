@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getCachedSwapAdvice, saveCachedSwapAdvice, getOfflineFallbackAdvice } from "@/lib/swapAdvisorCache";
 import Link from "next/link";
 import { Recycle } from "lucide-react";
 import { enqueueOrSend, supabase } from "@/lib/offlineQueue";
@@ -106,6 +107,12 @@ export default function SourcePage() {
   async function runSwapAdvisor() {
     setAdvising(true);
     try {
+      const cached = getCachedSwapAdvice(dishType, category, accraZone);
+      if (cached) {
+        setAdvice(cached);
+        setItemNeeded(cached.best_swap);
+        return;
+      }
       const res = await fetch("/api/swap-advisor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -113,24 +120,14 @@ export default function SourcePage() {
       });
       const data = await res.json();
       if (data?.advice) {
+        saveCachedSwapAdvice(dishType, category, accraZone, data.advice);
         setAdvice(data.advice);
         setItemNeeded(data.advice.best_swap);
       } else {
         throw new Error("Advisor error");
       }
     } catch {
-      const fallback = {
-        best_swap:
-          category === "artisan_craftware"
-            ? "Lead-Free Fired Clay Stew Bowls (Asanka)"
-            : category === "clean_fuel"
-            ? "Carbonized Coconut-Shell Briquettes"
-            : "Unlined Bagasse Clamshell + Saline-Washed Leaves",
-        why_it_fits: "Handles >90C Ghanaian stews and hot meals with zero polymer leaching.",
-        trap_to_avoid: "Avoid scratched melamine/bamboo-resin bowls and thin LDPE bags for hot food.",
-        pre_sort_backhaul_tip:
-          "Keep dry corn husks, coconut shells, or clean rinsed PET separate from wet stew scraps so aboboyaa runners can collect on delivery.",
-      };
+      const fallback = getOfflineFallbackAdvice(dishType, category);
       setAdvice(fallback);
       setItemNeeded(fallback.best_swap);
     } finally {

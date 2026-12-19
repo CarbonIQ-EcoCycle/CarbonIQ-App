@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  getCanonicalSwapAdvice,
+  getOfflineFallbackAdvice,
+  type SwapAdvice,
+} from "@/lib/swapAdvisorCache";
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const SERVER_CACHE = new Map<string, SwapAdvice>();
 
 const SWAP_PROMPT = `You are CarbonIQ's Accra Vendor Supply Advisor ahead of Ghana's January 1, 2027 EPS (Styrofoam) ban.
 Given a food vendor's dish_type, category (eco_packaging | artisan_craftware | clean_fuel), and accra_zone, return ONLY valid JSON:
@@ -12,12 +18,37 @@ Given a food vendor's dish_type, category (eco_packaging | artisan_craftware | c
 }`;
 
 export async function POST(req: NextRequest) {
-  try {
-    const { dish_type, category, accra_zone } = await req.json();
-    const apiKey = process.env.GEMINI_API_KEY;
+  let dishType = "";
+  let category = "eco_packaging";
+  let accraZone = "UG Legon";
 
+  try {
+    const body = await req.json();
+    dishType = String(body?.dish_type || "");
+    category = String(body?.category || "eco_packaging");
+    accraZone = String(body?.accra_zone || "UG Legon");
+
+    // 1. Canonical short-circuit (zero Gemini tokens)
+    const canonical = getCanonicalSwapAdvice(dishType, category);
+    if (canonical) {
+      return NextResponse.json({ ok: true, cached: true, source: "canonical", advice: canonical });
+    }
+
+    // 2. Warm in-memory cache for repeat custom queries
+    const cacheKey = `${dishType.trim().toLowerCase()}|${category.trim().toLowerCase()}|${accraZone.trim().toLowerCase()}`;
+    const memHit = SERVER_CACHE.get(cacheKey);
+    if (memHit) {
+      return NextResponse.json({ ok: true, cached: true, source: "memory", advice: memHit });
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: "Missing GEMINI_API_KEY" }, { status: 500 });
+      return NextResponse.json({
+        ok: true,
+        cached: true,
+        source: "fallback",
+        advice: getOfflineFallbackAdvice(dishType, category),
+      });
     }
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`;
@@ -29,7 +60,7 @@ export async function POST(req: NextRequest) {
         contents: [
           {
             role: "user",
-            parts: [{ text: JSON.stringify({ dish_type, category, accra_zone }) }],
+            parts: [{ text: JSON.stringify({ dish_type: dishType, category, accra_zone: accraZone }) }],
           },
         ],
         generationConfig: {
@@ -40,16 +71,30 @@ export async function POST(req: NextRequest) {
     });
 
     if (!res.ok) {
-      return NextResponse.json({ error: "Gemini advisor unavailable" }, { status: 502 });
+      return NextResponse.json({
+        ok: true,
+        cached: true,
+        source: "fallback",
+        advice: getOfflineFallbackAdvice(dishType, category),
+      });
     }
 
     const data = await res.json();
-    const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text);
-    return NextResponse.json({ ok: true, advice: parsed });
-  } catch (err) {
-    return NextResponse.json(
-      { error: "Swap advisor failed", detail: err instanceof Error ? err.message : String(err) },
-      { status: 500 }
-    );
+    const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text) as SwapAdvice;
+
+    if (SERVER_CACHE.size >= 200) {
+      const oldestKey = SERVER_CACHE.keys().next().value;
+      if (oldestKey) SERVER_CACHE.delete(oldestKey);
+    }
+    SERVER_CACHE.set(cacheKey, parsed);
+
+    return NextResponse.json({ ok: true, cached: false, source: "gemini", advice: parsed });
+  } catch {
+    return NextResponse.json({
+      ok: true,
+      cached: true,
+      source: "fallback",
+      advice: getOfflineFallbackAdvice(dishType, category),
+    });
   }
 }
