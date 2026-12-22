@@ -58,20 +58,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="hidden lg:inline-flex items-center rounded-full bg-[#2A5C49] border border-[#4E9477]/40 px-3 py-1 text-[11px] font-semibold text-[#F4FAF7] whitespace-nowrap">
+                <span className="hidden lg:inline-flex items-center rounded-full bg-[#A64226] border border-[#D97706]/40 px-3 py-1 text-[11px] font-semibold text-[#FDE68A] whitespace-nowrap">
                   EPA EPS Ban &middot; Jan 1, 2027
                 </span>
+
+                <a
+                  href="https://carboniq-edge.vercel.app"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Open CarbonIQ Edge (Grill Smoke, Dual-Relay Cooling & HX711 Scale)"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#111317] hover:bg-[#27272A] border border-amber-500/50 px-3 py-1 text-[11px] font-bold text-[#FAF6EF] whitespace-nowrap transition"
+                >
+                  <span>Edge</span>
+                  <span className="text-amber-400" aria-hidden="true">&rarr;</span>
+                </a>
 
                 <a
                   href="https://eco-cycle-app-iota.vercel.app"
                   target="_blank"
                   rel="noreferrer"
                   title="Switch to EcoCycle Field OS (Recycling, Weighbridge & CBAM)"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#193B33] hover:bg-[#225045] border border-[#4E9477]/60 pl-1.5 pr-3 py-1 text-[11px] font-bold text-[#FAF6EF] whitespace-nowrap transition shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#111317] hover:bg-[#27272A] border border-[#D97706]/60 pl-1.5 pr-3 py-1 text-[11px] font-bold text-[#FAF6EF] whitespace-nowrap transition shadow-xs"
                 >
                   <EcoCycleSwitchMark className="h-5 w-5 shrink-0" />
                   <span>EcoCycle</span>
-                  <span className="text-[#AEEDCB]" aria-hidden="true">&rarr;</span>
+                  <span className="text-[#F59E0B]" aria-hidden="true">&rarr;</span>
                 </a>
               </div>
             </div>

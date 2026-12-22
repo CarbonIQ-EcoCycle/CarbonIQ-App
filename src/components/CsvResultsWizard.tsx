@@ -1124,13 +1124,13 @@ export default function CsvResultsWizard() {
                 </div>
 
                 <div
-                  style={{ background: "var(--ciq-accent-soft)", borderColor: "var(--ciq-signal, #15803d)" }}
+                  style={{ background: "var(--ciq-accent-soft)", borderColor: "var(--ciq-signal, #D97706)" }}
                   className="rounded-xl border p-4"
                 >
-                  <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[10px] font-bold uppercase">
+                  <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[10px] font-bold uppercase">
                     {analysis.savingsLabel}
                   </div>
-                  <div style={{ color: "var(--ciq-signal, #15803d)" }} className="mt-1 font-mono text-base font-extrabold">
+                  <div style={{ color: "var(--ciq-signal, #D97706)" }} className="mt-1 font-mono text-base font-extrabold">
                     {analysis.savingsValue}
                   </div>
                 </div>
@@ -1356,7 +1356,7 @@ export default function CsvResultsWizard() {
                   </button>
                   <button
                     type="submit"
-                    style={{ background: "var(--ciq-signal, #15803d)", color: "#ffffff" }}
+                    style={{ background: "var(--ciq-signal, #D97706)", color: "#ffffff" }}
                     className="min-h-[40px] rounded-xl px-5 py-2 text-xs font-extrabold shadow"
                   >
                     {voucherCode.trim() ? "Verify ECDSA Signature & Unlock Page 5 ✓" : "Log Pending Reference (Locked Until CIQ1 Voucher)"}
@@ -1373,12 +1373,12 @@ export default function CsvResultsWizard() {
               <div
                 style={{
                   background: "var(--ciq-accent-soft)",
-                  borderColor: "var(--ciq-signal, #15803d)",
+                  borderColor: "var(--ciq-signal, #D97706)",
                 }}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
               >
                 <div>
-                  <div style={{ color: "var(--ciq-signal, #15803d)" }} className="font-mono text-[11px] font-extrabold">
+                  <div style={{ color: "var(--ciq-signal, #D97706)" }} className="font-mono text-[11px] font-extrabold">
                     ✓ {receipt.statusLabel}
                   </div>
                   <h3 className="mt-0.5 text-base font-extrabold">
@@ -1436,11 +1436,11 @@ export default function CsvResultsWizard() {
                   <div className="text-[10px] font-bold uppercase opacity-75">{analysis.secondaryLabel}</div>
                   <div className="mt-1 font-mono text-sm font-extrabold">{analysis.secondaryValue}</div>
                 </div>
-                <div style={{ background: "var(--ciq-bg, #eef2f7)", borderColor: "var(--ciq-signal, #15803d)" }} className="rounded-xl border p-3.5">
-                  <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[10px] font-bold uppercase">
+                <div style={{ background: "var(--ciq-bg, #eef2f7)", borderColor: "var(--ciq-signal, #D97706)" }} className="rounded-xl border p-3.5">
+                  <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[10px] font-bold uppercase">
                     {analysis.savingsLabel}
                   </div>
-                  <div style={{ color: "var(--ciq-signal, #15803d)" }} className="mt-1 font-mono text-sm font-extrabold">
+                  <div style={{ color: "var(--ciq-signal, #D97706)" }} className="mt-1 font-mono text-sm font-extrabold">
                     {analysis.savingsValue}
                   </div>
                 </div>
@@ -1459,7 +1459,7 @@ export default function CsvResultsWizard() {
                         <span className="font-bold">{r.label}</span>
                         <span>
                           {r.baselineCostOrCo2.toFixed(1)} →{" "}
-                          <strong style={{ color: "var(--ciq-signal, #15803d)" }}>
+                          <strong style={{ color: "var(--ciq-signal, #D97706)" }}>
                             {r.optimizedCostOrCo2.toFixed(1)}
                           </strong>{" "}
                           (−{r.savingsPct.toFixed(1)}%)
@@ -1516,7 +1516,7 @@ export default function CsvResultsWizard() {
                         <td className="px-3 py-1.5">{r.rowNum}</td>
                         <td className="px-3 py-1.5 font-bold">{r.label}</td>
                         <td className="px-3 py-1.5">{r.baselineCostOrCo2.toFixed(2)}</td>
-                        <td className="px-3 py-1.5" style={{ color: "var(--ciq-signal, #15803d)" }}>
+                        <td className="px-3 py-1.5" style={{ color: "var(--ciq-signal, #D97706)" }}>
                           {r.optimizedCostOrCo2.toFixed(2)}
                         </td>
                         <td className="px-3 py-1.5">−{r.savingsPct.toFixed(1)}%</td>

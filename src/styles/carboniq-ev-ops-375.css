@@ -14,8 +14,8 @@
   --ev-border: var(--ciq-soft-border, #d1d5db);
   --ev-ink: var(--ciq-ink-dark, #1d1d1f);
   --ev-muted: var(--ciq-muted-text, #4b5563);
-  --ev-forest: var(--ciq-deep-forest, #193b33);
-  --ev-emerald: var(--ciq-eco-emerald, #15803d);
+  --ev-forest: var(--ciq-deep-forest, #111317);
+  --ev-emerald: var(--ciq-eco-emerald, #D97706);
   --ev-cobalt: #0b4f8a;
   --ev-danger: #b91c1c;
   --ev-danger-bg: #fef2f2;
@@ -44,7 +44,7 @@
     --ev-ink: #f3f6f4;
     --ev-muted: #a6b7b0;
     --ev-forest: #245749;
-    --ev-emerald: #22c55e;
+    --ev-emerald: #F59E0B;
     --ev-danger: #f87171;
     --ev-danger-bg: #2a1414;
     --ev-lane-a-bg: #11291e;
@@ -61,7 +61,7 @@
   --ev-ink: #f3f6f4;
   --ev-muted: #a6b7b0;
   --ev-forest: #245749;
-  --ev-emerald: #22c55e;
+  --ev-emerald: #F59E0B;
   --ev-danger: #f87171;
   --ev-danger-bg: #2a1414;
   --ev-lane-a-bg: #11291e;

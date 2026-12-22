@@ -424,7 +424,7 @@ export default function QuantumResearcherProPanel() {
               <span
                 style={{
                   background: proUnlocked ? "rgba(21,128,61,0.16)" : "rgba(29,78,216,0.14)",
-                  color: proUnlocked ? "var(--ciq-signal, #15803d)" : "var(--ciq-accent-2, #1d4ed8)",
+                  color: proUnlocked ? "var(--ciq-signal, #D97706)" : "var(--ciq-accent-2, #1d4ed8)",
                 }}
                 className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold"
               >
@@ -508,13 +508,13 @@ export default function QuantumResearcherProPanel() {
                 <>
                   <div className="mt-2 grid grid-cols-3 gap-2" style={{ fontVariantNumeric: "tabular-nums" }}>
                     <div
-                      style={{ background: "var(--ciq-bg, #eef2f7)", borderColor: "var(--ciq-signal, #15803d)" }}
+                      style={{ background: "var(--ciq-bg, #eef2f7)", borderColor: "var(--ciq-signal, #D97706)" }}
                       className="rounded-xl border p-2.5"
                     >
                       <div className="text-[10px] font-bold uppercase opacity-75">
                         {bench.exactUsed ? `Exact (2^${bench.n})` : "Best Found"}
                       </div>
-                      <div style={{ color: "var(--ciq-signal, #15803d)" }} className="mt-0.5 font-mono text-sm font-extrabold">
+                      <div style={{ color: "var(--ciq-signal, #D97706)" }} className="mt-0.5 font-mono text-sm font-extrabold">
                         E* = {bench.exactBestEnergy.toFixed(3)}
                       </div>
                       <div suppressHydrationWarning className="mt-0.5 font-mono text-[10px] opacity-80">

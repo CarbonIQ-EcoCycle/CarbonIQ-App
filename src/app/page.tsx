@@ -195,7 +195,7 @@ export default function SourcePage() {
       {/* Artisanal Hero Banner */}
       <section className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF3EE] dark:bg-[#19352B] px-3 py-1 text-[11px] font-semibold text-[#2A5C49] dark:text-[#A4DEC6]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#F8ECE2] dark:bg-[#2B1E18] px-3 py-1 text-[11px] font-semibold text-[#A64226] dark:text-[#F5C28B]">
             <PotterSealIcon className="h-3.5 w-3.5" />
             Real Ghanaian Craftsmanship &middot; Zero Melamine &middot; Zero Styrofoam
           </div>
@@ -249,9 +249,20 @@ export default function SourcePage() {
               })}
             </div>
 
+            {category === "clean_fuel" && (
+              <div className="rounded-xl bg-[#111317] border border-amber-500/40 p-3.5 text-xs text-[#FAF6EF] space-y-1">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                  Commercial Grill Kiosk Loop &middot; Smoke + Cooling + Briquettes
+                </div>
+                <p className="text-stone-300 leading-relaxed">
+                  Pair Old Fadama coconut-husk briquettes with a <strong className="text-white">CarbonIQ Edge</strong> dual-relay node (Relay 1 auto-exhaust cooling + Relay 2 midday chiller VPP) to cut indoor soot and unlock merchant credits.
+                </p>
+              </div>
+            )}
+
             {category === "artisan_craftware" && (
-              <div className="rounded-xl bg-[#EAF3EE] dark:bg-[#19352B] border border-[#C1DFD0] dark:border-[#2B5947] p-3.5 text-xs flex items-start gap-2.5 text-[#1C4032] dark:text-[#C2EBDA]">
-                <PotterSealIcon className="h-5 w-5 shrink-0 mt-0.5 text-[#2A5C49] dark:text-[#98DFC2]" />
+              <div className="rounded-xl bg-[#F8ECE2] dark:bg-[#2B1E18] border border-[#E5C4A8] dark:border-[#5C3A28] p-3.5 text-xs flex items-start gap-2.5 text-[#7A2E19] dark:text-[#C2EBDA]">
+                <PotterSealIcon className="h-5 w-5 shrink-0 mt-0.5 text-[#A64226] dark:text-[#F5C28B]" />
                 <div>
                   <strong>Melamine-Free Artisan Guarantee:</strong> Only lead-free clay pottery (<em>asanka</em>), calabash, solid carved wood, and woven serving baskets are permitted.
                 </div>
@@ -299,7 +310,7 @@ export default function SourcePage() {
                 <p className="text-[#9E2A2B] dark:text-[#F49A8A] font-semibold">
                   Avoid: {advice.trap_to_avoid}
                 </p>
-                <p className="text-[#2A5C49] dark:text-[#98DFC2] font-medium flex items-start gap-1.5 pt-1">
+                <p className="text-[#A64226] dark:text-[#F5C28B] font-medium flex items-start gap-1.5 pt-1">
                   <Recycle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                   <span>{advice.pre_sort_backhaul_tip}</span>
                 </p>
@@ -351,7 +362,7 @@ export default function SourcePage() {
                   type="checkbox"
                   checked={hasBackhaul}
                   onChange={(e) => setHasBackhaul(e.target.checked)}
-                  className="accent-[#2A5C49]"
+                  className="accent-[#A64226]"
                 />
                 <span>I pre-sort dry waste for backhaul pickup (creates sorter jobs)</span>
               </label>
@@ -376,7 +387,7 @@ export default function SourcePage() {
               </button>
 
               {statusMsg && (
-                <p className="text-xs font-semibold text-[#2A5C49] dark:text-[#98DFC2]">
+                <p className="text-xs font-semibold text-[#A64226] dark:text-[#F5C28B]">
                   {statusMsg}
                 </p>
               )}
@@ -412,7 +423,7 @@ export default function SourcePage() {
                   <span
                     className={`px-2 py-0.5 rounded ${
                       packResult.eps_ban_2027_legal
-                        ? "bg-[#EAF3EE] text-[#1C4032]"
+                        ? "bg-[#F8ECE2] text-[#7A2E19]"
                         : "bg-red-100 text-red-900"
                     }`}
                   >
@@ -421,7 +432,7 @@ export default function SourcePage() {
                   <span
                     className={`px-2 py-0.5 rounded ${
                       packResult.microwave_safe
-                        ? "bg-[#EAF3EE] text-[#1C4032]"
+                        ? "bg-[#F8ECE2] text-[#7A2E19]"
                         : "bg-[#FDF4E3] text-[#7A4E0B]"
                     }`}
                   >
@@ -430,7 +441,7 @@ export default function SourcePage() {
                   <span
                     className={`px-2 py-0.5 rounded ${
                       packResult.recyclable_or_compostable
-                        ? "bg-[#EAF3EE] text-[#1C4032]"
+                        ? "bg-[#F8ECE2] text-[#7A2E19]"
                         : "bg-[#EAE2D9] text-[#4C392E]"
                     }`}
                   >
@@ -449,7 +460,7 @@ export default function SourcePage() {
                         onClick={() => setBowlCheck("heavy_ceramic")}
                         className={`py-1.5 rounded border text-[11px] font-semibold ${
                           bowlCheck === "heavy_ceramic"
-                            ? "bg-[#2A5C49] text-white border-[#2A5C49]"
+                            ? "bg-[#A64226] text-white border-[#A64226]"
                             : "bg-white border-[#E5D8C7]"
                         }`}
                       >
@@ -479,7 +490,7 @@ export default function SourcePage() {
                 )}
 
                 <p>{packResult.verdict_note}</p>
-                <p className="text-[#2A5C49] dark:text-[#98DFC2] font-medium">
+                <p className="text-[#A64226] dark:text-[#F5C28B] font-medium">
                   Pre-Sort Tip: {packResult.sorting_guidance}
                 </p>
               </div>
@@ -518,7 +529,7 @@ export default function SourcePage() {
                       <h4 className="font-display text-sm font-bold">{s.business_name}</h4>
                       <p className="text-[11px] text-[#66564C] dark:text-[#C4B3A4]">{s.accra_zone}</p>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#2A5C49] dark:text-[#98DFC2] bg-[#EAF3EE] dark:bg-[#19352B] px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-[#A64226] dark:text-[#F5C28B] bg-[#F8ECE2] dark:bg-[#2B1E18] px-2 py-0.5 rounded">
                       GHS {Number(s.indicative_price_ghs).toFixed(2)}/{s.unit_label}
                     </span>
                   </div>

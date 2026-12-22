@@ -206,7 +206,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
             style={{ background: "var(--ciq-bg, #eef2f7)", borderColor: "var(--ciq-border, #d8e2ee)" }}
             className="rounded-xl border p-4"
           >
-            <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[11px] font-extrabold uppercase">
+            <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[11px] font-extrabold uppercase">
               1. Global Warming Portfolio: Long-Lived GHGs vs. Near-Term SLCPs
             </div>
 
@@ -291,9 +291,9 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
             </div>
 
             <div className="mt-3.5 grid grid-cols-3 gap-2 font-mono text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <div style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-signal, #15803d)" }} className="rounded-lg border p-2.5">
+              <div style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-signal, #D97706)" }} className="rounded-lg border p-2.5">
                 <div className="text-[10px] opacity-75">20-Yr Impact (GWP20)</div>
-                <div style={{ color: "var(--ciq-signal, #15803d)" }} className="mt-0.5 text-sm font-extrabold">
+                <div style={{ color: "var(--ciq-signal, #D97706)" }} className="mt-0.5 text-sm font-extrabold">
                   {forcing.totalGwp20Kt.toFixed(1)} kt
                 </div>
                 <div className="text-[10px] opacity-75">SLCP share: {forcing.slcpShare20Pct.toFixed(0)}%</div>

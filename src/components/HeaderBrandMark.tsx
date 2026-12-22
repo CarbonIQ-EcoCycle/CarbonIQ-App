@@ -18,11 +18,11 @@ export function HeaderBrandMark({ className = "h-9 w-9" }: MarkProps) {
       {/* Sprouting leaf */}
       <path
         d="M20 20C20 13.5 23.8 9.2 29.2 8.5C28.8 14.2 25.4 18.8 20 20Z"
-        fill="#4E9477"
+        fill="#D97706"
       />
       <path
         d="M20 20C19.6 15.2 16.5 11.8 12.2 11.4C12.8 15.8 15.7 19.1 20 20Z"
-        fill="#AEEDCB"
+        fill="#F59E0B"
         fillOpacity="0.85"
       />
       {/* Fired terracotta asanka bowl with interior grinding ribs */}
@@ -64,21 +64,21 @@ export function EcoCycleSwitchMark({ className = "h-5 w-5" }: MarkProps) {
       className={className}
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="10.5" fill="#193B33" stroke="#AEEDCB" strokeOpacity="0.5" />
+      <circle cx="12" cy="12" r="10.5" fill="#111317" stroke="#F59E0B" strokeOpacity="0.5" />
       <path
         d="M7.5 11.5A4.7 4.7 0 0 1 15.4 8.2"
-        stroke="#AEEDCB"
+        stroke="#F59E0B"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <path d="M15.8 6.2L16.3 8.8L13.7 8.5" fill="#AEEDCB" />
+      <path d="M15.8 6.2L16.3 8.8L13.7 8.5" fill="#F59E0B" />
       <path
         d="M16.5 12.5A4.7 4.7 0 0 1 8.6 15.8"
-        stroke="#4E9477"
+        stroke="#D97706"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <path d="M8.2 17.8L7.7 15.2L10.3 15.5" fill="#4E9477" />
+      <path d="M8.2 17.8L7.7 15.2L10.3 15.5" fill="#D97706" />
     </svg>
   );
 }

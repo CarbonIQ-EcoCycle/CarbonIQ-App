@@ -135,7 +135,7 @@ export default function MatchesPage() {
     <div className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
         <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
-          <div className="font-mono text-2xl font-bold text-[#2A5C49] dark:text-[#98DFC2]">{totalEps}</div>
+          <div className="font-mono text-2xl font-bold text-[#A64226] dark:text-[#F5C28B]">{totalEps}</div>
           <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Verified EPS Packs Cut</div>
         </div>
         <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
@@ -149,7 +149,7 @@ export default function MatchesPage() {
       </div>
 
       {statusMsg && (
-        <div className="rounded-xl bg-[#EAF3EE] dark:bg-[#19352B] border border-[#C1DFD0] dark:border-[#2B5947] px-4 py-2.5 text-xs font-semibold text-[#1C4032] dark:text-[#C2EBDA]">
+        <div className="rounded-xl bg-[#F8ECE2] dark:bg-[#2B1E18] border border-[#E5C4A8] dark:border-[#5C3A28] px-4 py-2.5 text-xs font-semibold text-[#7A2E19] dark:text-[#C2EBDA]">
           {statusMsg}
         </div>
       )}
@@ -184,13 +184,13 @@ export default function MatchesPage() {
                       {m.vendor_name} &middot; {m.item_needed} &middot; {m.weekly_qty} {m.unit_label}
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EAF3EE] text-[#1C4032]">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F8ECE2] text-[#7A2E19]">
                     {m.status}
                   </span>
                 </div>
 
                 {m.status === "delivered" && (
-                  <div className="text-[11px] font-mono text-[#2A5C49] dark:text-[#98DFC2]">
+                  <div className="text-[11px] font-mono text-[#A64226] dark:text-[#F5C28B]">
                     Logged: {m.eps_packs_displaced} EPS cut &middot; {m.sorted_backhaul_kg} kg backhaul &middot; {m.sorting_workdays_supported} workdays
                   </div>
                 )}
@@ -201,7 +201,7 @@ export default function MatchesPage() {
                       href={`https://wa.me/${m.supplier_whatsapp}?text=${waText}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#2A5C49] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#A64226] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
                     >
                       <PodChatIcon className="h-4 w-4" />
                       WhatsApp (POD)
@@ -239,7 +239,7 @@ export default function MatchesPage() {
       </div>
 
       <p className="text-[11px] text-[#66564C] dark:text-[#B3A193] text-center flex items-center justify-center gap-1.5">
-        <PotterSealIcon className="h-3.5 w-3.5 text-[#2A5C49] shrink-0" />
+        <PotterSealIcon className="h-3.5 w-3.5 text-[#A64226] shrink-0" />
         <span>
           Non-custodial (Ghana Act 987): CarbonIQ never holds deposits or requests MoMo PINs/OTPs. Settlement happens directly on delivery.
         </span>

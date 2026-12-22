@@ -66,7 +66,7 @@ export default function StreetCoverView({
               <StreetNavIcon size={14} className="h-3.5 w-3.5" />
               <span>{t.stHeroPillLeft}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-400">
               <ShieldCheckIcon size={14} className="h-3.5 w-3.5" />
               <span>{t.stHeroPillRight}</span>
             </span>
@@ -83,7 +83,7 @@ export default function StreetCoverView({
           <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {(
               [
-                [t.stMet1L, "100% RAM", "text-emerald-400"],
+                [t.stMet1L, "100% RAM", "text-amber-400"],
                 [t.stMet2L, "Zero PIN / OTP", "text-[#E8C55A]"],
                 [t.stMet3L, "RSA-4096 + PQC", "text-blue-400"],
                 [t.stMet4L, "112 \u00B7 292", "text-rose-400"],
@@ -181,7 +181,7 @@ export default function StreetCoverView({
               onClick={onJumpDocs}
               className={`flex min-h-[58px] items-center gap-3 rounded-2xl border px-3.5 py-3 text-start transition ${tile}`}
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
                 <BookDocsIcon size={16} className="h-4 w-4" />
               </span>
               <div className="min-w-0">
@@ -204,7 +204,7 @@ export default function StreetCoverView({
             <WarningTriangleIcon size={15} className="h-3.5 w-3.5 text-amber-400" />
             <span>{t.stAdvBadge}</span>
           </span>
-          <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+          <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold text-amber-400">
             {t.stAdvZero}
           </span>
         </div>
@@ -269,7 +269,7 @@ export default function StreetCoverView({
               <label
                 key={item.id}
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition ${
-                  checked ? "border-emerald-500/60 bg-emerald-500/10" : tile
+                  checked ? "border-amber-500/60 bg-amber-500/10" : tile
                 }`}
               >
                 <input
@@ -283,7 +283,7 @@ export default function StreetCoverView({
                       return next;
                     });
                   }}
-                  className="mt-1 h-4 w-4 shrink-0 accent-emerald-500"
+                  className="mt-1 h-4 w-4 shrink-0 accent-amber-500"
                 />
                 <div>
                   <div className="text-xs font-extrabold sm:text-sm">

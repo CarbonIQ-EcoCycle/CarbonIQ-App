@@ -59,7 +59,7 @@ const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     location: "Accra & Kumasi, Ghana",
     impactLink: "Youth circular entrepreneurship & plastic recovery training",
     url: "https://recycleupghana.org/",
-    accent: "#22c55e",
+    accent: "#F59E0B",
   },
   {
     id: "trashy-bags-africa",

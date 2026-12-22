@@ -459,7 +459,7 @@ export default function EuCbamProvenancePanel() {
             className="rounded-xl border px-3.5 py-1.5 text-end text-xs"
           >
             <span style={{ color: "var(--ciq-muted, #475569)" }}>{lt.cbamLocksActive}: </span>
-            <strong style={{ color: "var(--ciq-signal, #15803d)" }}>
+            <strong style={{ color: "var(--ciq-signal, #D97706)" }}>
               {summary.lockedCount} / {batches.length} {lt.cbamBatchesWord}
             </strong>
           </div>
@@ -488,7 +488,7 @@ export default function EuCbamProvenancePanel() {
               color:
                 (regime === "EU_2026" ? summary.euThresholdExceeded : summary.ukThresholdExceeded)
                   ? "#b91c1c"
-                  : "var(--ciq-signal, #15803d)",
+                  : "var(--ciq-signal, #D97706)",
             }}
             className="mt-0.5 text-[11px] font-bold"
           >
@@ -533,14 +533,14 @@ export default function EuCbamProvenancePanel() {
         <div
           style={{
             background: "var(--ciq-accent-soft)",
-            borderColor: "var(--ciq-signal, #15803d)",
+            borderColor: "var(--ciq-signal, #D97706)",
           }}
           className="rounded-xl border p-3.5"
         >
-          <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[10px] font-bold uppercase">
+          <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[10px] font-bold uppercase">
             Scrap Provenance Savings
           </div>
-          <div style={{ color: "var(--ciq-signal, #15803d)" }} className="mt-1 font-mono text-base font-extrabold">
+          <div style={{ color: "var(--ciq-signal, #D97706)" }} className="mt-1 font-mono text-base font-extrabold">
             {currencySymbol}
             {Math.round(summary.savings).toLocaleString()} saved
           </div>
@@ -756,7 +756,7 @@ export default function EuCbamProvenancePanel() {
           <div className="flex items-end sm:col-span-3">
             <button
               type="submit"
-              style={{ background: "var(--ciq-signal, #15803d)", color: "#ffffff" }}
+              style={{ background: "var(--ciq-signal, #D97706)", color: "#ffffff" }}
               className="min-h-[36px] rounded-lg px-4 py-1.5 text-xs font-extrabold"
             >
               Save Gate-Logged Batch (Awaiting Hub Weighbridge Lock)
@@ -806,7 +806,7 @@ export default function EuCbamProvenancePanel() {
               key={batch.batchId}
               style={{
                 background: "var(--ciq-bg, #eef2f7)",
-                borderColor: isLocked ? "var(--ciq-signal, #15803d)" : "var(--ciq-border, #d8e2ee)",
+                borderColor: isLocked ? "var(--ciq-signal, #D97706)" : "var(--ciq-border, #d8e2ee)",
               }}
               className="flex flex-col justify-between gap-3 rounded-xl border p-4"
             >
@@ -816,7 +816,7 @@ export default function EuCbamProvenancePanel() {
                   <span
                     style={{
                       background: isLocked ? "rgba(21, 128, 61, 0.16)" : "rgba(217, 119, 6, 0.16)",
-                      color: isLocked ? "var(--ciq-signal, #15803d)" : "#b45309",
+                      color: isLocked ? "var(--ciq-signal, #D97706)" : "#b45309",
                     }}
                     className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold"
                   >
@@ -858,7 +858,7 @@ export default function EuCbamProvenancePanel() {
                     </div>
                     <div>
                       Actual (Dir+Pre):{" "}
-                      <strong style={{ color: isLocked ? "var(--ciq-signal, #15803d)" : "#b45309" }}>
+                      <strong style={{ color: isLocked ? "var(--ciq-signal, #D97706)" : "#b45309" }}>
                         {actualTotalSee.toFixed(2)} tCO2e/t
                       </strong>{" "}
                       {isLocked ? "(verified lock)" : "(reverts to default)"}

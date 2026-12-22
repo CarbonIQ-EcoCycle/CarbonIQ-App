@@ -437,7 +437,7 @@ export default function HighPrecisionWeatherEngine() {
       ? { label: "Elevated Convective / Storm Risk", color: "#b91c1c" }
       : (cape !== null && cape >= 400) || (gusts !== null && gusts >= 32)
       ? { label: "Moderate Instability / Showers", color: "var(--ciq-accent, #b45309)" }
-      : { label: "Stable Boundary Layer", color: "var(--ciq-signal, #15803d)" };
+      : { label: "Stable Boundary Layer", color: "var(--ciq-signal, #D97706)" };
 
   return (
     <section
@@ -480,7 +480,7 @@ export default function HighPrecisionWeatherEngine() {
                 borderColor: "var(--ciq-border, #d6cbb8)",
                 color:
                   snap?.source === "LIVE_SUPER_ENSEMBLE"
-                    ? "var(--ciq-signal, #15803d)"
+                    ? "var(--ciq-signal, #D97706)"
                     : "var(--ciq-muted, #57534e)",
               }}
               className="rounded-full border px-3 py-1 font-mono text-[11px] font-bold"
@@ -581,7 +581,7 @@ export default function HighPrecisionWeatherEngine() {
             style={{ background: "var(--ciq-bg, #f6f1e7)", borderColor: "var(--ciq-border, #d6cbb8)" }}
             className="rounded-lg border p-3 text-xs"
           >
-            <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[10px] font-bold uppercase">
+            <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[10px] font-bold uppercase">
               {t.wxSolarWindow}
             </div>
             <div className="mt-1 font-mono font-bold">{snap?.bestSolarWindow || "Calculating..."}</div>

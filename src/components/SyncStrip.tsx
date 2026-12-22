@@ -44,7 +44,7 @@ export default function SyncStrip() {
         <span className="flex items-center gap-2">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              !online || queued > 0 ? "bg-[#C68425]" : "bg-[#2A5C49]"
+              !online || queued > 0 ? "bg-[#C68425]" : "bg-[#A64226]"
             }`}
           />
           <span>

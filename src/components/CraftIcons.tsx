@@ -10,7 +10,7 @@ export function AsankaBrandMark({ className = "h-9 w-9" }: IconProps) {
       <rect width="40" height="40" rx="10" fill="#35231B" />
       <path d="M9 22C9 28.5 14 32 20 32C26 32 31 28.5 31 22H9Z" fill="#A64226" />
       <path d="M12 24.5H28M14 27.5H26" stroke="#FAF6EF" strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.65" />
-      <path d="M20 20C20 13.5 24.5 9.5 30 9C29.5 14.5 26 19 20 20Z" fill="#4E9477" />
+      <path d="M20 20C20 13.5 24.5 9.5 30 9C29.5 14.5 26 19 20 20Z" fill="#D97706" />
       <path d="M20 20C19 14.5 15.5 11.5 11.5 11.5C12.5 16 15.5 19.2 20 20Z" fill="#C68425" />
       <path d="M20 20L27 12" stroke="#FAF6EF" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.8" />
     </svg>
@@ -22,7 +22,7 @@ export function EcoPackIcon({ className = "h-5 w-5" }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <path d="M4 13.5L6.5 19H17.5L20 13.5H4Z" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
       <path d="M5.5 13.5L7.5 9.5H16.5L18.5 13.5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M12 9.5C12 6.2 14.8 4 18.5 4C18 7.2 15.5 9.5 12 9.5Z" fill="#2A5C49" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M12 9.5C12 6.2 14.8 4 18.5 4C18 7.2 15.5 9.5 12 9.5Z" fill="#A64226" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -117,7 +117,7 @@ export function AsankaTrimBar() {
           <pattern id="asanka-weave" width="36" height="8" patternUnits="userSpaceOnUse">
             <rect width="36" height="8" fill="#A64226" />
             <path d="M0 4L6 0L12 4L6 8Z" fill="#C68425" fillOpacity="0.8" />
-            <path d="M18 4L24 0L30 4L24 8Z" fill="#2A5C49" fillOpacity="0.9" />
+            <path d="M18 4L24 0L30 4L24 8Z" fill="#A64226" fillOpacity="0.9" />
             <circle cx="15" cy="4" r="1.2" fill="#FAF6EF" fillOpacity="0.7" />
             <circle cx="33" cy="4" r="1.2" fill="#FAF6EF" fillOpacity="0.7" />
           </pattern>
@@ -136,7 +136,7 @@ export function ArtisanalHeroArt({ className = "w-full max-w-[260px] h-auto" }: 
       <ellipse cx="140" cy="122" rx="108" ry="11" fill="#E3D2BE" />
 
       {/* Waakye leaf bundle (left) */}
-      <path d="M44 114C34 90 48 64 76 58C78 82 68 106 44 114Z" fill="#2A5C49" />
+      <path d="M44 114C34 90 48 64 76 58C78 82 68 106 44 114Z" fill="#A64226" />
       <path d="M58 116C56 88 76 66 102 68C98 92 84 112 58 116Z" fill="#3B7A62" />
       <path d="M52 104L72 68M68 108L92 76" stroke="#FAF6EF" strokeWidth="1.4" strokeLinecap="round" strokeOpacity="0.65" />
       <path d="M48 104C62 102 74 106 84 112" stroke="#C68425" strokeWidth="2.4" strokeLinecap="round" />
@@ -167,7 +167,7 @@ export function EmptyBasketArt({ className = "w-28 h-24 mx-auto" }: IconProps) {
       <path d="M40 46C40 31 49 21 60 21C71 21 80 31 80 46" stroke="#A64226" strokeWidth="3.5" strokeLinecap="round" />
       <path d="M26 46H94L86 80H34L26 46Z" fill="#C68425" fillOpacity="0.25" stroke="#241914" strokeWidth="2.5" strokeLinejoin="round" />
       <path d="M44 46L48 80M60 46V80M76 46L72 80M30 62H90" stroke="#A64226" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M68 44C70 34 79 29 88 30C86 38 78 44 68 44Z" fill="#2A5C49" />
+      <path d="M68 44C70 34 79 29 88 30C86 38 78 44 68 44Z" fill="#A64226" />
     </svg>
   );
 }
@@ -177,21 +177,21 @@ export function EmptySealArt({ className = "w-28 h-24 mx-auto" }: IconProps) {
     <svg viewBox="0 0 120 100" fill="none" className={className} aria-hidden="true">
       <circle cx="60" cy="50" r="38" fill="#F3E7D7" />
       <circle cx="60" cy="50" r="27" fill="#A64226" fillOpacity="0.14" stroke="#A64226" strokeWidth="2.5" />
-      <circle cx="60" cy="50" r="20" stroke="#2A5C49" strokeWidth="1.5" strokeDasharray="3 3" />
+      <circle cx="60" cy="50" r="20" stroke="#A64226" strokeWidth="1.5" strokeDasharray="3 3" />
       <path d="M46 53H74C74 62 68 67 60 67C52 67 46 62 46 53Z" fill="#A64226" />
-      <path d="M60 51C60 43 65 37 73 36C72 44 67 50 60 51Z" fill="#2A5C49" />
+      <path d="M60 51C60 43 65 37 73 36C72 44 67 50 60 51Z" fill="#A64226" />
     </svg>
   );
 }
 export function EcoCycleMark({ className = "h-9 w-9" }: IconProps) {
   return (
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#193B33" />
-      <path d="M11.5 16.5A9.5 9.5 0 0 1 28 13.5" stroke="#AEEDCB" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M25.5 10.2L28.8 14L24.5 15.6" stroke="#AEEDCB" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M28.5 23.5A9.5 9.5 0 0 1 12 26.5" stroke="#4E9477" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M14.5 29.8L11.2 26L15.5 24.4" stroke="#4E9477" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M20 25C20 18.8 23.6 15.5 28 15C27.4 20.2 24.4 24.2 20 25Z" fill="#AEEDCB" />
+      <rect width="40" height="40" rx="10" fill="#111317" />
+      <path d="M11.5 16.5A9.5 9.5 0 0 1 28 13.5" stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M25.5 10.2L28.8 14L24.5 15.6" stroke="#F59E0B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M28.5 23.5A9.5 9.5 0 0 1 12 26.5" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M14.5 29.8L11.2 26L15.5 24.4" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 25C20 18.8 23.6 15.5 28 15C27.4 20.2 24.4 24.2 20 25Z" fill="#F59E0B" />
     </svg>
   );
 }

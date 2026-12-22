@@ -321,7 +321,7 @@ export default function SupplierBoardPage() {
       </div>
 
       {bannerMsg && (
-        <div className="rounded-xl bg-[#EAF3EE] dark:bg-[#19352B] border border-[#C1DFD0] dark:border-[#2B5947] px-4 py-3 text-xs text-[#1C4032] dark:text-[#C2EBDA] flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl bg-[#F8ECE2] dark:bg-[#2B1E18] border border-[#E5C4A8] dark:border-[#5C3A28] px-4 py-3 text-xs text-[#7A2E19] dark:text-[#C2EBDA] flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold">{bannerMsg}</span>
           <Link href="/matches" className="underline font-bold">
             Open Matches &amp; Jobs &rarr;
@@ -438,7 +438,7 @@ export default function SupplierBoardPage() {
                   </div>
 
                   {req.has_sorted_backhaul && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2A5C49] dark:text-[#98DFC2]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#A64226] dark:text-[#F5C28B]">
                       <Recycle className="h-3.5 w-3.5 shrink-0" />
                       <span>Pre-sorted backhaul ready ({req.backhaul_stream?.replace(/_/g, " ")})</span>
                     </div>
@@ -461,12 +461,12 @@ export default function SupplierBoardPage() {
                                 {q.supplier_zone} &middot; Delivery GHS {q.delivery_fee_ghs.toFixed(0)} &middot; {q.lead_time_hours}h lead
                               </div>
                             </div>
-                            <span className="font-mono text-xs font-bold text-[#2A5C49] dark:text-[#98DFC2]">
+                            <span className="font-mono text-xs font-bold text-[#A64226] dark:text-[#F5C28B]">
                               GHS {q.unit_price_ghs.toFixed(2)}/{req.unit_label}
                             </span>
                           </div>
                           {q.backhaul_pickup_offered && (
-                            <div className="text-[11px] text-[#2A5C49] dark:text-[#98DFC2] font-medium">
+                            <div className="text-[11px] text-[#A64226] dark:text-[#F5C28B] font-medium">
                               Includes pre-sorted waste backhaul pickup
                             </div>
                           )}
@@ -474,7 +474,7 @@ export default function SupplierBoardPage() {
                             type="button"
                             disabled={acceptingId === q.id}
                             onClick={() => acceptQuote(req, q)}
-                            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#2A5C49] hover:bg-[#1F4738] text-white py-2 text-xs font-bold disabled:opacity-60 transition"
+                            className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#A64226] hover:bg-[#1F4738] text-white py-2 text-xs font-bold disabled:opacity-60 transition"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             {acceptingId === q.id ? "Recording Match..." : "Accept Quote & Create Match"}
@@ -580,12 +580,12 @@ export default function SupplierBoardPage() {
               </label>
             </div>
 
-            <label className="flex items-start gap-2 text-xs font-medium text-[#2A5C49] dark:text-[#98DFC2]">
+            <label className="flex items-start gap-2 text-xs font-medium text-[#A64226] dark:text-[#F5C28B]">
               <input
                 type="checkbox"
                 checked={melamineFree}
                 onChange={(e) => setMelamineFree(e.target.checked)}
-                className="mt-0.5 accent-[#2A5C49]"
+                className="mt-0.5 accent-[#A64226]"
               />
               <span>I attest this batch is 100% EPS-free, lead-free, and contains ZERO melamine/bamboo-resin.</span>
             </label>
@@ -722,17 +722,17 @@ export default function SupplierBoardPage() {
                 type="checkbox"
                 checked={obSortedFeedstock}
                 onChange={(e) => setObSortedFeedstock(e.target.checked)}
-                className="accent-[#2A5C49]"
+                className="accent-[#A64226]"
               />
               <span>Uses pre-sorted local feedstock / supports paid sorting jobs</span>
             </label>
 
-            <label className="flex items-start gap-2 text-xs font-semibold text-[#2A5C49] dark:text-[#98DFC2]">
+            <label className="flex items-start gap-2 text-xs font-semibold text-[#A64226] dark:text-[#F5C28B]">
               <input
                 type="checkbox"
                 checked={obMelamineFree}
                 onChange={(e) => setObMelamineFree(e.target.checked)}
-                className="mt-0.5 accent-[#2A5C49]"
+                className="mt-0.5 accent-[#A64226]"
               />
               <span className="flex items-start gap-1">
                 <PotterSealIcon className="h-4 w-4 shrink-0 mt-0.5" />

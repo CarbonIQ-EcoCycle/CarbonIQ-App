@@ -94,7 +94,7 @@ export default function MobileAppDownloadModal({
           <div className={`rounded-2xl border p-4 space-y-3 ${inner}`}>
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-black">{t.appAndTitle}</div>
-              <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-black text-emerald-400">
+              <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-black text-amber-400">
                 Capacitor Native
               </span>
             </div>

@@ -241,7 +241,7 @@ export default function SosStrandedDrawer({
               href={`https://wa.me/?text=${encoded}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center rounded-xl bg-emerald-500 px-3.5 text-xs font-black text-slate-950"
+              className="inline-flex min-h-[40px] items-center rounded-xl bg-amber-500 px-3.5 text-xs font-black text-slate-950"
             >
               {t.sosWaBtn}
             </a>

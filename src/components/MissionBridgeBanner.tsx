@@ -166,7 +166,7 @@ export default function MissionBridgeBanner() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div style={{ maxWidth: 860 }}>
             <div
-              style={{ color: "var(--ciq-signal, #15803d)" }}
+              style={{ color: "var(--ciq-signal, #D97706)" }}
               className="text-[11px] font-bold uppercase tracking-wider"
             >
               {t.missionKicker}
@@ -316,7 +316,7 @@ export default function MissionBridgeBanner() {
                   className="rounded-md border p-2.5 text-xs leading-relaxed"
                 >
                   <div
-                    style={{ color: "var(--ciq-signal, #15803d)" }}
+                    style={{ color: "var(--ciq-signal, #D97706)" }}
                     className="text-[10px] font-bold uppercase tracking-wider"
                   >
                     {t.sdgPolicyLabel}
@@ -351,7 +351,7 @@ export default function MissionBridgeBanner() {
                       style={{
                         color:
                           pillar.key === "bridge"
-                            ? "var(--ciq-signal, #15803d)"
+                            ? "var(--ciq-signal, #D97706)"
                             : "var(--ciq-accent, #b45309)",
                       }}
                       className="text-[10px] font-bold uppercase tracking-wider"

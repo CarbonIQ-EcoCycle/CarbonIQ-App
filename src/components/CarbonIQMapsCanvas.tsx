@@ -223,7 +223,7 @@ function buildOverlayGeoJson(
   ];
 
   const haloColor =
-    pm25 === null ? "#14b8a6" : pm25 <= 15 ? "#22c55e" : pm25 <= 35 ? "#f59e0b" : "#ef4444";
+    pm25 === null ? "#14b8a6" : pm25 <= 15 ? "#F59E0B" : pm25 <= 35 ? "#f59e0b" : "#ef4444";
 
   return {
     routes: {
@@ -1312,7 +1312,7 @@ export default function CarbonIQMapsCanvas() {
                 ({verifiedHemi} · {verifiedDms} · WGS84 {focus.lat.toFixed(8)}, {focus.lng.toFixed(8)})
               </span>
               {gpsVector && (
-                <span className="ml-2 font-mono text-[11px] font-bold" style={{ color: "var(--ciq-signal, #15803d)" }}>
+                <span className="ml-2 font-mono text-[11px] font-bold" style={{ color: "var(--ciq-signal, #D97706)" }}>
                   · {unitSystem === "imperial" ? `${(gpsVector.km * 0.621371).toFixed(2)} mi` : `${gpsVector.km.toFixed(2)} km`}{" "}
                   @ {Math.round(gpsVector.bearing)}° {compassCardinal(gpsVector.bearing)}
                   {userGps?.accuracyM !== null && userGps?.accuracyM !== undefined ? ` (±${userGps.accuracyM}m)` : ""}
@@ -1387,7 +1387,7 @@ export default function CarbonIQMapsCanvas() {
               }}
               className="rounded-lg border p-3 text-xs"
             >
-              <div style={{ color: "var(--ciq-signal, #15803d)" }} className="text-[10px] font-bold uppercase">
+              <div style={{ color: "var(--ciq-signal, #D97706)" }} className="text-[10px] font-bold uppercase">
                 {t.mapQuboAuditTitle}
               </div>
               <div className="mt-1 font-mono text-sm font-extrabold">

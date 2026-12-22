@@ -325,7 +325,7 @@ export default function GlobalCoordinateEngine() {
     pm25Val === null
       ? "var(--ciq-muted, #57534e)"
       : pm25Val <= 15
-      ? "var(--ciq-signal, #15803d)"
+      ? "var(--ciq-signal, #D97706)"
       : pm25Val <= 35
       ? "var(--ciq-accent, #b45309)"
       : "#b91c1c";
@@ -376,7 +376,7 @@ export default function GlobalCoordinateEngine() {
                 borderColor: "var(--ciq-border, #d6cbb8)",
                 color:
                   snapshot?.source === "LIVE_CAMS"
-                    ? "var(--ciq-signal, #15803d)"
+                    ? "var(--ciq-signal, #D97706)"
                     : "var(--ciq-muted, #57534e)",
               }}
               className="rounded-full border px-3 py-1 font-mono text-[11px] font-bold"
