@@ -42,6 +42,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   EPA EPS Ban &middot; Jan 1, 2027
                 </span>
 
+                <Link
+                  href="/footprint"
+                  title="Accra Market Units, FLEGT Legal Timber & Import/Individual Carbon Studio"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-300 whitespace-nowrap transition"
+                >
+                  <span>Footprint &amp; Timber</span>
+                </Link>
+
                 <a
                   href="https://carboniq-edge.vercel.app"
                   target="_blank"

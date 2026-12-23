@@ -1,5 +1,7 @@
 "use client";
 
+import RestaurantFootprintStudio from "@/components/RestaurantFootprintStudio";
+
 import { useEffect, useState } from "react";
 import { getCachedSwapAdvice, saveCachedSwapAdvice, getOfflineFallbackAdvice } from "@/lib/swapAdvisorCache";
 import Link from "next/link";
@@ -378,6 +380,7 @@ export default function SourcePage() {
                     <option value="coconut_shells">Pre-sorted Dry Coconut Husks (Old Fadama Briquettes)</option>
                     <option value="PALM_KERNEL_SHELL">Palm Kernel Shells (PALM_KERNEL_SHELL — High-Heat PKS Briquettes)</option>
                     <option value="PALM_EFB_FIBER">Palm Empty Fruit Bunches (PALM_EFB_FIBER — Post-EPS Takeaway Pulp)</option>
+                    <option value="FLEGT_TIMBER_KRAFT">Responsibly Sourced Timber / Kraft Offcuts (FLEGT-VPA / FSC)</option>
                     <option value="clean_pet">Rinsed &amp; Sorted PET Bottles / Rigid PP Tubs (EcoCycle Hub)</option>
                   </select>
                   {(backhaulStream === "PALM_EFB_FIBER" || backhaulStream === "PALM_KERNEL_SHELL") && (
@@ -561,6 +564,8 @@ export default function SourcePage() {
           </section>
         </div>
       </div>
+    
+      <RestaurantFootprintStudio />
     </div>
   );
 }
