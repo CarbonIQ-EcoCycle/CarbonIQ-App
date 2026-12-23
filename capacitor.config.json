@@ -1,12 +1,18 @@
 {
-  "appId": "com.carboniq.app",
+  "appId": "com.carboniq.supply",
   "appName": "CarbonIQ",
-  "webDir": "out",
-  "backgroundColor": "#193B33",
+  "webDir": "public",
+  "backgroundColor": "#111317",
   "server": {
-    "androidScheme": "https"
+    "url": "https://carbon-iq-app.vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "carbon-iq-app.vercel.app",
+      "*.supabase.co"
+    ]
   },
   "android": {
-    "backgroundColor": "#193B33"
+    "backgroundColor": "#111317",
+    "allowMixedContent": false
   }
 }
