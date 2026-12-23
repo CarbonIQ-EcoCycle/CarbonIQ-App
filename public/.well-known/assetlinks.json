@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.carboniq.supply",
+      "sha256_cert_fingerprints": [
+        "2F:95:99:D0:CC:00:22:CD:0B:C1:DB:FF:08:92:10:39:79:31:54:D2:E7:AD:6A:73:4C:A8:0C:2D:26:91:E8:EC"
+      ]
+    }
+  }
+]
