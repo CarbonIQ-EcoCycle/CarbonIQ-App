@@ -96,3 +96,11 @@ body {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
+
+:root {
+  --ciq-stone-canvas: #f7f6f2;
+  --ciq-ink: #111317;
+  --ciq-ochre: #d97706;
+  --ciq-border: #d6d3cd;
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }

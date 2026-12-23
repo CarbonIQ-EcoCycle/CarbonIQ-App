@@ -151,7 +151,7 @@
   .bg-\[\#ffffff\],
   .bg-\[\#FFFFFF\],
   .bg-\[\#fffdf9\],
-  .bg-\[\#FFFDF9\],
+  .bg-\[\#FFFFFF\],
   .bg-\[\#fdfbf7\],
   .bg-\[\#FDFBF7\]
 ) {
@@ -215,7 +215,7 @@
   .from-stone-50,
   .from-slate-50,
   .from-\[\#FAF7F2\],
-  .from-\[\#FFFDF9\],
+  .from-\[\#FFFFFF\],
   .from-\[\#F8F5EE\]
 ) {
   --tw-gradient-from: #0c172b !important;

@@ -36,15 +36,15 @@ export default function SyncStrip() {
     <div
       className={`border-b text-xs font-medium ${
         !online || queued > 0
-          ? "bg-[#FDF4E3] text-[#7A4E0B] border-[#E8CE9B] dark:bg-[#2B200E] dark:text-[#F5D08A] dark:border-[#4D3A17]"
-          : "bg-[#F3EAE0] text-[#4C392E] border-[#E5D8C7] dark:bg-[#1D1511] dark:text-[#D5C3B3] dark:border-[#3A2B22]"
+          ? "bg-[#FFFBEB] text-[#92400E] border-[#FCD34D] dark:bg-[#1C1917] dark:text-[#F5D08A] dark:border-[#4D3A17]"
+          : "bg-[#EFECE6] text-[#292524] border-[#D6D3CD] dark:bg-[#1D1511] dark:text-[#D5C3B3] dark:border-[#3A2B22]"
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <span className="flex items-center gap-2">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              !online || queued > 0 ? "bg-[#C68425]" : "bg-[#A64226]"
+              !online || queued > 0 ? "bg-[#D97706]" : "bg-[#D97706]"
             }`}
           />
           <span>
@@ -59,7 +59,7 @@ export default function SyncStrip() {
           <button
             onClick={handleSync}
             disabled={syncing}
-            className="rounded-md px-2.5 py-0.5 bg-[#A64226] text-[#FAF6EF] font-semibold"
+            className="rounded-md px-2.5 py-0.5 bg-[#D97706] text-[#F7F6F2] font-semibold"
           >
             {syncing ? "Syncing..." : "Sync Now"}
           </button>

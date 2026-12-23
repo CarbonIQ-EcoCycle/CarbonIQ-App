@@ -134,35 +134,35 @@ export default function MatchesPage() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
-          <div className="font-mono text-2xl font-bold text-[#A64226] dark:text-[#F5C28B]">{totalEps}</div>
-          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Verified EPS Packs Cut</div>
+        <div className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-4">
+          <div className="font-mono text-2xl font-bold text-[#D97706] dark:text-[#F5C28B]">{totalEps}</div>
+          <div className="text-xs text-[#57534E] dark:text-[#94A3B8] mt-0.5">Verified EPS Packs Cut</div>
         </div>
-        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
-          <div className="font-mono text-2xl font-bold text-[#A64226] dark:text-[#F09A7A]">{totalBackhaulKg.toFixed(1)} kg</div>
-          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Sorted Backhaul Weighed</div>
+        <div className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-4">
+          <div className="font-mono text-2xl font-bold text-[#D97706] dark:text-[#F59E0B]">{totalBackhaulKg.toFixed(1)} kg</div>
+          <div className="text-xs text-[#57534E] dark:text-[#94A3B8] mt-0.5">Sorted Backhaul Weighed</div>
         </div>
-        <div className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4">
-          <div className="font-mono text-2xl font-bold text-[#C68425] dark:text-[#F5D08A]">{totalWorkdays.toFixed(1)}</div>
-          <div className="text-xs text-[#66564C] dark:text-[#C4B3A4] mt-0.5">Sorter Workdays Logged</div>
+        <div className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-4">
+          <div className="font-mono text-2xl font-bold text-[#D97706] dark:text-[#F5D08A]">{totalWorkdays.toFixed(1)}</div>
+          <div className="text-xs text-[#57534E] dark:text-[#94A3B8] mt-0.5">Sorter Workdays Logged</div>
         </div>
       </div>
 
       {statusMsg && (
-        <div className="rounded-xl bg-[#F8ECE2] dark:bg-[#2B1E18] border border-[#E5C4A8] dark:border-[#5C3A28] px-4 py-2.5 text-xs font-semibold text-[#7A2E19] dark:text-[#C2EBDA]">
+        <div className="rounded-xl bg-[#EFECE6] dark:bg-[#2B1E18] border border-[#E5C4A8] dark:border-[#5C3A28] px-4 py-2.5 text-xs font-semibold text-[#7A2E19] dark:text-[#C2EBDA]">
           {statusMsg}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-[#E5D8C7] bg-[#FFFDF9] dark:bg-[#211813] p-6 text-xs text-[#66564C]">
+        <div className="rounded-2xl border border-[#D6D3CD] bg-[#FFFFFF] dark:bg-[#11141B] p-6 text-xs text-[#57534E]">
           Loading confirmed matches...
         </div>
       ) : matches.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D8C5B0] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-8 text-center space-y-2.5">
+        <div className="rounded-2xl border border-dashed border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-8 text-center space-y-2.5">
           <EmptySealArt />
           <p className="font-display text-base font-bold">No confirmed vendor-supplier matches yet</p>
-          <p className="text-xs text-[#66564C] dark:text-[#C4B3A4] max-w-md mx-auto">
+          <p className="text-xs text-[#57534E] dark:text-[#94A3B8] max-w-md mx-auto">
             Accept a live quote on Supplier Board to record a match here. All KPI totals stay at 0 until deliveries are confirmed.
           </p>
         </div>
@@ -175,22 +175,22 @@ export default function MatchesPage() {
             return (
               <div
                 key={m.event_uuid}
-                className="rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] p-4 space-y-3"
+                className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="font-display text-base font-bold">{m.supplier_name}</h3>
-                    <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
+                    <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">
                       {m.vendor_name} &middot; {m.item_needed} &middot; {m.weekly_qty} {m.unit_label}
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F8ECE2] text-[#7A2E19]">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EFECE6] text-[#7A2E19]">
                     {m.status}
                   </span>
                 </div>
 
                 {m.status === "delivered" && (
-                  <div className="text-[11px] font-mono text-[#A64226] dark:text-[#F5C28B]">
+                  <div className="text-[11px] font-mono text-[#D97706] dark:text-[#F5C28B]">
                     Logged: {m.eps_packs_displaced} EPS cut &middot; {m.sorted_backhaul_kg} kg backhaul &middot; {m.sorting_workdays_supported} workdays
                   </div>
                 )}
@@ -201,7 +201,7 @@ export default function MatchesPage() {
                       href={`https://wa.me/${m.supplier_whatsapp}?text=${waText}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#A64226] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#D97706] hover:bg-[#1F4738] text-white py-2 text-xs font-bold transition"
                     >
                       <PodChatIcon className="h-4 w-4" />
                       WhatsApp (POD)
@@ -215,7 +215,7 @@ export default function MatchesPage() {
                       setBackhaulKg(String(m.sorted_backhaul_kg || 0));
                       setWorkdays(String(m.sorting_workdays_supported || 0));
                     }}
-                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#A64226] text-[#A64226] dark:text-[#F09A7A] py-2 text-xs font-bold hover:bg-[#FAF1EC] dark:hover:bg-[#2F1B15] transition"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D97706] text-[#D97706] dark:text-[#F59E0B] py-2 text-xs font-bold hover:bg-[#FAF1EC] dark:hover:bg-[#2F1B15] transition"
                   >
                     <VerifiedCheckIcon className="h-4 w-4" />
                     {m.status === "delivered" ? "Edit Delivery Log" : "Confirm Delivery"}
@@ -231,15 +231,15 @@ export default function MatchesPage() {
         <button
           onClick={exportCsv}
           disabled={matches.length === 0}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#211813] px-5 py-3 text-xs font-bold disabled:opacity-50 hover:border-[#A64226]/50 transition"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] px-5 py-3 text-xs font-bold disabled:opacity-50 hover:border-[#D97706]/50 transition"
         >
-          <CsvManifestIcon className="h-4 w-4 text-[#A64226] shrink-0" />
+          <CsvManifestIcon className="h-4 w-4 text-[#D97706] shrink-0" />
           <span>Export Verified EPA / Transition CSV</span>
         </button>
       </div>
 
-      <p className="text-[11px] text-[#66564C] dark:text-[#B3A193] text-center flex items-center justify-center gap-1.5">
-        <PotterSealIcon className="h-3.5 w-3.5 text-[#A64226] shrink-0" />
+      <p className="text-[11px] text-[#57534E] dark:text-[#94A3B8] text-center flex items-center justify-center gap-1.5">
+        <PotterSealIcon className="h-3.5 w-3.5 text-[#D97706] shrink-0" />
         <span>
           Non-custodial (Ghana Act 987): CarbonIQ never holds deposits or requests MoMo PINs/OTPs. Settlement happens directly on delivery.
         </span>
@@ -249,10 +249,10 @@ export default function MatchesPage() {
         <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
           <form
             onSubmit={saveDeliveryLog}
-            className="w-full max-w-md rounded-2xl border border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#1C1410] p-5 space-y-3 shadow-xl"
+            className="w-full max-w-md rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#1C1410] p-5 space-y-3 shadow-xl"
           >
             <h3 className="font-display text-base font-bold">Confirm Delivery &amp; Real Impact</h3>
-            <p className="text-xs text-[#66564C] dark:text-[#C4B3A4]">
+            <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">
               {loggingMatch.vendor_name} &larr; {loggingMatch.supplier_name} ({loggingMatch.item_needed})
             </p>
 
@@ -263,7 +263,7 @@ export default function MatchesPage() {
                 min="0"
                 value={epsCut}
                 onChange={(e) => setEpsCut(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
+                className="mt-1 w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 font-mono text-sm bg-[#F7F6F2] dark:bg-[#0A0C10]"
               />
             </label>
 
@@ -275,7 +275,7 @@ export default function MatchesPage() {
                 min="0"
                 value={backhaulKg}
                 onChange={(e) => setBackhaulKg(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
+                className="mt-1 w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 font-mono text-sm bg-[#F7F6F2] dark:bg-[#0A0C10]"
               />
             </label>
 
@@ -287,7 +287,7 @@ export default function MatchesPage() {
                 min="0"
                 value={workdays}
                 onChange={(e) => setWorkdays(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E5D8C7] dark:border-[#3D2D23] px-3 py-2 font-mono text-sm bg-[#FAF6EF] dark:bg-[#15100D]"
+                className="mt-1 w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 font-mono text-sm bg-[#F7F6F2] dark:bg-[#0A0C10]"
               />
             </label>
 
@@ -295,14 +295,14 @@ export default function MatchesPage() {
               <button
                 type="button"
                 onClick={() => setLoggingMatch(null)}
-                className="rounded-xl border border-[#E5D8C7] dark:border-[#3D2D23] py-2 text-xs font-semibold"
+                className="rounded-xl border border-[#D6D3CD] dark:border-[#262B36] py-2 text-xs font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingDelivery}
-                className="rounded-xl bg-[#A64226] text-white py-2 text-xs font-bold disabled:opacity-60"
+                className="rounded-xl bg-[#D97706] text-white py-2 text-xs font-bold disabled:opacity-60"
               >
                 {savingDelivery ? "Saving..." : "Record Delivery"}
               </button>

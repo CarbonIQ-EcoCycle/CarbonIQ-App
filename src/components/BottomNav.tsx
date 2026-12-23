@@ -26,7 +26,7 @@ export function DesktopNavLinks() {
             href={href}
             className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               active
-                ? "bg-[#A64226] text-[#FAF6EF] shadow-xs"
+                ? "bg-[#D97706] text-[#F7F6F2] shadow-xs"
                 : "text-[#E5D5C5] hover:bg-[#36251D] hover:text-white"
             }`}
           >
@@ -42,7 +42,7 @@ export function DesktopNavLinks() {
 export default function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#E5D8C7] dark:border-[#3D2D23] bg-[#FFFDF9] dark:bg-[#1C1410]">
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#1C1410]">
       <div className="grid grid-cols-3">
         {NAV_TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
@@ -52,8 +52,8 @@ export default function BottomNav() {
               href={href}
               className={`flex flex-col items-center justify-center py-2.5 text-xs font-semibold transition ${
                 active
-                  ? "text-[#A64226] dark:text-[#F09A7A] border-t-2 border-[#A64226]"
-                  : "text-[#66564C] dark:text-[#B3A193]"
+                  ? "text-[#D97706] dark:text-[#F59E0B] border-t-2 border-[#D97706]"
+                  : "text-[#57534E] dark:text-[#94A3B8]"
               }`}
             >
               <Icon className="h-5 w-5 mb-0.5" />

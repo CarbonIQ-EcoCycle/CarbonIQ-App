@@ -28,18 +28,18 @@ export function HeaderBrandMark({ className = "h-9 w-9" }: MarkProps) {
       {/* Fired terracotta asanka bowl with interior grinding ribs */}
       <path
         d="M8.5 20.5H31.5C30.8 27.2 26.2 31.5 20 31.5C13.8 31.5 9.2 27.2 8.5 20.5Z"
-        fill="#A64226"
+        fill="#D97706"
       />
       <path
         d="M11 21.5H29"
-        stroke="#FAF6EF"
+        stroke="#F7F6F2"
         strokeOpacity="0.45"
         strokeWidth="1.2"
         strokeLinecap="round"
       />
       <path
         d="M14.5 24.5C16.2 26.3 18 27.2 20 27.2C22 27.2 23.8 26.3 25.5 24.5"
-        stroke="#FAF6EF"
+        stroke="#F7F6F2"
         strokeOpacity="0.55"
         strokeWidth="1.2"
         strokeLinecap="round"
