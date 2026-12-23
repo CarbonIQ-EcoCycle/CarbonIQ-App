@@ -23,7 +23,7 @@ export default function RestaurantFootprintStudio() {
   const [packId, setPackId] = useState<WholesalePackId>("POLYTHENE_BUNDLE");
   const [packCount, setPackCount] = useState<number>(4);
   const [swapId, setSwapId] = useState<SustainableSwapId>("FLEGT_TIMBER_KRAFT");
-  const [freightId, setFreightId] = useState<FreightServiceId>("GHL_AIR_EXPRESS");
+  const [freightId, setFreightId] = useState<FreightServiceId>("GHL_SEA_TEMA");
   const [originId, setOriginId] = useState<OriginLaneId>("CHINA_ASIA");
   const [customKg, setCustomKg] = useState<string>("");
 

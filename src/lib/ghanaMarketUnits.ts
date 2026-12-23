@@ -1,9 +1,49 @@
 export type LocalBagSizeId = "MARGARINE" | "HALF" | "OLONKA" | "APAPAYE";
 export type WholesalePackId = "POLYTHENE_BUNDLE" | "SACK" | "BAY";
 export type SustainableSwapId = "FLEGT_TIMBER_KRAFT" | "PALM_EFB_PULP" | "LEAF_AND_CLAY";
-export type FreightServiceId = "GHL_AIR_EXPRESS" | "GHL_SEA_TEMA" | "ECOWAS_ROAD" | "LOCAL_ACCRA";
+export type FreightServiceId = "GHL_SEA_TEMA" | "GHL_AIR_EXPRESS" | "ECOWAS_ROAD" | "LOCAL_ACCRA";
 export type OriginLaneId = "CHINA_ASIA" | "EUROPE_UK" | "WEST_AFRICA" | "GHANA_LOCAL";
 export type KitchenFuelId = "CHARCOAL_WOOD" | "LPG_CYLINDER" | "PKS_COCONUT_BRIQUETTE" | "SOLAR_ELECTRIC";
+
+export const DEFAULT_FREIGHT_ID: FreightServiceId = "GHL_SEA_TEMA";
+
+// Cradle-to-gate virgin LDPE granulate (~1.87 kg CO2e/kg, PlasticsEurope LCI)
+// plus blown-film extrusion & bag conversion (~0.63 kg CO2e/kg).
+export const VIRGIN_LDPE_KG_CO2_PER_KG = 2.5;
+export const VIRGIN_LDPE_SOURCE =
+  "PlasticsEurope Public LCI (LDPE granulate ~1.87 kg CO2e/kg cradle-to-gate) + blown-film bag conversion estimate (~2.50 kg CO2e/kg total).";
+
+export const FOOTPRINT_METHODOLOGY_SOURCES: {
+  domain: string;
+  citation: string;
+  scopeNote: string;
+}[] = [
+  {
+    domain: "Maritime & Air Freight",
+    citation: "UK DESNZ (formerly DEFRA) 2025 Government GHG Conversion Factors for Company Reporting",
+    scopeNote:
+      "Average container ship = 0.016 kg CO2e/t-km (0.000016 kg/kg-km); long-haul dedicated air freight = 0.531 kg CO2e/t-km without radiative forcing (0.899 with RF); average laden HGV road = ~0.10 kg CO2e/t-km.",
+  },
+  {
+    domain: "Virgin LDPE Packaging",
+    citation: "PlasticsEurope Public LCI Database (LDPE Eco-profile)",
+    scopeNote:
+      "Cradle-to-gate LDPE granulate (~1.87 kg CO2e/kg) plus film extrusion/conversion (~2.50 kg CO2e/kg). Per-meal LDPE baseline includes +22 g CO2e end-of-life/litter overhead estimate.",
+  },
+  {
+    domain: "Cooking Fuels & Stove Efficiency",
+    citation:
+      "IPCC 2006 / 2019 Refinement (Vol. 2 & Ch. 4 Table 4.3.3 charcoal production); Clean Cooking Alliance MRV Framework (2022); WHO Indoor Air Quality Guidelines",
+    scopeNote:
+      "Per-meal fuel values are comparative planning estimates assuming typical urban Ghanaian stove efficiency and partial non-renewable biomass (fNRB); field fuel-weighing studies should replace defaults before formal MRV claims.",
+  },
+  {
+    domain: "Ghana Electricity Grid",
+    citation: "Ghana BUR4 to UNFCCC (2024: 0.40 kg CO2/kWh) & Ember Yearly Electricity Data (2024 lifecycle avg: 0.461 kg CO2e/kWh)",
+    scopeNote:
+      "Solar-backed/midday pre-cooled electric cooking assumes ~0.25 kWh/meal shifted into Accra's 11:00-14:00 GMT lower-carbon solar window (~0.18 kg CO2e/kWh).",
+  },
+];
 
 export const LOCAL_BAG_SIZES: {
   id: LocalBagSizeId;
@@ -36,6 +76,7 @@ export const SUSTAINABLE_SWAPS: {
   kgCo2PerKgReplaced: number;
   perMealGramsCo2: number;
   detail: string;
+  source: string;
 }[] = [
   {
     id: "FLEGT_TIMBER_KRAFT",
@@ -43,7 +84,9 @@ export const SUSTAINABLE_SWAPS: {
     badge: "FLEGT-VPA LEGAL TIMBER",
     kgCo2PerKgReplaced: 1.18,
     perMealGramsCo2: 18,
-    detail: "Ghana Forestry Commission FLEGT-VPA / FSC certified pulp bags, grease-resistant paper & wood cutlery — zero illegal logging.",
+    detail:
+      "Ghana Forestry Commission FLEGT-VPA / FSC certified pulp bags, grease-resistant paper & wood cutlery - zero illegal logging.",
+    source: "Comparative unbleached kraft pulp LCA estimate (~1.18 kg CO2e/kg cradle-to-gate; verify against supplier FSC/PEFC EPD).",
   },
   {
     id: "PALM_EFB_PULP",
@@ -52,6 +95,7 @@ export const SUSTAINABLE_SWAPS: {
     kgCo2PerKgReplaced: 0.65,
     perMealGramsCo2: 11,
     detail: "Molded from Ghanaian Empty Fruit Bunches (PALM_EFB_FIBER); compostable & zero forest timber cut.",
+    source: "Agricultural-residue molded fiber estimate (~0.65 kg CO2e/kg; excludes virgin timber harvesting; pending local mill LCA).",
   },
   {
     id: "LEAF_AND_CLAY",
@@ -60,19 +104,46 @@ export const SUSTAINABLE_SWAPS: {
     kgCo2PerKgReplaced: 0.22,
     perMealGramsCo2: 4,
     detail: "Traditional dine-in & food-wrap system compatible with EcoCycle BSF organic recovery.",
+    source: "Amortized multi-use clayware & local leaf harvest estimate (~0.22 kg CO2e/kg equivalent; assumes >=50 reuse cycles).",
   },
 ];
 
+// Ordered with Sea Container (Tema) first as the realistic bulk-import default.
 export const FREIGHT_SERVICES: {
   id: FreightServiceId;
   label: string;
   kgCo2PerKgKm: number;
   portDrayageKgCo2PerKg: number;
+  source: string;
 }[] = [
-  { id: "GHL_AIR_EXPRESS", label: "GHL / DHL Air Express (Kotoka KIA)", kgCo2PerKgKm: 0.0006, portDrayageKgCo2PerKg: 0.04 },
-  { id: "GHL_SEA_TEMA", label: "GHL Sea Container + Tema Port Clearing", kgCo2PerKgKm: 0.000016, portDrayageKgCo2PerKg: 0.03 },
-  { id: "ECOWAS_ROAD", label: "ECOWAS Cross-Border Road Freight", kgCo2PerKgKm: 0.0001, portDrayageKgCo2PerKg: 0.01 },
-  { id: "LOCAL_ACCRA", label: "Local Accra / Ghana Mill Direct", kgCo2PerKgKm: 0.00008, portDrayageKgCo2PerKg: 0.0 },
+  {
+    id: "GHL_SEA_TEMA",
+    label: "GHL Sea Container + Tema Port Clearing",
+    kgCo2PerKgKm: 0.000016,
+    portDrayageKgCo2PerKg: 0.03,
+    source: "UK DESNZ (DEFRA) 2025: 0.016 kg CO2e/t-km average container ship + 0.03 kg/kg Tema port drayage estimate.",
+  },
+  {
+    id: "GHL_AIR_EXPRESS",
+    label: "GHL / DHL Air Express (Kotoka KIA)",
+    kgCo2PerKgKm: 0.000531,
+    portDrayageKgCo2PerKg: 0.04,
+    source: "UK DESNZ (DEFRA) 2025: 0.531 kg CO2e/t-km long-haul air freight (without RF; 0.899 with RF) + 0.04 kg/kg airport drayage.",
+  },
+  {
+    id: "ECOWAS_ROAD",
+    label: "ECOWAS Cross-Border Road Freight",
+    kgCo2PerKgKm: 0.0001,
+    portDrayageKgCo2PerKg: 0.01,
+    source: "UK DESNZ (DEFRA) 2025 / GLEC order-of-magnitude average laden HGV (~0.10 kg CO2e/t-km) + border handling.",
+  },
+  {
+    id: "LOCAL_ACCRA",
+    label: "Local Accra / Ghana Mill Direct",
+    kgCo2PerKgKm: 0.00008,
+    portDrayageKgCo2PerKg: 0.0,
+    source: "UK DESNZ (DEFRA) 2025 regional rigid/articulated truck benchmark (~0.08 kg CO2e/t-km, 25 km local haul).",
+  },
 ];
 
 export const ORIGIN_LANES: { id: OriginLaneId; label: string; distanceKm: number }[] = [
@@ -82,14 +153,40 @@ export const ORIGIN_LANES: { id: OriginLaneId; label: string; distanceKm: number
   { id: "GHANA_LOCAL", label: "Accra / Eastern / Western Ghana (~25 km)", distanceKm: 25 },
 ];
 
-export const KITCHEN_FUELS: { id: KitchenFuelId; label: string; mealGramsCo2: number }[] = [
-  { id: "CHARCOAL_WOOD", label: "Raw Forest Charcoal", mealGramsCo2: 420 },
-  { id: "LPG_CYLINDER", label: "LPG Cylinder (NPA CRM)", mealGramsCo2: 195 },
-  { id: "PKS_COCONUT_BRIQUETTE", label: "PKS / Coconut Husk Briquettes", mealGramsCo2: 95 },
-  { id: "SOLAR_ELECTRIC", label: "Solar-Backed Electric / Pre-Cooled", mealGramsCo2: 45 },
+export const KITCHEN_FUELS: {
+  id: KitchenFuelId;
+  label: string;
+  mealGramsCo2: number;
+  source: string;
+}[] = [
+  {
+    id: "CHARCOAL_WOOD",
+    label: "Raw Forest Charcoal",
+    mealGramsCo2: 420,
+    source:
+      "Comparative estimate aligned with IPCC 2006/2019 (Table 4.3.3 charcoal kiln + fNRB) & CCA MRV Framework; upper-bound LCAs can exceed 420 g/meal.",
+  },
+  {
+    id: "LPG_CYLINDER",
+    label: "LPG Cylinder (NPA CRM)",
+    mealGramsCo2: 195,
+    source: "IPCC 2006 Vol. 2 LPG combustion factor (~63.1 kg CO2/GJ) at WHO clean-stove thermal efficiency (~55-60%).",
+  },
+  {
+    id: "PKS_COCONUT_BRIQUETTE",
+    label: "PKS / Coconut Husk Briquettes",
+    mealGramsCo2: 95,
+    source:
+      "Waste-biomass feedstock estimate (IPCC biogenic CO2 exclusion + non-CO2 CH4/N2O & carbonization/binding overhead per CCA MRV Guidance).",
+  },
+  {
+    id: "SOLAR_ELECTRIC",
+    label: "Solar-Backed Electric / Pre-Cooled",
+    mealGramsCo2: 45,
+    source:
+      "Midday solar-assisted induction estimate (~0.25 kWh/meal x ~0.18 kg CO2e/kWh); grid-average Ghana BUR4 (0.40) / Ember 2024 (0.461 kg/kWh) yields ~100-115 g/meal.",
+  },
 ];
-
-const VIRGIN_LDPE_KG_CO2_PER_KG = 2.5;
 
 export function computeWholesaleAndImportImpact(params: {
   sizeId: LocalBagSizeId;
@@ -103,7 +200,10 @@ export function computeWholesaleAndImportImpact(params: {
   const size = LOCAL_BAG_SIZES.find((s) => s.id === params.sizeId) ?? LOCAL_BAG_SIZES[2];
   const pack = WHOLESALE_PACKS.find((p) => p.id === params.packId) ?? WHOLESALE_PACKS[0];
   const swap = SUSTAINABLE_SWAPS.find((s) => s.id === params.swapId) ?? SUSTAINABLE_SWAPS[0];
-  const freight = FREIGHT_SERVICES.find((f) => f.id === params.freightId) ?? FREIGHT_SERVICES[0];
+  const freight =
+    FREIGHT_SERVICES.find((f) => f.id === params.freightId) ??
+    FREIGHT_SERVICES.find((f) => f.id === DEFAULT_FREIGHT_ID) ??
+    FREIGHT_SERVICES[0];
   const origin = ORIGIN_LANES.find((o) => o.id === params.originId) ?? ORIGIN_LANES[0];
 
   const qty = Math.max(1, params.packCount || 1);
@@ -155,24 +255,29 @@ export function computeIndividualMealFootprint(params: {
 }) {
   const size = LOCAL_BAG_SIZES.find((s) => s.id === params.sizeId) ?? LOCAL_BAG_SIZES[2];
   const swap = SUSTAINABLE_SWAPS.find((s) => s.id === params.swapId) ?? SUSTAINABLE_SWAPS[0];
-  const freight = FREIGHT_SERVICES.find((f) => f.id === params.freightId) ?? FREIGHT_SERVICES[0];
+  const freight =
+    FREIGHT_SERVICES.find((f) => f.id === params.freightId) ??
+    FREIGHT_SERVICES.find((f) => f.id === DEFAULT_FREIGHT_ID) ??
+    FREIGHT_SERVICES[0];
   const origin = ORIGIN_LANES.find((o) => o.id === params.originId) ?? ORIGIN_LANES[0];
   const fuel = KITCHEN_FUELS.find((k) => k.id === params.fuelId) ?? KITCHEN_FUELS[0];
 
   const rubberMealGramsCo2 = Math.round(size.rubberWeightGrams * VIRGIN_LDPE_KG_CO2_PER_KG + 22);
   const packagingGramsCo2 = params.useSustainableSwap ? swap.perMealGramsCo2 : rubberMealGramsCo2;
 
-  // Assume ~0.18 kg imported packaging/specialty food share per meal when importing
+  // Imported packaging/specialty share (~0.18 kg) vs. local Ghanaian swap haul (0.05 kg over 25 km)
   const importShareKg = params.originId === "GHANA_LOCAL" ? 0.05 : 0.18;
-  const freightGramsCo2 = Math.round(
+  const importFreightGramsCo2 = Math.round(
     importShareKg * (origin.distanceKm * freight.kgCo2PerKgKm + freight.portDrayageKgCo2PerKg) * 1000
   );
+  const localFreightGramsCo2 = Math.round(0.05 * (25 * 0.00008) * 1000);
+  const freightGramsCo2 = params.useSustainableSwap ? localFreightGramsCo2 : importFreightGramsCo2;
 
   const fuelGramsCo2 = fuel.mealGramsCo2;
   const totalMealGramsCo2 = packagingGramsCo2 + freightGramsCo2 + fuelGramsCo2;
 
-  // Baseline: Imported rubber + GHL Air/Sea + raw charcoal
-  const baselineGramsCo2 = rubberMealGramsCo2 + freightGramsCo2 + 420;
+  // Baseline: Imported virgin LDPE rubber + selected import freight + raw forest charcoal (420 g/meal)
+  const baselineGramsCo2 = rubberMealGramsCo2 + importFreightGramsCo2 + 420;
   const savedPerMealGrams = Math.max(0, baselineGramsCo2 - totalMealGramsCo2);
   const annualKgCo2 = Number(((totalMealGramsCo2 * Math.max(1, params.mealsPerWeek) * 52) / 1000).toFixed(1));
   const annualSavedKgCo2 = Number(((savedPerMealGrams * Math.max(1, params.mealsPerWeek) * 52) / 1000).toFixed(1));
