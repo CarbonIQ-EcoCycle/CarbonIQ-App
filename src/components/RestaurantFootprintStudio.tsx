@@ -8,6 +8,8 @@ import {
   ORIGIN_LANES,
   SUSTAINABLE_SWAPS,
   WHOLESALE_PACKS,
+  FOOTPRINT_METHODOLOGY_SOURCES,
+  VIRGIN_LDPE_SOURCE,
   computeIndividualMealFootprint,
   computeWholesaleAndImportImpact,
   type FreightServiceId,
@@ -389,6 +391,55 @@ export default function RestaurantFootprintStudio() {
           </div>
         </div>
       </div>
-    </section>
+    
+      {/* Collapsible Sources & Methodology Footer Card */}
+      <details
+        data-testid="footprint-sources-card"
+        className="mt-6 rounded-2xl border border-stone-700/70 bg-stone-900/60 p-4 text-xs text-stone-300"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-white">
+          <span>Sources &amp; Methodology (IPCC / WHO / UK DESNZ 2025 / PlasticsEurope / Ghana Grid)</span>
+          <span className="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
+            Click to expand citations
+          </span>
+        </summary>
+
+        <div className="mt-4 space-y-3 border-t border-stone-700/60 pt-3">
+          <p className="text-[11px] leading-relaxed text-stone-400">
+            Default wholesale freight uses realistic Sea Container shipping (Tema Port) rather than air express.
+            All per-meal and swap figures are comparative planning estimates; field fuel-weighing and supplier EPDs
+            are required before formal MRV or carbon-credit claims.
+          </p>
+
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {FOOTPRINT_METHODOLOGY_SOURCES.map((item) => (
+              <div
+                key={item.domain}
+                className="rounded-xl border border-stone-800 bg-stone-950/60 p-3"
+              >
+                <p className="font-semibold text-emerald-300">{item.domain}</p>
+                <p className="mt-1 font-medium text-stone-200">{item.citation}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-stone-400">{item.scopeNote}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-stone-800 bg-stone-950/60 p-3 space-y-1.5 text-[11px]">
+            <p className="font-semibold text-white">Active Selection Factor Notes</p>
+            <p className="text-stone-300">
+              <strong className="text-stone-200">Baseline LDPE:</strong> {VIRGIN_LDPE_SOURCE}
+            </p>
+            <p className="text-stone-300">
+              <strong className="text-stone-200">Selected Swap ({wholesale.swap.label}):</strong>{" "}
+              {wholesale.swap.source}
+            </p>
+            <p className="text-stone-300">
+              <strong className="text-stone-200">Selected Freight ({wholesale.freight.label}):</strong>{" "}
+              {wholesale.freight.source}
+            </p>
+          </div>
+        </div>
+      </details>
+</section>
   );
 }
