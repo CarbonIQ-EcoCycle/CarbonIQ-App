@@ -1,3 +1,4 @@
+import Co2EdgeTopSuiteBar from "../components/Co2EdgeTopSuiteBar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-[#F7F6F2] text-[#111317] dark:bg-[#0A0C10] dark:text-[#F1F5F9] antialiased">
+        <Co2EdgeTopSuiteBar />
         <div className="min-h-screen flex flex-col">
           <header className="sticky top-0 z-30 border-b border-white/10 bg-[#111317] text-white shadow-sm">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
