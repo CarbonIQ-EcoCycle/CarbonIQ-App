@@ -41,3 +41,6 @@ move_ecocycle_to_header.ps1
 
 clean_carboniq_copy.ps1
 apk-dist/
+
+.vercel
+.env*
