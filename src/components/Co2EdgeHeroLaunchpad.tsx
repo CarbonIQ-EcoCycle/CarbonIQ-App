@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import "../styles/co2-edge-fluent.css";
+import { Co2TextMark } from "./Co2EdgeLogo";
 
 export default function Co2EdgeHeroLaunchpad() {
   return (
@@ -13,7 +14,7 @@ export default function Co2EdgeHeroLaunchpad() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#FFCC05]">
-            CO2 E.D.G.E. - Mobility & Artisanal Supply
+            <Co2TextMark /> - Mobility & Artisanal Supply
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-white md:text-3xl">
             EPS-Free V2V Supply, Routing & DVLA 2027 Prep

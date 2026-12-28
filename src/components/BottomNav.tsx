@@ -1,17 +1,23 @@
 "use client";
 
+import { SuiteIcon } from "./SuiteIcons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  MarketBasketIcon,
-  MarketStallIcon,
-  BackhaulLoopIcon,
-} from "@/components/CraftIcons";
 
-export const NAV_TABS = [
-  { href: "/", label: "Source", icon: MarketBasketIcon },
-  { href: "/board", label: "Supplier Board", icon: MarketStallIcon },
-  { href: "/matches", label: "Matches & Jobs", icon: BackhaulLoopIcon },
+export const SourceSuiteIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
+  <SuiteIcon name="clean-supply" size={18} tone="ochre" className={className} />
+);
+const BoardSuiteIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
+  <SuiteIcon name="mrv-verified" size={18} tone="gold" className={className} />
+);
+const MatchesSuiteIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
+  <SuiteIcon name="clean-route" size={18} tone="cyan" className={className} />
+);
+
+const NAV_TABS = [
+  { href: "/", label: "Source", icon: SourceSuiteIcon },
+  { href: "/board", label: "Supplier Board", icon: BoardSuiteIcon },
+  { href: "/matches", label: "Matches & Jobs", icon: MatchesSuiteIcon },
 ];
 
 export function DesktopNavLinks() {
