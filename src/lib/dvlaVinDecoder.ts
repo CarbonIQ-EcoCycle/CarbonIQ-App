@@ -1,4 +1,4 @@
-// CO2 E.D.G.E. // Mobility & Supply (CarbonIQ) â€” Offline VIN / Chassis Frame Decoder
+// CO2 E.D.G.E. // Mobility & Supply (CarbonIQ)  -  Offline VIN / Chassis Frame Decoder
 // Flags Japanese domestic 9-12 char chassis codes (original RHD indicator) vs 17-char ISO VINs
 // and prepares non-official checklists for Ghana DVLA Feb 1, 2027 RFID-plate onboarding.
 // Guardrail: Informational triage only; never impersonates DVLA or GRA Customs.
