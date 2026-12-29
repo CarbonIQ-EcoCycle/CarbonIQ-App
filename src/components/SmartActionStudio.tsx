@@ -17,13 +17,11 @@ type StudioTab = "hotspot" | "planner";
 export default function SmartActionStudio() {
   const [activeTab, setActiveTab] = useState<StudioTab>("hotspot");
 
-  // Tab 1: Clean-Air Hotspot Spotter state
   const [scenarioId, setScenarioId] = useState<SweepScenarioId>("rush_hour");
   const [batchSize, setBatchSize] = useState<number>(16);
   const [humidityFilterOn, setHumidityFilterOn] = useState<boolean>(true);
   const [sweepSeed, setSweepSeed] = useState<number>(1042);
 
-  // Tab 2: Clean Route & Solar-Shift Planner state
   const [taskId, setTaskId] = useState<PlannerTaskId>("clean_corridor");
   const [depth, setDepth] = useState<PlannerDepthId>("balanced");
   const [planSeed, setPlanSeed] = useState<number>(3088);
@@ -68,41 +66,47 @@ export default function SmartActionStudio() {
     URL.revokeObjectURL(url);
   };
 
-  // Build lightweight SVG polyline coordinates for live refinement curve
-  const chartPoints = useMemo(() => {
+  const chartGeom = useMemo(() => {
     const pts = planResult.history;
-    if (pts.length === 0) return { smartPath: "", greedyY: 40, minC: 0, maxC: 1 };
+    if (pts.length === 0) {
+      return { smartLine: "", smartArea: "", greedyY: 56 };
+    }
     let minC = planResult.greedyCost;
     let maxC = planResult.greedyCost;
     for (const p of pts) {
       if (p.smartCost < minC) minC = p.smartCost;
       if (p.smartCost > maxC) maxC = p.smartCost;
     }
-    const span = Math.max(1e-3, maxC - minC);
-    const padMin = minC - span * 0.12;
-    const padMax = maxC + span * 0.12;
-    const fullSpan = padMax - padMin;
+    const span = Math.max(0.5, maxC - minC);
+    const padMin = Math.max(0, minC - span * 0.14);
+    const padMax = maxC + span * 0.14;
+    const fullSpan = Math.max(1e-3, padMax - padMin);
 
-    const width = 460;
-    const height = 112;
+    const w = 460;
+    const h = 132;
+    const left = 14;
+    const right = w - 14;
+    const top = 14;
+    const bottom = h - 16;
+
     const toY = (v: number) =>
-      Number((height - 10 - ((v - padMin) / fullSpan) * (height - 20)).toFixed(1));
+      Number((bottom - ((v - padMin) / fullSpan) * (bottom - top)).toFixed(1));
 
-    const smartPath = pts
-      .map((p, idx) => {
-        const x =
-          pts.length === 1
-            ? width / 2
-            : 12 + (idx / (pts.length - 1)) * (width - 24);
-        return `${x.toFixed(1)},${toY(p.smartCost)}`;
-      })
-      .join(" ");
+    const coords = pts.map((p, idx) => {
+      const x =
+        pts.length === 1
+          ? (left + right) / 2
+          : left + (idx / (pts.length - 1)) * (right - left);
+      return { x: Number(x.toFixed(1)), y: toY(p.smartCost) };
+    });
+
+    const smartLine = coords.map((c) => `${c.x},${c.y}`).join(" ");
+    const smartArea = `${left},${bottom} ${smartLine} ${right},${bottom}`;
 
     return {
-      smartPath,
+      smartLine,
+      smartArea,
       greedyY: toY(planResult.greedyCost),
-      minC: padMin,
-      maxC: padMax,
     };
   }, [planResult]);
 
@@ -110,30 +114,27 @@ export default function SmartActionStudio() {
     <section
       id="smart-action-studio"
       aria-label="CarbonIQ Offline Action Studio"
-      className="my-6 rounded-2xl border border-emerald-900/15 bg-white p-5 shadow-sm dark:border-emerald-400/20 dark:bg-slate-900"
+      className="ciq-sas-shell"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-700">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-900/10 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            100% OFFLINE ON-DEVICE ENGINE Â· ZERO CLOUD SERVER
-          </span>
-          <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
-            CarbonIQ Live Action Studio
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Test two built-in decision tools directly on your phone or browser: spot a single
-            hidden pollution spike inside a noisy street sweep, or optimize clean-air corridors
-            and midday solar load shifting with zero internet connection.
+      <div className="ciq-sas-gold-bar" aria-hidden="true" />
+
+      <header className="ciq-sas-header">
+        <div className="ciq-sas-title-group">
+          <div className="ciq-sas-kicker">
+            <span className="ciq-sas-kicker-dot" aria-hidden="true" />
+            <span>100% OFFLINE ON-DEVICE ENGINE Â· ZERO CLOUD SERVER</span>
+          </div>
+          <h2 className="ciq-sas-title">CarbonIQ Live Action Studio</h2>
+          <p className="ciq-sas-subtitle">
+            Run live street-air anomaly checks and clean-corridor or solar-shift planning
+            directly inside your browser or offline Android appâ€”with zero internet required.
           </p>
         </div>
 
-        {/* Mode Switcher */}
         <div
           role="tablist"
           aria-label="Choose offline action tool"
-          className="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
+          className="ciq-sas-tabs"
         >
           <button
             type="button"
@@ -141,74 +142,69 @@ export default function SmartActionStudio() {
             aria-selected={activeTab === "hotspot"}
             aria-label="Open Clean-Air Hotspot Spotter"
             onClick={() => setActiveTab("hotspot")}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-              activeTab === "hotspot"
-                ? "bg-emerald-800 text-white shadow-sm"
-                : "text-slate-700 hover:bg-white/70 dark:text-slate-200 dark:hover:bg-slate-700"
-            }`}
+            className={`ciq-sas-tab ${activeTab === "hotspot" ? "is-active" : ""}`}
           >
-            Clean-Air Hotspot Spotter
+            <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M10 10L15 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <span>Hotspot Spotter</span>
           </button>
+
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "planner"}
             aria-label="Open Clean Route and Solar Planner"
             onClick={() => setActiveTab("planner")}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-              activeTab === "planner"
-                ? "bg-emerald-800 text-white shadow-sm"
-                : "text-slate-700 hover:bg-white/70 dark:text-slate-200 dark:hover:bg-slate-700"
-            }`}
+            className={`ciq-sas-tab ${activeTab === "planner" ? "is-active" : ""}`}
           >
-            Clean Route &amp; Solar Planner
+            <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+              <path
+                d="M4 15.5C4 13 6 11.5 10 11.5C14 11.5 16 10 16 7.5V4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <circle cx="4" cy="15.5" r="2" fill="currentColor" />
+              <circle cx="16" cy="4.5" r="2" fill="currentColor" />
+            </svg>
+            <span>Route &amp; Solar Planner</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* =================================================================== */}
-      {/* TAB 1: CLEAN-AIR HOTSPOT SPOTTER                                    */}
-      {/* =================================================================== */}
       {activeTab === "hotspot" && (
-        <div className="mt-4 space-y-4">
-          {/* Scenario Preset Pills */}
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="ciq-sas-body">
+          <div className="ciq-sas-scenarios" role="group" aria-label="Street sweep scenarios">
             {SWEEP_SCENARIOS.map((sc) => {
               const isSelected = sc.id === scenarioId;
               return (
                 <button
                   key={sc.id}
                   type="button"
+                  aria-pressed={isSelected}
                   aria-label={`Load scenario: ${sc.title}`}
                   onClick={() => {
                     setScenarioId(sc.id);
                     setSweepSeed((s) => s + 13);
                   }}
-                  className={`rounded-xl border p-3 text-left transition ${
-                    isSelected
-                      ? "border-emerald-700 bg-emerald-50/80 dark:border-emerald-400 dark:bg-emerald-950/40"
-                      : "border-slate-200 bg-slate-50/60 hover:border-emerald-500/60 dark:border-slate-700 dark:bg-slate-800/50"
-                  }`}
+                  className={`ciq-sas-scenario-card ${isSelected ? "is-selected" : ""}`}
                 >
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">
-                    {sc.title}
-                  </div>
-                  <div className="mt-1 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
-                    {sc.subtitle}
-                  </div>
+                  <div className="ciq-sas-scenario-title">{sc.title}</div>
+                  <div className="ciq-sas-scenario-sub">{sc.subtitle}</div>
                 </button>
               );
             })}
           </div>
 
-          {/* Interactive Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
-            <label className="flex flex-col gap-1 text-xs font-semibold text-slate-800 dark:text-slate-200">
-              <span>
+          <div className="ciq-sas-toolbar">
+            <label className="ciq-sas-slider-wrap">
+              <span className="ciq-sas-slider-label">
                 Street Snapshots in Batch:{" "}
-                <strong className="tabular-nums text-emerald-800 dark:text-emerald-300">
-                  {batchSize} locations
-                </strong>
+                <strong className="ciq-sas-num">{batchSize} locations</strong>
               </span>
               <input
                 type="range"
@@ -217,141 +213,145 @@ export default function SmartActionStudio() {
                 value={batchSize}
                 aria-label="Number of street snapshots in sweep batch"
                 onChange={(e) => setBatchSize(Number(e.target.value))}
-                className="w-52 accent-emerald-700"
+                className="ciq-sas-range"
               />
             </label>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="ciq-sas-actions">
               <button
                 type="button"
                 aria-pressed={humidityFilterOn}
-                aria-label={`Coastal humidity correction is ${humidityFilterOn ? "on" : "off"}`}
+                aria-label={`Coastal humidity filter is ${humidityFilterOn ? "on" : "off"}`}
                 onClick={() => setHumidityFilterOn((v) => !v)}
-                className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
-                  humidityFilterOn
-                    ? "border-emerald-700 bg-emerald-700 text-white"
-                    : "border-slate-300 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
-                }`}
+                className={`ciq-sas-btn ${humidityFilterOn ? "ciq-sas-btn-primary" : "ciq-sas-btn-ghost"}`}
               >
-                Coastal Humidity Filter: {humidityFilterOn ? "ON" : "OFF"}
+                <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+                  <path
+                    d="M10 3C10 3 5 8.6 5 12.2A5 5 0 0 0 15 12.2C15 8.6 10 3 10 3Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Humidity Filter: {humidityFilterOn ? "ON" : "OFF"}</span>
               </button>
 
               <button
                 type="button"
                 aria-label="Run fresh offline street sweep scan"
                 onClick={() => setSweepSeed((s) => s + 29)}
-                className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+                className="ciq-sas-btn ciq-sas-btn-gold"
               >
-                Rescan Street Sweep
+                <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+                  <path
+                    d="M15.8 10A5.8 5.8 0 1 1 14.1 5.9M14.5 3.5V6.5H11.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Rescan Sweep</span>
               </button>
             </div>
           </div>
 
-          {/* Head-to-Head Practical Verdict Cards */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3" aria-live="polite">
-            <div className="rounded-xl border border-emerald-700/30 bg-emerald-50/70 p-4 dark:border-emerald-400/30 dark:bg-emerald-950/30">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
-                Smart Focus Spotter (On-Device)
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="text-lg font-extrabold text-slate-900 dark:text-white">
+          <div className="ciq-sas-verdict-grid" aria-live="polite">
+            <article className="ciq-sas-verdict-card is-primary">
+              <div className="ciq-sas-card-eyebrow">Smart Focus Spotter (On-Device)</div>
+              <div className="ciq-sas-verdict-row">
+                <span className="ciq-sas-verdict-main">
                   {sweepResult.smartDetected ? "Hotspot Flagged" : "Corridor Clear"}
                 </span>
-                <span className="tabular-nums text-sm font-bold text-emerald-800 dark:text-emerald-300">
+                <span className="ciq-sas-badge ciq-sas-badge-ink ciq-sas-num">
                   {Math.round(sweepResult.smartConfidence * 100)}% score
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
-                Top focus locked onto{" "}
+              <p className="ciq-sas-card-copy">
+                Locked onto{" "}
                 <strong>
                   #{sweepResult.topIndex + 1} {sweepResult.topZone}
                 </strong>{" "}
-                ({Math.round((sweepResult.focusShares[sweepResult.topIndex] ?? 0) * 100)}%
-                attention share) in{" "}
-                <span className="tabular-nums">{sweepResult.runtimeMs} ms</span>.
+                (<span className="ciq-sas-num">{Math.round((sweepResult.focusShares[sweepResult.topIndex] ?? 0) * 100)}%</span>{" "}
+                focus share) in <span className="ciq-sas-num">{sweepResult.runtimeMs} ms</span>.
               </p>
-            </div>
+            </article>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Basic Average Check (Baseline)
-              </div>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="text-lg font-extrabold text-slate-900 dark:text-white">
+            <article className="ciq-sas-verdict-card">
+              <div className="ciq-sas-card-eyebrow">Basic Average Check (Baseline)</div>
+              <div className="ciq-sas-verdict-row">
+                <span className="ciq-sas-verdict-main">
                   {sweepResult.averageDetected ? "Hotspot Flagged" : "Missed / Clear"}
                 </span>
-                <span className="tabular-nums text-sm font-bold text-slate-600 dark:text-slate-300">
+                <span className="ciq-sas-badge ciq-sas-badge-muted ciq-sas-num">
                   {Math.round(sweepResult.averageConfidence * 100)}% score
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-                Equal averaging dilutes one toxic hotspot across all{" "}
-                <span className="tabular-nums">{batchSize}</span> snapshotsâ€”slide batch size
-                up to 25â€“30 to see averaging go blind while Smart Focus stays sharp.
+              <p className="ciq-sas-card-copy">
+                Simple averaging dilutes one toxic spike across all{" "}
+                <span className="ciq-sas-num">{batchSize}</span> snapshots. Slide batch size to
+                25â€“30 to watch basic averaging lose the signal while Smart Focus stays locked.
               </p>
-            </div>
+            </article>
 
-            <div className="rounded-xl border border-amber-500/30 bg-amber-50/70 p-4 dark:border-amber-400/30 dark:bg-amber-950/25">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-                Practical Operator Action
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-800 dark:text-slate-200">
-                {sweepResult.recommendedAction}
-              </p>
-            </div>
+            <article className="ciq-sas-verdict-card is-callout">
+              <div className="ciq-sas-card-eyebrow">Recommended Field Action</div>
+              <p className="ciq-sas-callout-text">{sweepResult.recommendedAction}</p>
+            </article>
           </div>
 
-          {/* Live Per-Segment Focus Heatmap Strip */}
-          <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Live Focus Share Across Street Snapshots
-              </h3>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Higher bar = stronger pollution &amp; idling anomaly signal
+          <div className="ciq-sas-panel">
+            <div className="ciq-sas-panel-head">
+              <h3 className="ciq-sas-panel-title">Live Focus Share Across Street Snapshots</h3>
+              <span className="ciq-sas-panel-note">
+                Higher bar = stronger exhaust &amp; idling spike
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="ciq-sas-snap-grid">
               {sweepResult.snapshots.map((snap, idx) => {
                 const sharePct = Math.round((sweepResult.focusShares[idx] ?? 0) * 100);
                 const isPeak = idx === sweepResult.topIndex && sweepResult.smartDetected;
                 const shownPm = humidityFilterOn ? snap.pm25Corrected : snap.pm25Raw;
+                const barWidth = Math.max(4, Math.min(100, sharePct));
+
                 return (
                   <div
                     key={snap.id}
-                    className={`rounded-lg border px-2.5 py-2 text-xs ${
-                      isPeak
-                        ? "border-rose-500 bg-rose-50/80 dark:border-rose-400 dark:bg-rose-950/35"
-                        : "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/40"
-                    }`}
+                    className={`ciq-sas-snap-card ${isPeak ? "is-peak" : ""}`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate font-semibold text-slate-900 dark:text-white">
+                    <div className="ciq-sas-snap-top">
+                      <span className="ciq-sas-snap-zone">
                         #{snap.id} {snap.zoneLabel}
                       </span>
-                      <span
-                        className={`tabular-nums font-bold ${
-                          isPeak
-                            ? "text-rose-700 dark:text-rose-300"
-                            : "text-emerald-800 dark:text-emerald-300"
-                        }`}
-                      >
+                      <span className={`ciq-sas-snap-share ciq-sas-num ${isPeak ? "is-peak" : ""}`}>
                         {sharePct}%
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                      <div
-                        className={`h-full rounded-full ${
-                          isPeak ? "bg-rose-600" : "bg-emerald-600"
-                        }`}
-                        style={{ width: `${Math.max(4, Math.min(100, sharePct))}%` }}
+
+                    <svg
+                      viewBox="0 0 100 6"
+                      preserveAspectRatio="none"
+                      className="ciq-sas-meter"
+                      aria-hidden="true"
+                    >
+                      <rect x="0" y="0" width="100" height="6" rx="3" className="ciq-sas-meter-bg" />
+                      <rect
+                        x="0"
+                        y="0"
+                        width={barWidth}
+                        height="6"
+                        rx="3"
+                        className={isPeak ? "ciq-sas-meter-fill-peak" : "ciq-sas-meter-fill"}
                       />
-                    </div>
-                    <div className="mt-1 flex justify-between text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
-                      <span>PM2.5: {shownPm} ug/m3</span>
-                      <span>Idle: {Math.round(snap.idleRatio * 100)}%</span>
-                      <span>RH: {snap.humidityPct}%</span>
+                    </svg>
+
+                    <div className="ciq-sas-snap-meta ciq-sas-num">
+                      <span>PM2.5 {shownPm} ug/m3</span>
+                      <span>Idle {Math.round(snap.idleRatio * 100)}%</span>
+                      <span>RH {snap.humidityPct}%</span>
                     </div>
                   </div>
                 );
@@ -361,59 +361,66 @@ export default function SmartActionStudio() {
         </div>
       )}
 
-      {/* =================================================================== */}
-      {/* TAB 2: CLEAN ROUTE & SOLAR-SHIFT PLANNER                            */}
-      {/* =================================================================== */}
       {activeTab === "planner" && (
-        <div className="mt-4 space-y-4">
-          {/* Task & Refinement Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="ciq-sas-body">
+          <div className="ciq-sas-toolbar">
+            <div className="ciq-sas-actions" role="group" aria-label="Choose planning task">
               <button
                 type="button"
-                aria-label="Select Clean-Air Fleet Corridor Dispatch task"
+                aria-pressed={taskId === "clean_corridor"}
+                aria-label="Select Accra Clean-Air Corridor planning task"
                 onClick={() => {
                   setTaskId("clean_corridor");
                   setPlanSeed((s) => s + 7);
                 }}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  taskId === "clean_corridor"
-                    ? "bg-emerald-800 text-white"
-                    : "border border-slate-300 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
-                }`}
+                className={`ciq-sas-btn ${taskId === "clean_corridor" ? "ciq-sas-btn-primary" : "ciq-sas-btn-ghost"}`}
               >
-                Accra Clean-Air Corridor
+                <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+                  <path
+                    d="M3 14L8 9L11.5 12.5L17 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Accra Clean-Air Corridor</span>
               </button>
+
               <button
                 type="button"
-                aria-label="Select Midday Solar Load Shifting task"
+                aria-pressed={taskId === "solar_shift"}
+                aria-label="Select Midday Solar Load Shifting planning task"
                 onClick={() => {
                   setTaskId("solar_shift");
                   setPlanSeed((s) => s + 7);
                 }}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  taskId === "solar_shift"
-                    ? "bg-emerald-800 text-white"
-                    : "border border-slate-300 bg-white text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
-                }`}
+                className={`ciq-sas-btn ${taskId === "solar_shift" ? "ciq-sas-btn-primary" : "ciq-sas-btn-ghost"}`}
               >
-                Midday Solar Load Shift
+                <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                  <path
+                    d="M10 2.5V4.5M10 15.5V17.5M2.5 10H4.5M15.5 10H17.5M4.7 4.7L6.1 6.1M13.9 13.9L15.3 15.3M15.3 4.7L13.9 6.1M6.1 13.9L4.7 15.3"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>Midday Solar Load Shift</span>
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex rounded-lg border border-slate-300 bg-white p-0.5 dark:border-slate-600 dark:bg-slate-900">
+            <div className="ciq-sas-actions">
+              <div className="ciq-sas-depth-group" role="group" aria-label="Refinement depth">
                 {(["quick", "balanced", "deep"] as PlannerDepthId[]).map((d) => (
                   <button
                     key={d}
                     type="button"
-                    aria-label={`Set planning refinement depth to ${d}`}
+                    aria-pressed={depth === d}
+                    aria-label={`Set planning depth to ${d}`}
                     onClick={() => setDepth(d)}
-                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold capitalize ${
-                      depth === d
-                        ? "bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950"
-                        : "text-slate-600 dark:text-slate-300"
-                    }`}
+                    className={`ciq-sas-depth-btn ${depth === d ? "is-active" : ""}`}
                   >
                     {d}
                   </button>
@@ -422,141 +429,120 @@ export default function SmartActionStudio() {
 
               <button
                 type="button"
-                aria-label="Re-run offline adaptive optimization"
+                aria-label="Re-run offline adaptive planner"
                 onClick={() => setPlanSeed((s) => s + 31)}
-                className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+                className="ciq-sas-btn ciq-sas-btn-gold"
               >
-                Optimize Now
+                <span>Optimize Now</span>
               </button>
 
               <button
                 type="button"
-                aria-label="Download offline dispatch plan as JSON"
+                aria-label="Export offline dispatch plan as JSON"
                 onClick={handleDownloadPlan}
-                className="rounded-lg border border-emerald-700 px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-50 dark:border-emerald-400 dark:text-emerald-200 dark:hover:bg-emerald-950/40"
+                className="ciq-sas-btn ciq-sas-btn-ghost"
               >
-                Export Plan (.json)
+                <svg viewBox="0 0 20 20" className="ciq-sas-icon" aria-hidden="true">
+                  <path
+                    d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Export .json</span>
               </button>
             </div>
           </div>
 
-          {/* Impact KPI Strip */}
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-live="polite">
-            <div className="rounded-xl border border-emerald-700/30 bg-emerald-50/70 p-3.5 dark:border-emerald-400/30 dark:bg-emerald-950/30">
-              <div className="text-[11px] font-semibold text-emerald-900 dark:text-emerald-300">
-                {planResult.primaryMetricLabel}
-              </div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-                {planResult.primaryMetricValue}
-              </div>
+          <div className="ciq-sas-kpi-grid" aria-live="polite">
+            <div className="ciq-sas-kpi is-accent">
+              <div className="ciq-sas-kpi-label">{planResult.primaryMetricLabel}</div>
+              <div className="ciq-sas-kpi-val ciq-sas-num">{planResult.primaryMetricValue}</div>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                {planResult.secondaryMetricLabel}
-              </div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-                {planResult.secondaryMetricValue}
-              </div>
+            <div className="ciq-sas-kpi">
+              <div className="ciq-sas-kpi-label">{planResult.secondaryMetricLabel}</div>
+              <div className="ciq-sas-kpi-val ciq-sas-num">{planResult.secondaryMetricValue}</div>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                Overall Cost Reduction
-              </div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-800 dark:text-emerald-300">
+            <div className="ciq-sas-kpi">
+              <div className="ciq-sas-kpi-label">Overall Cost Reduction</div>
+              <div className="ciq-sas-kpi-val ciq-sas-num is-gold">
                 -{planResult.improvementPct}%
               </div>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                On-Device Runtime
-              </div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
-                {planResult.runtimeMs} ms
-              </div>
+            <div className="ciq-sas-kpi">
+              <div className="ciq-sas-kpi-label">On-Device Runtime</div>
+              <div className="ciq-sas-kpi-val ciq-sas-num">{planResult.runtimeMs} ms</div>
             </div>
           </div>
 
-          {/* Live Convergence Chart + Actionable Decisions */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                  Live On-Device Refinement Curve
-                </h3>
-                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200">
+          <div className="ciq-sas-split">
+            <div className="ciq-sas-panel">
+              <div className="ciq-sas-panel-head">
+                <h3 className="ciq-sas-panel-title">Live On-Device Refinement Curve</h3>
+                <span className="ciq-sas-badge ciq-sas-badge-ink">
                   {planResult.constraintsSatisfied ? "All Rules Met" : "Refining"}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                {planResult.constraintSummary}
-              </p>
+              <p className="ciq-sas-panel-sub">{planResult.constraintSummary}</p>
 
-              <div className="mt-3 overflow-hidden rounded-lg bg-slate-50 p-2 dark:bg-slate-950/60">
+              <div className="ciq-sas-chart-box">
                 <svg
-                  viewBox="0 0 460 112"
-                  className="h-32 w-full"
+                  viewBox="0 0 460 132"
+                  className="ciq-sas-chart-svg"
                   role="img"
-                  aria-label="Chart comparing adaptive planner cost dropping below baseline cost"
+                  aria-label="Chart showing smart plan cost dropping below baseline cost"
                 >
+                  <line x1="14" y1="24" x2="446" y2="24" className="ciq-sas-chart-grid" />
+                  <line x1="14" y1="70" x2="446" y2="70" className="ciq-sas-chart-grid" />
+                  <line x1="14" y1="116" x2="446" y2="116" className="ciq-sas-chart-grid" />
+
                   <line
-                    x1="12"
-                    y1={chartPoints.greedyY}
-                    x2="448"
-                    y2={chartPoints.greedyY}
-                    stroke="#94a3b8"
-                    strokeWidth="1.5"
-                    strokeDasharray="5 4"
+                    x1="14"
+                    y1={chartGeom.greedyY}
+                    x2="446"
+                    y2={chartGeom.greedyY}
+                    className="ciq-sas-chart-base"
                   />
-                  <polyline
-                    fill="none"
-                    stroke="#059669"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    points={chartPoints.smartPath}
-                  />
+
+                  <polygon points={chartGeom.smartArea} className="ciq-sas-chart-area" />
+                  <polyline points={chartGeom.smartLine} className="ciq-sas-chart-line" />
                 </svg>
-                <div className="mt-1 flex justify-between text-[11px] text-slate-600 dark:text-slate-300">
-                  <span>
-                    Dashed: {planResult.baselineLabel} ({planResult.greedyCost})
+
+                <div className="ciq-sas-chart-legend ciq-sas-num">
+                  <span className="ciq-sas-legend-item">
+                    <span className="ciq-sas-swatch-base" aria-hidden="true" />
+                    {planResult.baselineLabel}: {planResult.greedyCost}
                   </span>
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-                    Green: Smart Plan ({planResult.smartCost})
+                  <span className="ciq-sas-legend-item is-strong">
+                    <span className="ciq-sas-swatch-smart" aria-hidden="true" />
+                    Smart Plan: {planResult.smartCost}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Recommended Dispatch Actions
-              </h3>
-              <div className="mt-2.5 space-y-2">
+            <div className="ciq-sas-panel">
+              <div className="ciq-sas-panel-head">
+                <h3 className="ciq-sas-panel-title">Recommended Dispatch Actions</h3>
+                <span className="ciq-sas-panel-note">{planResult.taskTitle}</span>
+              </div>
+
+              <div className="ciq-sas-decision-list">
                 {planResult.items.map((item) => (
                   <div
                     key={item.id}
-                    className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${
-                      item.selected
-                        ? "border-emerald-600/40 bg-emerald-50/70 dark:border-emerald-400/40 dark:bg-emerald-950/30"
-                        : "border-slate-200 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-800/40"
-                    }`}
+                    className={`ciq-sas-decision-row ${item.selected ? "is-selected" : ""}`}
                   >
-                    <div>
-                      <div className="font-semibold text-slate-900 dark:text-white">
-                        {item.label}
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                        {item.detail}
-                      </div>
+                    <div className="ciq-sas-decision-main">
+                      <div className="ciq-sas-decision-title">{item.label}</div>
+                      <div className="ciq-sas-decision-detail">{item.detail}</div>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                        item.selected
-                          ? "bg-emerald-700 text-white"
-                          : "bg-amber-200 text-amber-950 dark:bg-amber-900/60 dark:text-amber-200"
+                      className={`ciq-sas-tag ${
+                        item.selected ? "ciq-sas-tag-ink" : "ciq-sas-tag-gold"
                       }`}
                     >
                       {item.impactTag}
@@ -569,12 +555,11 @@ export default function SmartActionStudio() {
         </div>
       )}
 
-      {/* Honest Offline & Calibration Footnote */}
-      <p className="mt-4 border-t border-slate-200 pt-3 text-[11px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
+      <footer className="ciq-sas-footnote">
         Runs 100% locally in your browser or offline Android app with zero cloud traffic.
         Scenarios use calibrated Greater Accra planning models (pre-co-location humidity prior
         kappa = 0.24) for operational preview rather than live street-sensor feeds.
-      </p>
+      </footer>
     </section>
   );
 }
