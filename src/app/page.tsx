@@ -1,6 +1,7 @@
 import Co2EdgeHeroLaunchpad from "../components/Co2EdgeHeroLaunchpad";
 import LegacyHomePage from "./LegacyHomePage";
 
+import SmartActionStudio from "../components/SmartActionStudio";
 export default function Co2EdgeRootLandingPage() {
   return (
     <div className="min-h-screen bg-[#F5F5F5]">
@@ -12,6 +13,7 @@ export default function Co2EdgeRootLandingPage() {
           <LegacyHomePage />
         </div>
       </div>
+          <SmartActionStudio />
     </div>
   );
 }
