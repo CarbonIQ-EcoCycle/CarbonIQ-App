@@ -875,3 +875,129 @@ html.dark .ciq-sas-depth-btn.is-active,
   }
 }
 /* CIQ_SMART_STUDIO_CSS_END */
+
+/* CIQ_CO2_EDGE_BRIDGE_START */
+.ciq-edge-bridge {
+  margin: 24px auto 8px;
+  max-width: 1120px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid #e3ded3;
+  border-left: 4px solid #193b33;
+  background: linear-gradient(135deg, #f7f6f2 0%, #f2f7f5 100%);
+  color: #14171f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+body.dark .ciq-edge-bridge,
+body.night .ciq-edge-bridge,
+body.night-mode .ciq-edge-bridge,
+html.dark .ciq-edge-bridge,
+[data-theme="dark"] .ciq-edge-bridge,
+[data-theme="night"] .ciq-edge-bridge {
+  background: linear-gradient(135deg, #10131a 0%, #122420 100%);
+  border-color: #2a3140;
+  border-left-color: #34d399;
+  color: #f5f4f0;
+}
+
+.ciq-edge-left {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.ciq-edge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(25, 59, 51, 0.1);
+  color: #193b33;
+}
+
+body.dark .ciq-edge-pill,
+html.dark .ciq-edge-pill,
+[data-theme="dark"] .ciq-edge-pill {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+
+.ciq-edge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d4af37;
+}
+
+.ciq-edge-title {
+  margin: 8px 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ciq-edge-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.86;
+  max-width: 640px;
+}
+
+.ciq-edge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ciq-edge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.ciq-edge-btn-primary {
+  background: #193b33;
+  color: #ffffff;
+}
+
+.ciq-edge-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.ciq-edge-btn-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  opacity: 0.82;
+}
+
+.ciq-edge-btn-ghost:hover {
+  opacity: 1;
+}
+
+.ciq-edge-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+/* CIQ_CO2_EDGE_BRIDGE_END */

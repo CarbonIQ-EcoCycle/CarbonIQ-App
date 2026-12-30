@@ -190,7 +190,7 @@ if (imgMissingAlt > 0) {
 }
 
 // 7. Live GitHub Pages Deployment Probe
-const liveUrl = "https://marzuq-sci.github.io/Carbon-IQ/";
+const liveUrl = "https://carbon-iq-app.vercel.app/";
 try {
   const res = await fetch(liveUrl, { redirect: "follow" });
   const body = await res.text();
