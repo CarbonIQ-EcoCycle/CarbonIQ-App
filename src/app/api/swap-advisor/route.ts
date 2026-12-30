@@ -5,7 +5,7 @@ import {
   type SwapAdvice,
 } from "@/lib/swapAdvisorCache";
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const SERVER_CACHE = new Map<string, SwapAdvice>();
 
 const SWAP_PROMPT = `You are CarbonIQ's Accra Vendor Supply Advisor ahead of Ghana's January 1, 2027 EPS (Styrofoam) ban.
