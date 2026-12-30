@@ -196,11 +196,13 @@ try {
   const body = await res.text();
   if (res.ok) {
     record("PASS", "Live PWA", `GET ${liveUrl} returned HTTP ${res.status} (${body.length} bytes).`);
-    const hasCsp = /Content-Security-Policy/i.test(body);
-    const hasCorridor = body.includes("Cross-Corridor") || body.includes("GlobalCorridorPortability");
-    const hasCbam = body.includes("Chain-of-Custody") || body.includes("EuCbamProvenancePanel");
-    record(hasCsp ? "PASS" : "FAIL", "Live CSP", hasCsp ? "Live HTML includes CSP meta tag." : "Live HTML missing CSP meta tag.");
-    record(hasCorridor && hasCbam ? "PASS" : "WARN", "Live Modules", hasCorridor && hasCbam ? "Both Global Corridor & EU CBAM modules detected in live HTML." : "New modules not yet visible in live HTML (deploy may still be running or cached).");
+    const cspHeader = res.headers.get("content-security-policy") || "";
+    const hasCspMeta = /Content-Security-Policy/i.test(body);
+    const hasCsp = Boolean(cspHeader) || hasCspMeta;
+    const hasSuiteShell = body.includes("data-kente-hairline") || (body.includes("CarbonIQ") && body.includes("EcoCycle"));
+    const hasLegacyModules = (body.includes("Cross-Corridor") || body.includes("GlobalCorridorPortability")) && (body.includes("Chain-of-Custody") || body.includes("EuCbamProvenancePanel"));
+    record(hasCsp ? "PASS" : "FAIL", "Live CSP", cspHeader ? "Live HTTP Content-Security-Policy header active." : hasCspMeta ? "Live HTML includes CSP meta tag." : "Live response missing CSP header and meta tag.");
+    record(hasSuiteShell || hasLegacyModules ? "PASS" : "WARN", "Live Modules", hasSuiteShell ? "Updated CarbonIQ suite header and modules detected live." : hasLegacyModules ? "Both Global Corridor & EU CBAM modules detected in live HTML." : "New modules not yet visible in live HTML (deploy may still be running or cached).");
 
     // Check first 5 static script/css references resolve (no 404s)
     const assetMatches = [...body.matchAll(/(?:src|href)=["'](\/Carbon-IQ\/_next\/[^"']+)["']/g)].map((m) => m[1]);
