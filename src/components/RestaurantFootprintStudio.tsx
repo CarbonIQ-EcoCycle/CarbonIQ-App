@@ -84,7 +84,7 @@ export default function RestaurantFootprintStudio() {
     baselineMealGrams > 0 ? Math.round((individual.savedPerMealGrams / baselineMealGrams) * 100) : 0;
 
   function handleCopySpec() {
-    const line = `CarbonIQ Swap: Replace ${packCount} ${wholesale.pack.label}(s) of ${wholesale.size.label} (${wholesale.totalPieces.toLocaleString()} pcs, ~${wholesale.rubberMassKg} kg) with ${wholesale.swap.label}. Grade ${currentWholesaleGrade.grade} -> ${swapWholesaleGrade.grade} (${wholesale.pctReduction}% cleaner, saves ~${wholesale.netSavedKgCo2} kg CO2e vs ${wholesale.freight.label}).`;
+    const line = `CarbonIQ Swap: Replace ${packCount} ${wholesale.pack.label}(s) of ${wholesale.size.label} (${wholesale.totalPieces.toLocaleString("en-US")} pcs, ~${wholesale.rubberMassKg} kg) with ${wholesale.swap.label}. Grade ${currentWholesaleGrade.grade} -> ${swapWholesaleGrade.grade} (${wholesale.pctReduction}% cleaner, saves ~${wholesale.netSavedKgCo2} kg CO2e vs ${wholesale.freight.label}).`;
     void navigator.clipboard?.writeText(line);
     setCopiedNote("Spec copied - paste into WhatsApp or a supplier quote.");
     setTimeout(() => setCopiedNote(null), 4000);
@@ -119,7 +119,7 @@ export default function RestaurantFootprintStudio() {
                 1. Pack Size &amp; Swap
               </h3>
               <span className="font-mono text-[11px] font-bold text-[#D97706] tabular-nums">
-                {wholesale.totalPieces.toLocaleString()} pcs &asymp; {wholesale.rubberMassKg} kg
+                {wholesale.totalPieces.toLocaleString("en-US")} pcs &asymp; {wholesale.rubberMassKg} kg
               </span>
             </div>
 
@@ -387,7 +387,7 @@ export default function RestaurantFootprintStudio() {
                   </div>
                   <EcoGradeScale
                     info={mealGrade}
-                    tooltip={`${individual.totalMealGramsCo2.toLocaleString()} g CO2e / meal`}
+                    tooltip={`${individual.totalMealGramsCo2.toLocaleString("en-US")} g CO2e / meal`}
                   />
                 </div>
 
@@ -461,7 +461,7 @@ export default function RestaurantFootprintStudio() {
           <div className="grid gap-2.5 sm:grid-cols-2 font-mono text-[11px] tabular-nums">
             <div className="rounded-xl border border-stone-800 bg-stone-950/70 p-3 space-y-1">
               <p className="font-sans font-semibold text-amber-300">Exact Per-Meal Numbers</p>
-              <p>Total: <strong className="text-white">{individual.totalMealGramsCo2.toLocaleString()} g CO2e / meal</strong> (Grade {mealGrade.grade})</p>
+              <p>Total: <strong className="text-white">{individual.totalMealGramsCo2.toLocaleString("en-US")} g CO2e / meal</strong> (Grade {mealGrade.grade})</p>
               <p className="text-stone-400">
                 Pack: {individual.packagingGramsCo2} g &middot; Freight: {individual.freightGramsCo2} g &middot; Fuel: {individual.fuelGramsCo2} g
               </p>
