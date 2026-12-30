@@ -1,7 +1,7 @@
 {
   "appId": "com.carboniq.supply",
   "appName": "CarbonIQ Supply",
-  "webDir": "public",
+  "webDir": "out",
   "server": {
     "url": "https://carbon-iq-app.vercel.app",
     "cleartext": false

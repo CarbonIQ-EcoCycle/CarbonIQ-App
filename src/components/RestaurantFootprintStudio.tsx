@@ -19,6 +19,14 @@ import {
   type SustainableSwapId,
   type WholesalePackId,
 } from "@/lib/ghanaMarketUnits";
+import {
+  EcoGradePill,
+  EcoGradeScale,
+  getFreightEcoGrade,
+  getMealEcoGrade,
+  getPackEcoGrade,
+  getWholesaleEcoGrade,
+} from "./EcoGradeBadge";
 
 export default function RestaurantFootprintStudio() {
   const [sizeId, setSizeId] = useState<LocalBagSizeId>("OLONKA");
@@ -62,52 +70,59 @@ export default function RestaurantFootprintStudio() {
     [sizeId, useSustainableSwap, swapId, freightId, originId, fuelId, mealsPerWeek]
   );
 
+  const denomKg = Math.max(0.01, wholesale.rubberMassKg);
+  const currentWholesaleGrade = getWholesaleEcoGrade(wholesale.totalCurrentKgCo2 / denomKg);
+  const swapWholesaleGrade = getWholesaleEcoGrade(wholesale.totalLocalSwapKgCo2 / denomKg);
+
+  const mealGrade = getMealEcoGrade(individual.totalMealGramsCo2);
+  const packGrade = getPackEcoGrade(individual.packagingGramsCo2);
+  const freightGrade = getFreightEcoGrade(individual.freightGramsCo2);
+  const fuelGrade = getMealEcoGrade(individual.fuelGramsCo2);
+
+  const baselineMealGrams = individual.totalMealGramsCo2 + individual.savedPerMealGrams;
+  const mealPctCleaner =
+    baselineMealGrams > 0 ? Math.round((individual.savedPerMealGrams / baselineMealGrams) * 100) : 0;
+
   function handleCopySpec() {
-    const line = `CarbonIQ Restaurant Swap: Replace ${packCount} ${wholesale.pack.label}(s) of ${wholesale.size.label} Rubber (${wholesale.totalPieces.toLocaleString()} pcs, ~${wholesale.rubberMassKg} kg LDPE) with ${wholesale.swap.label}. Saves ~${wholesale.netSavedKgCo2} kg CO2e (${wholesale.pctReduction}% cut vs ${wholesale.freight.label}).`;
+    const line = `CarbonIQ Swap: Replace ${packCount} ${wholesale.pack.label}(s) of ${wholesale.size.label} (${wholesale.totalPieces.toLocaleString()} pcs, ~${wholesale.rubberMassKg} kg) with ${wholesale.swap.label}. Grade ${currentWholesaleGrade.grade} -> ${swapWholesaleGrade.grade} (${wholesale.pctReduction}% cleaner, saves ~${wholesale.netSavedKgCo2} kg CO2e vs ${wholesale.freight.label}).`;
     void navigator.clipboard?.writeText(line);
-    setCopiedNote("Wholesale market spec copied — paste into any supply request or WhatsApp quote.");
+    setCopiedNote("Spec copied - paste into WhatsApp or a supplier quote.");
     setTimeout(() => setCopiedNote(null), 4000);
   }
 
   return (
     <section
       id="footprint-timber-studio"
-      className="mt-8 space-y-5 rounded-3xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-5 sm:p-6 shadow-sm"
+      className="mt-4 space-y-5 rounded-3xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-4 sm:p-6 shadow-sm"
     >
-      {/* Studio Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7E5E0] dark:border-[#262B36] pb-4">
-        <div className="max-w-2xl space-y-1">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D97706]">
-            RESTAURANT SUPPLY &bull; LEGAL TIMBER &bull; IMPORT &amp; INDIVIDUAL FOOTPRINT
-          </p>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111317] dark:text-white">
-            Accra Market Packaging Swap, FLEGT Timber &amp; Import Carbon Studio
+      {/* Compact Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E0] dark:border-[#262B36] pb-3.5">
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#111317] dark:text-white">
+            Meal &amp; Packaging Impact
           </h2>
-          <p className="text-xs leading-relaxed text-[#57534E] dark:text-[#94A3B8]">
-            Translate everyday Ghanaian restaurant orders (<strong>Margarine, Half, Olonka, Apapaye Rubber</strong> in{" "}
-            <strong>Polythene Bags Bundles, Sacks, or Bays</strong>) into responsibly sourced timber or Palm EFB packs, and measure{" "}
-            <strong>GHL / DHL import freight</strong> and <strong>individual diner footprints</strong>.
+          <p className="text-xs text-[#57534E] dark:text-[#94A3B8]">
+            Pick your pack, swap, and kitchen fuel to see your A-E eco-grade.
           </p>
         </div>
-        <span className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-3 py-1.5 font-mono text-[10px] font-extrabold uppercase text-amber-800 dark:text-amber-300">
-          NSUS Local Units &middot; FLEGT-VPA Ready
+        <span className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">
+          Sea Freight Default &middot; Hover grades for g CO2e
         </span>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Column 1: Local Market Units + Responsibly Sourced Timber + Import Logistics */}
+        {/* Column 1: Wholesale Pack + Import Freight */}
         <div className="space-y-4 lg:col-span-7">
           <div className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] p-4 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111317] dark:text-white">
-                1. Local Market Rubber Size &amp; Wholesale Pack
+                1. Pack Size &amp; Swap
               </h3>
               <span className="font-mono text-[11px] font-bold text-[#D97706] tabular-nums">
-                {wholesale.totalPieces.toLocaleString()} pcs &asymp; {wholesale.rubberMassKg} kg Rubber
+                {wholesale.totalPieces.toLocaleString()} pcs &asymp; {wholesale.rubberMassKg} kg
               </span>
             </div>
 
-            {/* Olonka / Apapaye / Half / Margarine buttons */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {LOCAL_BAG_SIZES.map((s) => {
                 const active = s.id === sizeId;
@@ -128,18 +143,17 @@ export default function RestaurantFootprintStudio() {
                         active ? "text-stone-300 dark:text-stone-900" : "text-[#57534E] dark:text-[#94A3B8]"
                       }`}
                     >
-                      {s.rubberWeightGrams} g rubber
+                      {s.rubberWeightGrams} g/bag
                     </p>
                   </button>
                 );
               })}
             </div>
 
-            {/* Polythene Bags Bundle / Sack / Bay + Quantity */}
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="sm:col-span-2">
                 <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                  Wholesale Unit (Bundle / Sack / Bay)
+                  Wholesale Unit
                 </label>
                 <select
                   value={packId}
@@ -148,14 +162,14 @@ export default function RestaurantFootprintStudio() {
                 >
                   {WHOLESALE_PACKS.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.label} — {p.note}
+                      {p.label} - {p.note}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
                 <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                  Qty Ordered
+                  Qty
                 </label>
                 <input
                   type="number"
@@ -168,40 +182,42 @@ export default function RestaurantFootprintStudio() {
               </div>
             </div>
 
-            {/* Sustainable Swap Selector (Responsibly Sourced Timber / Palm EFB / Leaf+Clay) */}
             <div>
               <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                Sustainable Restaurant Packaging Swap
+                Eco-Friendly Swap
               </label>
               <select
                 value={swapId}
                 onChange={(e) => setSwapId(e.target.value as SustainableSwapId)}
                 className="mt-1 w-full rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] px-3 py-2 text-xs font-bold text-[#111317] dark:text-white"
               >
-                {SUSTAINABLE_SWAPS.map((sw) => (
-                  <option key={sw.id} value={sw.id}>
-                    {sw.label}
-                  </option>
-                ))}
+                {SUSTAINABLE_SWAPS.map((sw) => {
+                  const swGrade = getPackEcoGrade(sw.perMealGramsCo2);
+                  return (
+                    <option key={sw.id} value={sw.id}>
+                      [Grade {swGrade.grade}] {sw.label}
+                    </option>
+                  );
+                })}
               </select>
-              <div className="mt-2 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-[11px] text-amber-950 dark:text-amber-200">
-                <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                  [{wholesale.swap.badge}]{" "}
+              <p className="mt-1.5 text-[11px] text-[#57534E] dark:text-[#94A3B8]">
+                <span className="font-mono text-[10px] font-bold uppercase text-[#D97706]">
+                  {wholesale.swap.badge}:{" "}
                 </span>
                 {wholesale.swap.detail}
-              </div>
+              </p>
             </div>
           </div>
 
-          {/* Section 2: Importation & Courier Freight (GHL / DHL / Tema Sea) */}
+          {/* Section 2: Import Logistics + Grade Comparison */}
           <div className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] p-4 space-y-3">
             <h3 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#111317] dark:text-white">
-              2. Importation &amp; Logistics Freight (GHL / DHL / Tema Sea vs. Local)
+              2. Shipping &amp; Swap Rating
             </h3>
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
                 <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                  Logistics Service
+                  Freight Mode
                 </label>
                 <select
                   value={freightId}
@@ -217,7 +233,7 @@ export default function RestaurantFootprintStudio() {
               </div>
               <div>
                 <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                  Import Origin
+                  Origin
                 </label>
                 <select
                   value={originId}
@@ -233,7 +249,7 @@ export default function RestaurantFootprintStudio() {
               </div>
               <div>
                 <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
-                  Shipment kg (Auto)
+                  Weight kg (Auto)
                 </label>
                 <input
                   type="number"
@@ -246,32 +262,41 @@ export default function RestaurantFootprintStudio() {
               </div>
             </div>
 
-            {/* Wholesale Impact Readout */}
-            <div className="grid grid-cols-3 gap-2 pt-1 font-mono tabular-nums">
-              <div className="rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-2.5">
-                <p className="text-[10px] text-[#57534E] dark:text-[#94A3B8]">IMPORTED + RUBBER</p>
-                <p className="mt-0.5 text-sm font-extrabold text-red-700 dark:text-red-400">
-                  {wholesale.totalCurrentKgCo2} kg CO2e
+            {/* Wholesale Grade Readout (Hover for exact kg CO2e) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <div className="rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-2.5 flex flex-col justify-between gap-1.5">
+                <p className="font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                  Imported Rubber
                 </p>
-                <p className="text-[10px] text-[#57534E] dark:text-[#94A3B8]">
-                  Freight: {wholesale.importFreightKgCo2} kg
-                </p>
+                <EcoGradePill
+                  info={currentWholesaleGrade}
+                  tooltip={`${wholesale.totalCurrentKgCo2} kg CO2e total (${wholesale.importFreightKgCo2} kg freight)`}
+                />
               </div>
-              <div className="rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-2.5">
-                <p className="text-[10px] text-[#57534E] dark:text-[#94A3B8]">LOCAL SWAP</p>
-                <p className="mt-0.5 text-sm font-extrabold text-[#111317] dark:text-sky-300">
-                  {wholesale.totalLocalSwapKgCo2} kg CO2e
+              <div className="rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] p-2.5 flex flex-col justify-between gap-1.5">
+                <p className="font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                  Local Swap
                 </p>
-                <p className="text-[10px] text-[#57534E] dark:text-[#94A3B8]">
-                  Local haul: {wholesale.localFreightKgCo2} kg
-                </p>
+                <EcoGradePill
+                  info={swapWholesaleGrade}
+                  tooltip={`${wholesale.totalLocalSwapKgCo2} kg CO2e total (${wholesale.localFreightKgCo2} kg local haul)`}
+                />
               </div>
-              <div className="rounded-xl border border-[#111317] bg-[#111317] p-2.5 text-white">
-                <p className="text-[10px] text-amber-300">NET CARBON CUT</p>
-                <p className="mt-0.5 text-sm font-extrabold text-amber-400">
-                  -{wholesale.netSavedKgCo2} kg
+              <div
+                tabIndex={0}
+                title={`Saves ${wholesale.netSavedKgCo2} kg CO2e vs. ${wholesale.freight.label}`}
+                className="group relative rounded-xl border border-[#111317] bg-[#111317] p-2.5 text-white cursor-help"
+              >
+                <p className="font-mono text-[10px] font-bold uppercase text-amber-300">Impact Cut</p>
+                <p className="mt-1 font-mono text-base font-extrabold text-amber-400 tabular-nums">
+                  {wholesale.pctReduction}% cleaner
                 </p>
-                <p className="text-[10px] text-stone-300">{wholesale.pctReduction}% reduction</p>
+                <span
+                  role="tooltip"
+                  className="pointer-events-none hidden sm:block absolute right-0 bottom-full z-50 mb-2 whitespace-nowrap rounded-lg bg-[#0A0C10] px-2.5 py-1 font-mono text-[11px] font-medium text-white opacity-0 shadow-lg ring-1 ring-white/20 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  Saves {wholesale.netSavedKgCo2} kg CO2e
+                </span>
               </div>
             </div>
 
@@ -280,35 +305,31 @@ export default function RestaurantFootprintStudio() {
               onClick={handleCopySpec}
               className="w-full rounded-xl bg-[#111317] hover:bg-[#27272A] dark:bg-[#D97706] dark:hover:bg-[#F59E0B] text-white dark:text-[#111317] py-2.5 text-xs font-extrabold transition"
             >
-              Copy Accra Wholesale Swap Spec ({packCount} {wholesale.pack.label} &bull; {wholesale.size.label})
+              Copy Swap Quote ({packCount} {wholesale.pack.label} &bull; {wholesale.size.label})
             </button>
-            {copiedNote && (
-              <p className="text-[11px] font-semibold text-[#D97706]">{copiedNote}</p>
-            )}
+            {copiedNote && <p className="text-[11px] font-semibold text-[#D97706]">{copiedNote}</p>}
           </div>
         </div>
 
-        {/* Column 2: Individual Carbon Footprint Card (Diner / Per-Meal) */}
+        {/* Column 2: Per-Meal A-E Eco-Grade Card */}
         <div className="lg:col-span-5">
           <div className="h-full rounded-2xl border border-[#111317] bg-[#111317] p-5 text-white shadow-md flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 border-b border-stone-800 pb-3">
                 <div>
                   <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-400">
-                    INDIVIDUAL CARBON FOOTPRINT
+                    MEAL ECO-GRADE
                   </p>
-                  <h3 className="text-base font-extrabold text-white">
-                    Per-Meal Diner &amp; Delivery Ledger
-                  </h3>
+                  <h3 className="text-base font-extrabold text-white">Your Takeaway Score</h3>
                 </div>
                 <span className="rounded bg-amber-500/15 px-2 py-1 font-mono text-[10px] font-bold text-amber-300">
-                  g CO2e / MEAL
+                  A-E SCALE
                 </span>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between rounded-xl border border-stone-800 bg-[#0A0C10] px-3 py-2.5">
-                  <span className="font-semibold text-stone-200">Packaging Mode</span>
+                  <span className="font-semibold text-stone-200">Packaging</span>
                   <button
                     type="button"
                     onClick={() => setUseSustainableSwap((v) => !v)}
@@ -318,30 +339,33 @@ export default function RestaurantFootprintStudio() {
                         : "bg-stone-800 text-stone-300"
                     }`}
                   >
-                    {useSustainableSwap ? "SUSTAINABLE SWAP ON" : `${wholesale.size.label.toUpperCase()} RUBBER`}
+                    {useSustainableSwap ? "ECO SWAP ON" : `${wholesale.size.label.toUpperCase()} RUBBER`}
                   </button>
                 </div>
 
                 <div>
                   <label className="block font-mono text-[10px] font-bold uppercase text-stone-400">
-                    Restaurant Kitchen Fuel
+                    Kitchen Fuel
                   </label>
                   <select
                     value={fuelId}
                     onChange={(e) => setFuelId(e.target.value as KitchenFuelId)}
                     className="mt-1 w-full rounded-xl border border-stone-700 bg-[#0A0C10] px-3 py-2 text-xs font-bold text-white"
                   >
-                    {KITCHEN_FUELS.map((k) => (
-                      <option key={k.id} value={k.id}>
-                        {k.label} ({k.mealGramsCo2} g CO2e / meal)
-                      </option>
-                    ))}
+                    {KITCHEN_FUELS.map((k) => {
+                      const kGrade = getMealEcoGrade(k.mealGramsCo2);
+                      return (
+                        <option key={k.id} value={k.id}>
+                          [Grade {kGrade.grade}] {k.label}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-stone-800 bg-[#0A0C10] px-3 py-2">
                   <label className="font-mono text-[10px] font-bold uppercase text-stone-400">
-                    Takeaway Meals / Week
+                    Meals / Week
                   </label>
                   <input
                     type="number"
@@ -354,69 +378,114 @@ export default function RestaurantFootprintStudio() {
                 </div>
               </div>
 
-              {/* Per-Meal Breakdown */}
-              <div className="rounded-xl border border-stone-800 bg-[#0A0C10] p-4 font-mono tabular-nums space-y-2.5">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[11px] text-stone-400">YOUR MEAL FOOTPRINT</span>
-                  <span className="text-2xl font-extrabold text-amber-400">
-                    {individual.totalMealGramsCo2.toLocaleString()} g
-                  </span>
+              {/* Main Visual A-E Score + 3-Part Grade Breakdown */}
+              <div className="rounded-xl border border-stone-800 bg-[#0A0C10] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase text-stone-400">OVERALL RATING</p>
+                    <p className="mt-0.5 text-lg font-extrabold text-white">{mealGrade.label}</p>
+                  </div>
+                  <EcoGradeScale
+                    info={mealGrade}
+                    tooltip={`${individual.totalMealGramsCo2.toLocaleString()} g CO2e / meal`}
+                  />
                 </div>
-                <div className="grid grid-cols-3 gap-2 border-t border-stone-800 pt-2.5 text-[10px]">
-                  <div>
-                    <span className="text-stone-500">PACKAGING</span>
-                    <p className="font-bold text-white">{individual.packagingGramsCo2} g</p>
+
+                <div className="grid grid-cols-3 gap-2 border-t border-stone-800 pt-3">
+                  <div className="space-y-1">
+                    <span className="block font-mono text-[10px] text-stone-400">PACK</span>
+                    <EcoGradePill
+                      compact
+                      info={packGrade}
+                      tooltip={`Packaging: ${individual.packagingGramsCo2} g CO2e`}
+                    />
                   </div>
-                  <div>
-                    <span className="text-stone-500">IMPORT SHARE</span>
-                    <p className="font-bold text-white">{individual.freightGramsCo2} g</p>
+                  <div className="space-y-1">
+                    <span className="block font-mono text-[10px] text-stone-400">SHIPPING</span>
+                    <EcoGradePill
+                      compact
+                      info={freightGrade}
+                      tooltip={`Import share: ${individual.freightGramsCo2} g CO2e`}
+                    />
                   </div>
-                  <div>
-                    <span className="text-stone-500">KITCHEN FUEL</span>
-                    <p className="font-bold text-white">{individual.fuelGramsCo2} g</p>
+                  <div className="space-y-1">
+                    <span className="block font-mono text-[10px] text-stone-400">FUEL</span>
+                    <EcoGradePill
+                      compact
+                      info={fuelGrade}
+                      tooltip={`Kitchen fuel: ${individual.fuelGramsCo2} g CO2e`}
+                    />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 font-mono text-[11px] tabular-nums">
-              <div className="flex items-center justify-between text-amber-200">
-                <span>ANNUAL PERSONAL IMPACT ({mealsPerWeek}x/wk)</span>
-                <strong className="text-white">{individual.annualKgCo2} kg CO2e/yr</strong>
+            <div
+              tabIndex={0}
+              title={`Annual total: ${individual.annualKgCo2} kg CO2e/yr (saves ${individual.annualSavedKgCo2} kg CO2e/yr)`}
+              className="group relative rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs cursor-help"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-amber-200">
+                  vs. Charcoal + Rubber ({mealsPerWeek * 52} meals/yr)
+                </span>
+                <strong className="font-mono text-sm text-white tabular-nums">
+                  {mealPctCleaner > 0 ? `${mealPctCleaner}% cleaner` : "Baseline"}
+                </strong>
               </div>
-              <p className="mt-1 text-[10px] text-amber-300">
-                Saves ~<strong>{individual.annualSavedKgCo2} kg CO2e/year</strong> vs. imported rubber + raw charcoal takeaway.
-              </p>
+              <span
+                role="tooltip"
+                className="pointer-events-none hidden sm:block absolute right-0 bottom-full z-50 mb-2 whitespace-nowrap rounded-lg bg-[#0A0C10] px-2.5 py-1 font-mono text-[11px] font-medium text-amber-300 opacity-0 shadow-lg ring-1 ring-white/20 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                {individual.annualKgCo2} kg CO2e/yr (saves {individual.annualSavedKgCo2} kg/yr)
+              </span>
             </div>
           </div>
         </div>
       </div>
-    
-      {/* Collapsible Sources & Methodology Footer Card */}
+
+      {/* Collapsible Numbers & Sources Audit Drawer */}
       <details
         data-testid="footprint-sources-card"
-        className="mt-6 rounded-2xl border border-stone-700/70 bg-stone-900/60 p-4 text-xs text-stone-300"
+        className="mt-4 rounded-2xl border border-stone-700/70 bg-stone-900/90 p-4 text-xs text-stone-300"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-white">
-          <span>Sources &amp; Methodology (IPCC / WHO / UK DESNZ 2025 / PlasticsEurope / Ghana Grid)</span>
+          <span>Numbers &amp; Sources (Exact g/kg CO2e, IPCC / WHO / DESNZ 2025)</span>
           <span className="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
-            Click to expand citations
+            Expand audit view
           </span>
         </summary>
 
         <div className="mt-4 space-y-3 border-t border-stone-700/60 pt-3">
+          {/* Exact Numbers Audit Table */}
+          <div className="grid gap-2.5 sm:grid-cols-2 font-mono text-[11px] tabular-nums">
+            <div className="rounded-xl border border-stone-800 bg-stone-950/70 p-3 space-y-1">
+              <p className="font-sans font-semibold text-amber-300">Exact Per-Meal Numbers</p>
+              <p>Total: <strong className="text-white">{individual.totalMealGramsCo2.toLocaleString()} g CO2e / meal</strong> (Grade {mealGrade.grade})</p>
+              <p className="text-stone-400">
+                Pack: {individual.packagingGramsCo2} g &middot; Freight: {individual.freightGramsCo2} g &middot; Fuel: {individual.fuelGramsCo2} g
+              </p>
+              <p className="text-stone-400">
+                Annual ({mealsPerWeek}x/wk): {individual.annualKgCo2} kg CO2e/yr (saves {individual.annualSavedKgCo2} kg/yr)
+              </p>
+            </div>
+            <div className="rounded-xl border border-stone-800 bg-stone-950/70 p-3 space-y-1">
+              <p className="font-sans font-semibold text-amber-300">Exact Wholesale Order Numbers</p>
+              <p>Current rubber + freight: <strong className="text-white">{wholesale.totalCurrentKgCo2} kg CO2e</strong> ({wholesale.importFreightKgCo2} kg freight)</p>
+              <p>Local swap + haul: <strong className="text-white">{wholesale.totalLocalSwapKgCo2} kg CO2e</strong> ({wholesale.localFreightKgCo2} kg haul)</p>
+              <p className="text-emerald-300">
+                Net cut: -{wholesale.netSavedKgCo2} kg CO2e ({wholesale.pctReduction}% reduction)
+              </p>
+            </div>
+          </div>
+
           <p className="text-[11px] leading-relaxed text-stone-400">
-            Default wholesale freight uses realistic Sea Container shipping (Tema Port) rather than air express.
-            All per-meal and swap figures are comparative planning estimates; field fuel-weighing and supplier EPDs
-            are required before formal MRV or carbon-credit claims.
+            Default wholesale freight uses Sea Container shipping (Tema Port). All per-meal and swap figures are comparative planning estimates; field fuel-weighing and supplier EPDs are required before formal MRV or carbon-credit claims.
           </p>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
             {FOOTPRINT_METHODOLOGY_SOURCES.map((item) => (
-              <div
-                key={item.domain}
-                className="rounded-xl border border-stone-800 bg-stone-950/60 p-3"
-              >
+              <div key={item.domain} className="rounded-xl border border-stone-800 bg-stone-950/60 p-3">
                 <p className="font-semibold text-emerald-300">{item.domain}</p>
                 <p className="mt-1 font-medium text-stone-200">{item.citation}</p>
                 <p className="mt-1 text-[11px] leading-relaxed text-stone-400">{item.scopeNote}</p>
@@ -440,6 +509,6 @@ export default function RestaurantFootprintStudio() {
           </div>
         </div>
       </details>
-</section>
+    </section>
   );
 }

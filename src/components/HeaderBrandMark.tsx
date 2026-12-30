@@ -1,22 +1,20 @@
-import { SuiteIcon } from "./SuiteIcons";
+"use client";
+
 import React from "react";
+import { CarbonIqLogoMark, EcoCycleLogoMark } from "./SuiteBrandLogos";
 
-interface MarkProps {
+export default function HeaderBrandMark({
+  className = "h-8 w-8",
+}: {
   className?: string;
+}) {
+  return <CarbonIqLogoMark className={className} />;
 }
 
-/** Fired Ghanaian clay asanka bowl cradling a sprouting leaf + subtle Sankofa curve */
-export function HeaderBrandMark({ className = "h-9 w-9" }: MarkProps) {
-  return (
-    <SuiteIcon name="clean-supply" size={22} tone="ochre" className="h-5 w-5 shrink-0" />
-  );
+export function EcoCycleSwitchMark({
+  className = "h-5 w-5",
+}: {
+  className?: string;
+}) {
+  return <EcoCycleLogoMark className={className} />;
 }
-
-/** Symmetric circular mark for switching to EcoCycle Field OS */
-export function EcoCycleSwitchMark({ className = "h-5 w-5" }: MarkProps) {
-  return (
-    <SuiteIcon name="waste-scan" size={20} tone="cyan" className={className} />
-  );
-}
-
-export default HeaderBrandMark;
