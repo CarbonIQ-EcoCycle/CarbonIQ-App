@@ -121,6 +121,16 @@ export default function Co2EdgeTopSuiteBar() {
                       </a>
                     );
                   })}
+                  <div className="mt-2 border-t border-slate-100 pt-2">
+                    <Link
+                      href="/suite"
+                      onClick={() => setLauncherOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-semibold text-[#003654] hover:bg-slate-50"
+                    >
+                      <span>Explore all apps</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}
