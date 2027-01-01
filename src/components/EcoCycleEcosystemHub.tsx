@@ -43,7 +43,7 @@ const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     id: "upcycle-ghana",
     name: "UpCycle Ghana",
     tagline:
-      "Local Ghanaian upcycling initiative transforming textile and material waste into insulation, household goods, and fashion accessories - highlighted alongside Ghana's circular innovators by GSMA and local press.",
+      "Ghanaian upcycling workshop processing textile and material offcuts into insulation, household items, and accessories (featured by GSMA and local press).",
     category: "upcycling",
     location: "Ghana",
     impactLink: "Textile & material upcycling into value-added local goods",
@@ -54,7 +54,7 @@ const ECOSYSTEM_PROJECTS: readonly EcosystemProject[] = [
     id: "recycle-up-ghana",
     name: "Recycle Up! Ghana",
     tagline:
-      "Empowers young entrepreneurs, women, and students across Ghana to reduce, reuse, and recycle through grassroots circular-economy education and community recovery programs.",
+      "Trains youth, women, and student groups across Ghana in waste sorting, reuse, and community material recovery.",
     category: "upcycling",
     location: "Accra & Kumasi, Ghana",
     impactLink: "Youth circular entrepreneurship & plastic recovery training",
