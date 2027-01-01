@@ -916,7 +916,7 @@ export default function CsvResultsWizard() {
                   className="mt-4 inline-flex min-h-[40px] cursor-pointer items-center rounded-xl px-5 py-2 text-xs font-extrabold shadow"
                 >
                   <span>Choose `.csv` File from Device</span>
-                  <input
+                  <input id="ciq-csvresultswizard-input" name="ciq-csvresultswizard-input"
                     type="file"
                     accept=".csv,text/csv"
                     onChange={handleFileChange}
@@ -1263,7 +1263,7 @@ export default function CsvResultsWizard() {
 
                   <label className="block text-xs font-bold">
                     <span>Your Name / Organization (for Receipt)</span>
-                    <input
+                    <input id="ciq-csvresultswizard-e-g-ama-mensah-accra-green-f" name="ciq-csvresultswizard-e-g-ama-mensah-accra-green-f"
                       type="text"
                       value={payerName}
                       onChange={(e) => setPayerName(e.target.value)}
@@ -1275,7 +1275,7 @@ export default function CsvResultsWizard() {
 
                   <label className="block text-xs font-bold">
                     <span>Payer Phone or Email (Optional Receipt Contact)</span>
-                    <input
+                    <input id="ciq-csvresultswizard-e-g-024-xxx-xxxx-or-email-or" name="ciq-csvresultswizard-e-g-024-xxx-xxxx-or-email-or"
                       type="text"
                       value={payerContact}
                       onChange={(e) => setPayerContact(e.target.value)}
@@ -1287,7 +1287,7 @@ export default function CsvResultsWizard() {
 
                   <label className="block text-xs font-bold">
                     <span>MTN MoMo Transaction Reference ID</span>
-                    <input
+                    <input id="ciq-csvresultswizard-e-g-txn-ref-2026-01" name="ciq-csvresultswizard-e-g-txn-ref-2026-01"
                       type="text"
                       value={txReference}
                       onChange={(e) => setTxReference(e.target.value)}
@@ -1299,7 +1299,7 @@ export default function CsvResultsWizard() {
 
                   <label className="block text-xs font-bold">
                     <span>Or Signed CIQ1 Pass Voucher (Instant Offline Unlock)</span>
-                    <input
+                    <input id="ciq-csvresultswizard-ciq1-payload-signature" name="ciq-csvresultswizard-ciq1-payload-signature"
                       type="text"
                       value={voucherCode}
                       onChange={(e) => setVoucherCode(e.target.value)}

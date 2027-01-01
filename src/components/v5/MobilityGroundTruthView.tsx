@@ -158,7 +158,7 @@ export default function MobilityGroundTruthView({
               <span className="font-bold">
                 {t.mvDistLabel}: {distanceKm} km
               </span>
-              <input
+              <input id="ciq-mobilitygroundtruthview-input" name="ciq-mobilitygroundtruthview-input"
                 type="range"
                 min={2}
                 max={45}
@@ -172,7 +172,7 @@ export default function MobilityGroundTruthView({
               <span className="font-bold">
                 {t.mvTrotroLabel}: {trotroPax} pax
               </span>
-              <input
+              <input id="ciq-mobilitygroundtruthview-input-1" name="ciq-mobilitygroundtruthview-input-1"
                 type="range"
                 min={5}
                 max={20}
@@ -186,7 +186,7 @@ export default function MobilityGroundTruthView({
               <span className="font-bold">
                 {t.mvQbsLabel}: {qbsPax} pax
               </span>
-              <input
+              <input id="ciq-mobilitygroundtruthview-input-2" name="ciq-mobilitygroundtruthview-input-2"
                 type="range"
                 min={15}
                 max={75}
@@ -301,7 +301,7 @@ export default function MobilityGroundTruthView({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs font-bold">
               <span>{t.mvTripRouteLabel}</span>
-              <select
+              <select id="ciq-mobilitygroundtruthview-select" name="ciq-mobilitygroundtruthview-select"
                 value={tripRoute}
                 onChange={(e) => setTripRoute(e.target.value)}
                 className={`h-11 w-full rounded-xl border px-3 text-xs font-semibold ${inner}`}
@@ -322,7 +322,7 @@ export default function MobilityGroundTruthView({
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>{t.mvTripDateLabel}</span>
-              <input
+              <input id="ciq-mobilitygroundtruthview-input-3" name="ciq-mobilitygroundtruthview-input-3"
                 type="date"
                 value={tripDate}
                 onChange={(e) => setTripDate(e.target.value)}

@@ -199,7 +199,7 @@ export default function StreetCoverView({
                   checked ? "border-[#FFCC00]/60 bg-[#003399]/20" : inner
                 }`}
               >
-                <input
+                <input name="ciq-streetcoverview-input"
                   type="checkbox"
                   checked={checked}
                   onChange={() => {

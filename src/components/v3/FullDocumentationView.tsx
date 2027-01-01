@@ -72,7 +72,7 @@ export default function FullDocumentationView({
         </button>
       </div>
 
-      <input
+      <input id="ciq-fulldocumentationview-search-documentation-e-g-suv" name="ciq-fulldocumentationview-search-documentation-e-g-suv" aria-label={"Search documentation (e.g. SUV, QUBO, Act 987, ML-KEM, CBAM, 292, Tema)..."}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}

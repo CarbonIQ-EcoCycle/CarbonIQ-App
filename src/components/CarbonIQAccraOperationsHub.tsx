@@ -307,7 +307,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
           <label htmlFor="ciq-ev-vehicle-select" className="ciq-ev-field-label">
             {t.vehicleLabel}
           </label>
-          <select
+          <select name="ciq-ev-vehicle-select"
             id="ciq-ev-vehicle-select"
             value={selectedVehicleId}
             onChange={(e) => setSelectedVehicleId(e.target.value)}
@@ -468,7 +468,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
               return (
                 <li key={key}>
                   <label className="ciq-ev-check-row">
-                    <input
+                    <input name="ciq-carboniqaccraoperationshub-input"
                       type="checkbox"
                       checked={checked}
                       onChange={() =>
@@ -517,7 +517,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
               <label htmlFor="ciq-part-name" className="ciq-ev-field-label">
                 {t.ledgerPartLabel}
               </label>
-              <input
+              <input name="ciq-part-name"
                 id="ciq-part-name"
                 type="text"
                 value={partInput}
@@ -533,7 +533,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
                 <label htmlFor="ciq-part-lane" className="ciq-ev-field-label">
                   {t.ledgerLaneLabel}
                 </label>
-                <select
+                <select name="ciq-part-lane"
                   id="ciq-part-lane"
                   value={laneInput}
                   onChange={(e) => setLaneInput(e.target.value as TriageLane)}
@@ -548,7 +548,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
                 <label htmlFor="ciq-part-grade" className="ciq-ev-field-label">
                   {t.ledgerGradeLabel}
                 </label>
-                <select
+                <select name="ciq-part-grade"
                   id="ciq-part-grade"
                   value={gradeInput}
                   onChange={(e) => setGradeInput(e.target.value as PartGrade)}
@@ -565,7 +565,7 @@ export default function CarbonIQAccraOperationsHub(props: CarbonIQAccraOperation
               <label htmlFor="ciq-part-vin" className="ciq-ev-field-label">
                 {t.ledgerVinLabel}
               </label>
-              <input
+              <input name="ciq-part-vin"
                 id="ciq-part-vin"
                 type="text"
                 value={vinInput}

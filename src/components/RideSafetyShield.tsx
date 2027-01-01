@@ -697,7 +697,7 @@ export default function RideSafetyShield() {
               <div className="ciq-form-grid" style={{ marginTop: 12 }}>
                 <div className="ciq-field">
                   <label htmlFor="ciq-sos-provider" className="ciq-label">Current Ride / Situation</label>
-                  <select
+                  <select name="ciq-sos-provider"
                     id="ciq-sos-provider"
                     className="ciq-select"
                     value={provider}
@@ -712,7 +712,7 @@ export default function RideSafetyShield() {
                 </div>
                 <div className="ciq-field">
                   <label htmlFor="ciq-sos-emg-num" className="ciq-label">Pinned Top SOS Dial Number</label>
-                  <input
+                  <input name="ciq-sos-emg-num"
                     id="ciq-sos-emg-num"
                     type="tel"
                     className="ciq-input"
@@ -747,7 +747,7 @@ export default function RideSafetyShield() {
                     marginTop: 10,
                   }}
                 >
-                  <input
+                  <input id="ciq-ridesafetyshield-emergency-contact-name" name="ciq-ridesafetyshield-emergency-contact-name"
                     aria-label="Emergency contact name"
                     type="text"
                     className="ciq-input"
@@ -755,7 +755,7 @@ export default function RideSafetyShield() {
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="Name (e.g. Ama / Dr. Mensah)"
                   />
-                  <input
+                  <input id="ciq-ridesafetyshield-emergency-contact-phone-numb" name="ciq-ridesafetyshield-emergency-contact-phone-numb"
                     aria-label="Emergency contact phone number"
                     type="tel"
                     className="ciq-input"
@@ -763,7 +763,7 @@ export default function RideSafetyShield() {
                     onChange={(e) => setNewPhone(e.target.value)}
                     placeholder="+233... or +44..."
                   />
-                  <select
+                  <select id="ciq-ridesafetyshield-contact-relationship" name="ciq-ridesafetyshield-contact-relationship"
                     aria-label="Contact relationship"
                     className="ciq-select"
                     value={newRelation}
@@ -917,7 +917,7 @@ export default function RideSafetyShield() {
                       <span>{cat.label}</span>
                     </button>
                   ))}
-                  <input
+                  <input id="ciq-ridesafetyshield-search-emergency-numbers" name="ciq-ridesafetyshield-search-emergency-numbers"
                     aria-label="Search emergency numbers"
                     type="search"
                     className="ciq-input"

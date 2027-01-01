@@ -71,7 +71,7 @@ export default function FullDocumentationView({
         </button>
       </div>
 
-      <input
+      <input id="ciq-fulldocumentationview-input" name="ciq-fulldocumentationview-input" aria-label={"Input field"}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}

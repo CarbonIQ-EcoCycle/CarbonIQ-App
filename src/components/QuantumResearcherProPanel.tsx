@@ -483,7 +483,7 @@ export default function QuantumResearcherProPanel() {
               </div>
             </div>
 
-            <textarea
+            <textarea id="ciq-quantumresearcherpropanel-custom-qubo-matrix-input" name="ciq-quantumresearcherpropanel-custom-qubo-matrix-input"
               value={matrixText}
               onChange={(e) => setMatrixText(e.target.value)}
               rows={9}
@@ -656,7 +656,7 @@ export default function QuantumResearcherProPanel() {
 
               {!proUnlocked && (
                 <form onSubmit={(e) => void handleVoucherActivate(e)} className="mt-2.5 flex flex-wrap gap-2">
-                  <input
+                  <input id="ciq-quantumresearcherpropanel-researcher-pro-ciq1-voucher" name="ciq-quantumresearcherpropanel-researcher-pro-ciq1-voucher"
                     type="text"
                     value={voucherInput}
                     onChange={(e) => setVoucherInput(e.target.value)}

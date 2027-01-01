@@ -478,7 +478,7 @@ export default function CarbonIQPipelineContractModal() {
                 </div>
                 <label className="ciq-specs-upload-btn">
                   <span>{t.specUploadBtn}</span>
-                  <input
+                  <input id="ciq-carboniqpipelinecontractmoda-input" name="ciq-carboniqpipelinecontractmoda-input"
                     type="file"
                     accept=".csv,.json,text/csv,application/json"
                     onChange={handleFileUpload}

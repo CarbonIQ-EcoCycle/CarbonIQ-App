@@ -531,7 +531,7 @@ export default function SupplierBoardPage() {
             ) : (
               <label className="block text-xs font-semibold">
                 Quoting Supplier
-                <select
+                <select id="ciq-page-select" name="ciq-page-select"
                   value={supplierId}
                   onChange={(e) => setSupplierId(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 text-xs bg-[#F7F6F2] dark:bg-[#0A0C10]"
@@ -548,7 +548,7 @@ export default function SupplierBoardPage() {
             <div className="grid grid-cols-3 gap-2">
               <label className="block text-xs font-semibold">
                 Unit GHS
-                <input
+                <input id="ciq-page-input" name="ciq-page-input"
                   type="number"
                   step="0.05"
                   min="0.05"
@@ -559,7 +559,7 @@ export default function SupplierBoardPage() {
               </label>
               <label className="block text-xs font-semibold">
                 Delivery GHS
-                <input
+                <input id="ciq-page-input-1" name="ciq-page-input-1"
                   type="number"
                   step="1"
                   min="0"
@@ -570,7 +570,7 @@ export default function SupplierBoardPage() {
               </label>
               <label className="block text-xs font-semibold">
                 Lead (hrs)
-                <input
+                <input id="ciq-page-input-2" name="ciq-page-input-2"
                   type="number"
                   min="1"
                   value={leadHours}
@@ -581,7 +581,7 @@ export default function SupplierBoardPage() {
             </div>
 
             <label className="flex items-start gap-2 text-xs font-medium text-[#D97706] dark:text-[#F5C28B]">
-              <input
+              <input id="ciq-page-input-3" name="ciq-page-input-3"
                 type="checkbox"
                 checked={melamineFree}
                 onChange={(e) => setMelamineFree(e.target.checked)}
@@ -592,7 +592,7 @@ export default function SupplierBoardPage() {
 
             {selected.has_sorted_backhaul && (
               <label className="flex items-center gap-2 text-xs">
-                <input
+                <input id="ciq-page-input-4" name="ciq-page-input-4"
                   type="checkbox"
                   checked={offerBackhaul}
                   onChange={(e) => setOfferBackhaul(e.target.checked)}
@@ -638,13 +638,13 @@ export default function SupplierBoardPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input
+              <input id="ciq-page-business-co-op-name" name="ciq-page-business-co-op-name" aria-label={"Business / Co-op Name"}
                 placeholder="Business / Co-op Name"
                 value={obName}
                 onChange={(e) => setObName(e.target.value)}
                 className="rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 text-xs bg-[#F7F6F2] dark:bg-[#0A0C10]"
               />
-              <input
+              <input id="ciq-page-whatsapp-e-g-23324" name="ciq-page-whatsapp-e-g-23324" aria-label={"WhatsApp (e.g. 23324...)"}
                 placeholder="WhatsApp (e.g. 23324...)"
                 value={obPhone}
                 onChange={(e) => setObPhone(e.target.value)}
@@ -653,7 +653,7 @@ export default function SupplierBoardPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <select
+              <select id="ciq-page-select-5" name="ciq-page-select-5" aria-label={"Select option"}
                 value={obCategory}
                 onChange={(e) => {
                   const next = e.target.value as SupplyCategory;
@@ -666,7 +666,7 @@ export default function SupplierBoardPage() {
                 <option value="artisan_craftware">Artisan Craftware (Lead-Free Clay / Wood)</option>
                 <option value="clean_fuel">Clean Fuel (Coconut-Shell / Husk Briquettes)</option>
               </select>
-              <select
+              <select id="ciq-page-select-6" name="ciq-page-select-6" aria-label={"Select option"}
                 value={obZone}
                 onChange={(e) => setObZone(e.target.value)}
                 className="rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-3 py-2 text-xs bg-[#F7F6F2] dark:bg-[#0A0C10]"
@@ -677,7 +677,7 @@ export default function SupplierBoardPage() {
               </select>
             </div>
 
-            <textarea
+            <textarea id="ciq-page-what-do-you-supply-e-g-unlin" name="ciq-page-what-do-you-supply-e-g-unlin" aria-label={"What do you supply? (e.g. Unlined 750ml bagasse clamshells, lead-free clay asanka, or carbonized coconut briquettes)"}
               rows={2}
               placeholder="What do you supply? (e.g. Unlined 750ml bagasse clamshells, lead-free clay asanka, or carbonized coconut briquettes)"
               value={obSummary}
@@ -688,7 +688,7 @@ export default function SupplierBoardPage() {
             <div className="grid grid-cols-3 gap-2">
               <label className="block text-xs font-semibold">
                 Price (GHS)
-                <input
+                <input id="ciq-page-input-7" name="ciq-page-input-7"
                   type="number"
                   step="0.05"
                   min="0.05"
@@ -699,7 +699,7 @@ export default function SupplierBoardPage() {
               </label>
               <label className="block text-xs font-semibold">
                 Unit Label
-                <input
+                <input id="ciq-page-input-8" name="ciq-page-input-8"
                   value={obUnit}
                   onChange={(e) => setObUnit(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] px-2.5 py-2 text-xs bg-[#F7F6F2] dark:bg-[#0A0C10]"
@@ -707,7 +707,7 @@ export default function SupplierBoardPage() {
               </label>
               <label className="block text-xs font-semibold">
                 Min Order Qty
-                <input
+                <input id="ciq-page-input-9" name="ciq-page-input-9"
                   type="number"
                   min="1"
                   value={obMinQty}
@@ -718,7 +718,7 @@ export default function SupplierBoardPage() {
             </div>
 
             <label className="flex items-center gap-2 text-xs">
-              <input
+              <input id="ciq-page-input-10" name="ciq-page-input-10"
                 type="checkbox"
                 checked={obSortedFeedstock}
                 onChange={(e) => setObSortedFeedstock(e.target.checked)}
@@ -728,7 +728,7 @@ export default function SupplierBoardPage() {
             </label>
 
             <label className="flex items-start gap-2 text-xs font-semibold text-[#D97706] dark:text-[#F5C28B]">
-              <input
+              <input id="ciq-page-input-11" name="ciq-page-input-11"
                 type="checkbox"
                 checked={obMelamineFree}
                 onChange={(e) => setObMelamineFree(e.target.checked)}

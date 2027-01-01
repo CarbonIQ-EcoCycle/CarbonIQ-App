@@ -577,7 +577,7 @@ export default function NewUserOnboarding() {
           }}
         >
           <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, cursor: "pointer" }}>
-            <input
+            <input id="ciq-newuseronboarding-input" name="ciq-newuseronboarding-input"
               type="checkbox"
               checked={suppressAuto}
               onChange={(e) => {

@@ -346,7 +346,7 @@ export default function ResearchEcosystemHub() {
 
             <label className="ciq-eco-search-wrap">
               <span className="sr-only">{t.resTitle}</span>
-              <input
+              <input id="ciq-researchecosystemhub-input" name="ciq-researchecosystemhub-input"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}

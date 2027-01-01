@@ -422,7 +422,7 @@ export default function GlobalCoordinateEngine() {
 
         <div className="mt-4 grid gap-3 lg:grid-cols-2">
           <form onSubmit={handleCitySearch} className="flex flex-wrap gap-2">
-            <input
+            <input id="ciq-globalcoordinateengine-input" name="ciq-globalcoordinateengine-input"
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -446,7 +446,7 @@ export default function GlobalCoordinateEngine() {
           </form>
 
           <form onSubmit={handleCoordinateSubmit} className="flex flex-wrap gap-2">
-            <input
+            <input id="ciq-globalcoordinateengine-latitude" name="ciq-globalcoordinateengine-latitude"
               type="text"
               value={latInput}
               onChange={(e) => setLatInput(e.target.value)}
@@ -459,7 +459,7 @@ export default function GlobalCoordinateEngine() {
               }}
               className="w-28 flex-1 rounded-lg border px-3 py-2 font-mono text-xs"
             />
-            <input
+            <input id="ciq-globalcoordinateengine-longitude" name="ciq-globalcoordinateengine-longitude"
               type="text"
               value={lngInput}
               onChange={(e) => setLngInput(e.target.value)}

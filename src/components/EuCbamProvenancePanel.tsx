@@ -558,7 +558,7 @@ export default function EuCbamProvenancePanel() {
         {regime === "EU_2026" ? (
           <label className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span>EU ETS Certificate Rate (€/tCO2e):</span>
-            <input
+            <input id="ciq-eucbamprovenancepanel-input" name="ciq-eucbamprovenancepanel-input"
               type="range"
               min={45}
               max={130}
@@ -576,7 +576,7 @@ export default function EuCbamProvenancePanel() {
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
             <label className="flex items-center gap-1.5">
               <span>UK Steel (£/tCO2e):</span>
-              <input
+              <input id="ciq-eucbamprovenancepanel-input-1" name="ciq-eucbamprovenancepanel-input-1"
                 type="number"
                 step="0.01"
                 value={ukSteelRateGbp}
@@ -587,7 +587,7 @@ export default function EuCbamProvenancePanel() {
             </label>
             <label className="flex items-center gap-1.5">
               <span>UK Aluminium (£/tCO2e):</span>
-              <input
+              <input id="ciq-eucbamprovenancepanel-input-2" name="ciq-eucbamprovenancepanel-input-2"
                 type="number"
                 step="0.01"
                 value={ukAlumRateGbp}
@@ -647,7 +647,7 @@ export default function EuCbamProvenancePanel() {
       >
         <label className="flex flex-wrap items-center gap-2 font-bold">
           <span>Qualifying Foreign Carbon Price Deduction (EU IR 2026/2498 Art. 9 &amp; HMRC):</span>
-          <select
+          <select id="ciq-eucbamprovenancepanel-select" name="ciq-eucbamprovenancepanel-select"
             value={foreignSchemeId}
             onChange={(e) => setForeignSchemeId(e.target.value)}
             style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-border, #d8e2ee)" }}
@@ -674,7 +674,7 @@ export default function EuCbamProvenancePanel() {
         >
           <label className="text-xs font-bold sm:col-span-2">
             <span>8-Digit CN Code &amp; Material Taxonomy</span>
-            <select
+            <select id="ciq-eucbamprovenancepanel-select-3" name="ciq-eucbamprovenancepanel-select-3"
               value={presetIdx}
               onChange={(e) => {
                 const idx = Number(e.target.value);
@@ -694,7 +694,7 @@ export default function EuCbamProvenancePanel() {
 
           <label className="text-xs font-bold">
             <span>Net Mass (kg, excl. packaging)</span>
-            <input
+            <input id="ciq-eucbamprovenancepanel-input-4" name="ciq-eucbamprovenancepanel-input-4"
               type="number"
               min="1"
               step="0.1"
@@ -707,7 +707,7 @@ export default function EuCbamProvenancePanel() {
 
           <label className="text-xs font-bold">
             <span>Origin / Hub</span>
-            <input
+            <input id="ciq-eucbamprovenancepanel-input-5" name="ciq-eucbamprovenancepanel-input-5"
               type="text"
               value={newOrigin}
               onChange={(e) => setNewOrigin(e.target.value)}
@@ -718,7 +718,7 @@ export default function EuCbamProvenancePanel() {
 
           <label className="text-xs font-bold">
             <span>Installation ID</span>
-            <input
+            <input id="ciq-eucbamprovenancepanel-input-6" name="ciq-eucbamprovenancepanel-input-6"
               type="text"
               value={newInstId}
               onChange={(e) => setNewInstId(e.target.value)}
@@ -730,7 +730,7 @@ export default function EuCbamProvenancePanel() {
           <label className="text-xs font-bold">
             <span>Direct SEE (tCO2e/t) · Value (£)</span>
             <div className="mt-1 flex gap-2">
-              <input
+              <input id="ciq-eucbamprovenancepanel-direct-see-tco2e-per-tonne" name="ciq-eucbamprovenancepanel-direct-see-tco2e-per-tonne"
                 type="number"
                 min="0"
                 step="0.01"
@@ -740,7 +740,7 @@ export default function EuCbamProvenancePanel() {
                 style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-border, #d8e2ee)" }}
                 className="w-1/2 rounded-lg border px-2 py-2 font-mono text-xs"
               />
-              <input
+              <input id="ciq-eucbamprovenancepanel-customs-value-gbp" name="ciq-eucbamprovenancepanel-customs-value-gbp"
                 type="number"
                 min="0"
                 step="100"

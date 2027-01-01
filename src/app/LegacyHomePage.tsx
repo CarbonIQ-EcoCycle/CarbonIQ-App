@@ -272,7 +272,7 @@ export default function SourcePage() {
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select
+              <select id="ciq-legacyhomepage-select" name="ciq-legacyhomepage-select" aria-label={"Select option"}
                 value={dishType}
                 onChange={(e) => setDishType(e.target.value as DishType)}
                 className="rounded-lg border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] px-3 py-2.5 text-xs font-medium"
@@ -282,7 +282,7 @@ export default function SourcePage() {
                 <option value="hot_soup_stew">Hot Soup / Chop-Bar Stew</option>
                 <option value="khebab_grill">Khebab / Grilled Tilapia</option>
               </select>
-              <select
+              <select id="ciq-legacyhomepage-select-1" name="ciq-legacyhomepage-select-1" aria-label={"Select option"}
                 value={accraZone}
                 onChange={(e) => setAccraZone(e.target.value)}
                 className="rounded-lg border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] px-3 py-2.5 text-xs font-medium"
@@ -321,13 +321,13 @@ export default function SourcePage() {
 
             <form onSubmit={submitRequest} className="space-y-3 pt-3 border-t border-[#D6D3CD] dark:border-[#262B36]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
+                <input id="ciq-legacyhomepage-stall-canteen-name" name="ciq-legacyhomepage-stall-canteen-name" aria-label={"Stall / Canteen Name"}
                   placeholder="Stall / Canteen Name"
                   value={vendorName}
                   onChange={(e) => setVendorName(e.target.value)}
                   className="rounded-lg border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] px-3 py-2.5 text-xs"
                 />
-                <input
+                <input id="ciq-legacyhomepage-whatsapp-024" name="ciq-legacyhomepage-whatsapp-024" aria-label={"WhatsApp (024...)"}
                   placeholder="WhatsApp (024...)"
                   value={vendorPhone}
                   onChange={(e) => setVendorPhone(e.target.value)}
@@ -335,12 +335,12 @@ export default function SourcePage() {
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input
+                <input id="ciq-legacyhomepage-input" name="ciq-legacyhomepage-input" aria-label={"Input field"}
                   value={itemNeeded}
                   onChange={(e) => setItemNeeded(e.target.value)}
                   className="sm:col-span-2 rounded-lg border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] px-3 py-2.5 text-xs"
                 />
-                <input
+                <input id="ciq-legacyhomepage-input-2" name="ciq-legacyhomepage-input-2" aria-label={"Input field"}
                   type="number"
                   min={10}
                   value={weeklyQty}
@@ -350,7 +350,7 @@ export default function SourcePage() {
               </div>
 
               <label className="flex items-center gap-2 text-xs">
-                <input
+                <input id="ciq-legacyhomepage-input-3" name="ciq-legacyhomepage-input-3"
                   type="checkbox"
                   checked={joinBulkPool}
                   onChange={(e) => setJoinBulkPool(e.target.checked)}
@@ -360,7 +360,7 @@ export default function SourcePage() {
               </label>
 
               <label className="flex items-center gap-2 text-xs">
-                <input
+                <input id="ciq-legacyhomepage-input-4" name="ciq-legacyhomepage-input-4"
                   type="checkbox"
                   checked={hasBackhaul}
                   onChange={(e) => setHasBackhaul(e.target.checked)}
@@ -371,7 +371,7 @@ export default function SourcePage() {
 
               {hasBackhaul && (
                 <div className="space-y-2">
-                  <select
+                  <select id="ciq-legacyhomepage-select-5" name="ciq-legacyhomepage-select-5" aria-label={"Select option"}
                     value={backhaulStream}
                     onChange={(e) => setBackhaulStream(e.target.value)}
                     className="w-full rounded-lg border border-[#D6D3CD] dark:border-[#262B36] bg-[#F7F6F2] dark:bg-[#0E1117] px-3 py-2.5 text-xs"
@@ -427,7 +427,7 @@ export default function SourcePage() {
             <label className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#111317] hover:bg-[#27272A] text-[#F7F6F2] py-2.5 text-xs font-semibold cursor-pointer transition">
               <SteamingBowlScanIcon className="h-4 w-4 text-[#E8B256]" />
               {packChecking ? "Scanning container..." : "Scan or Upload Container Photo"}
-              <input type="file" accept="image/*" capture="environment" onChange={handlePackUpload} className="hidden" />
+              <input id="ciq-legacyhomepage-input-6" name="ciq-legacyhomepage-input-6" type="file" accept="image/*" capture="environment" onChange={handlePackUpload} className="hidden" />
             </label>
 
             {packResult && (

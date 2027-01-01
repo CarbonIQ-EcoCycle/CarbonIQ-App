@@ -180,14 +180,14 @@ export default function TravelerGuideView({
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <input
+          <input id="ciq-travelerguideview-input" name="ciq-travelerguideview-input" aria-label={"Input field"}
             type="text"
             value={stayAddress}
             onChange={(e) => setStayAddress(e.target.value)}
             placeholder={t.trAddrPh}
             className={`h-11 rounded-xl border px-3.5 text-xs font-semibold outline-none focus:border-[#FFCC00] ${inner}`}
           />
-          <input
+          <input id="ciq-travelerguideview-input-1" name="ciq-travelerguideview-input-1" aria-label={"Input field"}
             type="text"
             value={stayNotes}
             onChange={(e) => setStayNotes(e.target.value)}
@@ -215,7 +215,7 @@ export default function TravelerGuideView({
                 isDone ? "border-[#FFCC00]/60 bg-[#003399]/20" : inner
               }`}
             >
-              <input
+              <input name="ciq-travelerguideview-input-2"
                 type="checkbox"
                 checked={isDone}
                 onChange={() => {

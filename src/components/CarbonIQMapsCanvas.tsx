@@ -1108,7 +1108,7 @@ export default function CarbonIQMapsCanvas() {
                 boxShadow: "0 8px 24px rgba(15, 23, 42, 0.28)",
               }}
             >
-              <input
+              <input id="ciq-carboniqmapscanvas-input" name="ciq-carboniqmapscanvas-input"
                 type="text"
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}

@@ -152,10 +152,10 @@ export default function RestaurantFootprintStudio() {
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="sm:col-span-2">
-                <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                <label htmlFor="ciq-restaurantfootprintstudio-select" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                   Wholesale Unit
                 </label>
-                <select
+                <select id="ciq-restaurantfootprintstudio-select" name="ciq-restaurantfootprintstudio-select"
                   value={packId}
                   onChange={(e) => setPackId(e.target.value as WholesalePackId)}
                   className="mt-1 w-full rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] px-3 py-2 text-xs font-bold text-[#111317] dark:text-white"
@@ -168,10 +168,10 @@ export default function RestaurantFootprintStudio() {
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                <label htmlFor="ciq-restaurantfootprintstudio-input" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                   Qty
                 </label>
-                <input
+                <input id="ciq-restaurantfootprintstudio-input" name="ciq-restaurantfootprintstudio-input"
                   type="number"
                   min={1}
                   max={500}
@@ -183,10 +183,10 @@ export default function RestaurantFootprintStudio() {
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+              <label htmlFor="ciq-restaurantfootprintstudio-select-1" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                 Eco-Friendly Swap
               </label>
-              <select
+              <select id="ciq-restaurantfootprintstudio-select-1" name="ciq-restaurantfootprintstudio-select-1"
                 value={swapId}
                 onChange={(e) => setSwapId(e.target.value as SustainableSwapId)}
                 className="mt-1 w-full rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] px-3 py-2 text-xs font-bold text-[#111317] dark:text-white"
@@ -216,10 +216,10 @@ export default function RestaurantFootprintStudio() {
             </h3>
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                <label htmlFor="ciq-restaurantfootprintstudio-select-2" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                   Freight Mode
                 </label>
-                <select
+                <select id="ciq-restaurantfootprintstudio-select-2" name="ciq-restaurantfootprintstudio-select-2"
                   value={freightId}
                   onChange={(e) => setFreightId(e.target.value as FreightServiceId)}
                   className="mt-1 w-full rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] px-2.5 py-2 text-xs font-bold text-[#111317] dark:text-white"
@@ -232,10 +232,10 @@ export default function RestaurantFootprintStudio() {
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                <label htmlFor="ciq-restaurantfootprintstudio-select-3" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                   Origin
                 </label>
-                <select
+                <select id="ciq-restaurantfootprintstudio-select-3" name="ciq-restaurantfootprintstudio-select-3"
                   value={originId}
                   onChange={(e) => setOriginId(e.target.value as OriginLaneId)}
                   className="mt-1 w-full rounded-xl border border-[#D6D3CD] dark:border-[#262B36] bg-white dark:bg-[#11141B] px-2.5 py-2 text-xs font-bold text-[#111317] dark:text-white"
@@ -248,10 +248,10 @@ export default function RestaurantFootprintStudio() {
                 </select>
               </div>
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
+                <label htmlFor="ciq-restaurantfootprintstudio-input-4" className="block font-mono text-[10px] font-bold uppercase text-[#57534E] dark:text-[#94A3B8]">
                   Weight kg (Auto)
                 </label>
-                <input
+                <input id="ciq-restaurantfootprintstudio-input-4" name="ciq-restaurantfootprintstudio-input-4"
                   type="number"
                   min={1}
                   placeholder={`${wholesale.rubberMassKg} kg`}
@@ -344,10 +344,10 @@ export default function RestaurantFootprintStudio() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold uppercase text-stone-400">
+                  <label htmlFor="ciq-restaurantfootprintstudio-select-5" className="block font-mono text-[10px] font-bold uppercase text-stone-400">
                     Kitchen Fuel
                   </label>
-                  <select
+                  <select id="ciq-restaurantfootprintstudio-select-5" name="ciq-restaurantfootprintstudio-select-5"
                     value={fuelId}
                     onChange={(e) => setFuelId(e.target.value as KitchenFuelId)}
                     className="mt-1 w-full rounded-xl border border-stone-700 bg-[#0A0C10] px-3 py-2 text-xs font-bold text-white"
@@ -364,10 +364,10 @@ export default function RestaurantFootprintStudio() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-stone-800 bg-[#0A0C10] px-3 py-2">
-                  <label className="font-mono text-[10px] font-bold uppercase text-stone-400">
+                  <label htmlFor="ciq-restaurantfootprintstudio-input-6" className="font-mono text-[10px] font-bold uppercase text-stone-400">
                     Meals / Week
                   </label>
-                  <input
+                  <input id="ciq-restaurantfootprintstudio-input-6" name="ciq-restaurantfootprintstudio-input-6"
                     type="number"
                     min={1}
                     max={21}

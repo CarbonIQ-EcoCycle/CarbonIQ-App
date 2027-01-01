@@ -282,7 +282,7 @@ export default function ExecutiveImpactBrief() {
             <label htmlFor="ciq-brief-region" className="ciq-label block text-xs font-bold">
               Active Market / Currency
             </label>
-            <select
+            <select name="ciq-brief-region"
               id="ciq-brief-region"
               className="ciq-select mt-1.5 w-full"
               value={region}
@@ -299,7 +299,7 @@ export default function ExecutiveImpactBrief() {
             <label htmlFor="ciq-brief-fleet" className="ciq-label block text-xs font-bold">
               Fleet Vehicles: <span className="ciq-tabular">{fleetVehicles}</span> ({dailyKmPerVehicle} km/day)
             </label>
-            <input
+            <input name="ciq-brief-fleet"
               id="ciq-brief-fleet"
               type="range"
               min={5}
@@ -309,7 +309,7 @@ export default function ExecutiveImpactBrief() {
               onChange={(e) => setFleetVehicles(Number(e.target.value))}
               className="mt-2.5 w-full accent-[#003399]"
             />
-            <input
+            <input id="ciq-executiveimpactbrief-daily-km-per-vehicle" name="ciq-executiveimpactbrief-daily-km-per-vehicle"
               aria-label="Daily km per vehicle"
               type="range"
               min={20}
@@ -325,7 +325,7 @@ export default function ExecutiveImpactBrief() {
             <label htmlFor="ciq-brief-scrap" className="ciq-label block text-xs font-bold">
               Secondary Metals (CBAM): <span className="ciq-tabular">{monthlyScrapTonnes} t/mo</span>
             </label>
-            <input
+            <input name="ciq-brief-scrap"
               id="ciq-brief-scrap"
               type="range"
               min={0}
@@ -344,7 +344,7 @@ export default function ExecutiveImpactBrief() {
             <label htmlFor="ciq-brief-pass" className="ciq-label block text-xs font-bold">
               Two-Stage Weighbridge Pass: <span className="ciq-tabular">{twoStagePassPct}%</span>
             </label>
-            <input
+            <input name="ciq-brief-pass"
               id="ciq-brief-pass"
               type="range"
               min={65}

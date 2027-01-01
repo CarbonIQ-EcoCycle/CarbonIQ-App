@@ -193,7 +193,7 @@ export default function LabsAndDocsView({
               <span className="font-bold">
                 {t.lbSliderUp}: {Math.round(pUp * 100)}% * ${uUp}
               </span>
-              <input
+              <input id="ciq-labsanddocsview-input" name="ciq-labsanddocsview-input"
                 type="range"
                 min={0}
                 max={1}
@@ -202,7 +202,7 @@ export default function LabsAndDocsView({
                 onChange={(e) => setPUp(parseFloat(e.target.value))}
                 className="w-full"
               />
-              <input
+              <input id="ciq-labsanddocsview-input-1" name="ciq-labsanddocsview-input-1"
                 type="range"
                 min={0}
                 max={50000}
@@ -216,7 +216,7 @@ export default function LabsAndDocsView({
               <span className="font-bold">
                 {t.lbSliderCred}: {Math.round(pCred * 100)}% * ${lCred}
               </span>
-              <input
+              <input id="ciq-labsanddocsview-input-2" name="ciq-labsanddocsview-input-2"
                 type="range"
                 min={0}
                 max={1}
@@ -225,7 +225,7 @@ export default function LabsAndDocsView({
                 onChange={(e) => setPCred(parseFloat(e.target.value))}
                 className="w-full"
               />
-              <input
+              <input id="ciq-labsanddocsview-input-3" name="ciq-labsanddocsview-input-3"
                 type="range"
                 min={0}
                 max={100000}
@@ -239,7 +239,7 @@ export default function LabsAndDocsView({
               <span className="font-bold">
                 {t.lbSliderTail}: {(pTail * 100).toFixed(1)}% * ${lTail}
               </span>
-              <input
+              <input id="ciq-labsanddocsview-input-4" name="ciq-labsanddocsview-input-4"
                 type="range"
                 min={0}
                 max={0.15}
@@ -248,7 +248,7 @@ export default function LabsAndDocsView({
                 onChange={(e) => setPTail(parseFloat(e.target.value))}
                 className="w-full"
               />
-              <input
+              <input id="ciq-labsanddocsview-input-5" name="ciq-labsanddocsview-input-5"
                 type="range"
                 min={0}
                 max={5000000}

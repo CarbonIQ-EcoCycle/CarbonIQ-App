@@ -156,7 +156,7 @@ export default function CarbonIQQuboSitingPanel() {
           <span className="ciq-tabular">
             {t.sitingStationsLabel} (K = {targetK})
           </span>
-          <input
+          <input id="ciq-carboniqqubositingpanel-input" name="ciq-carboniqqubositingpanel-input"
             type="range"
             min={2}
             max={6}
@@ -182,7 +182,7 @@ export default function CarbonIQQuboSitingPanel() {
           <span className="ciq-tabular">
             {t.sitingFeederCapLabel} ({feederCapKw} {t.sitingFeederUnit})
           </span>
-          <input
+          <input id="ciq-carboniqqubositingpanel-input-1" name="ciq-carboniqqubositingpanel-input-1"
             type="range"
             min={120}
             max={260}
@@ -208,7 +208,7 @@ export default function CarbonIQQuboSitingPanel() {
           <span className="ciq-tabular">
             {t.sitingEquityLabel} ({equityWeight.toFixed(2)})
           </span>
-          <input
+          <input id="ciq-carboniqqubositingpanel-input-2" name="ciq-carboniqqubositingpanel-input-2"
             type="range"
             min={0.1}
             max={1.4}

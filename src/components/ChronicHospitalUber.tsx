@@ -235,7 +235,7 @@ export default function ChronicHospitalUber() {
                 <label htmlFor="ciq-care-condition" className="ciq-label">
                   Chronic Care / Symptom Tag (Saved Locally)
                 </label>
-                <input
+                <input name="ciq-care-condition"
                   id="ciq-care-condition"
                   type="text"
                   className="ciq-input"

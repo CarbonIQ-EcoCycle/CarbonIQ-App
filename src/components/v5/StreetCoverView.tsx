@@ -272,7 +272,7 @@ export default function StreetCoverView({
                   checked ? "border-amber-500/60 bg-amber-500/10" : tile
                 }`}
               >
-                <input
+                <input name="ciq-streetcoverview-input"
                   type="checkbox"
                   checked={checked}
                   onChange={() => {

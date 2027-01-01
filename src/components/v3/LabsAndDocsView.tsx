@@ -200,18 +200,18 @@ export default function LabsAndDocsView({
           <div className="grid gap-3 text-xs sm:grid-cols-3">
             <label className={`rounded-2xl border p-3.5 space-y-1.5 ${inner}`}>
               <span className="font-bold">Upside: {Math.round(pUp * 100)}% * ${uUp}</span>
-              <input type="range" min={0} max={1} step={0.01} value={pUp} onChange={(e) => setPUp(parseFloat(e.target.value))} className="w-full" />
-              <input type="range" min={0} max={50000} step={500} value={uUp} onChange={(e) => setUUp(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input" name="ciq-labsanddocsview-input" type="range" min={0} max={1} step={0.01} value={pUp} onChange={(e) => setPUp(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input-1" name="ciq-labsanddocsview-input-1" type="range" min={0} max={50000} step={500} value={uUp} onChange={(e) => setUUp(parseFloat(e.target.value))} className="w-full" />
             </label>
             <label className={`rounded-2xl border p-3.5 space-y-1.5 ${inner}`}>
               <span className="font-bold">Credibility: {Math.round(pCred * 100)}% * ${lCred}</span>
-              <input type="range" min={0} max={1} step={0.01} value={pCred} onChange={(e) => setPCred(parseFloat(e.target.value))} className="w-full" />
-              <input type="range" min={0} max={100000} step={1000} value={lCred} onChange={(e) => setLCred(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input-2" name="ciq-labsanddocsview-input-2" type="range" min={0} max={1} step={0.01} value={pCred} onChange={(e) => setPCred(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input-3" name="ciq-labsanddocsview-input-3" type="range" min={0} max={100000} step={1000} value={lCred} onChange={(e) => setLCred(parseFloat(e.target.value))} className="w-full" />
             </label>
             <label className={`rounded-2xl border p-3.5 space-y-1.5 ${inner}`}>
               <span className="font-bold">Tail: {(pTail * 100).toFixed(1)}% * ${lTail}</span>
-              <input type="range" min={0} max={0.15} step={0.002} value={pTail} onChange={(e) => setPTail(parseFloat(e.target.value))} className="w-full" />
-              <input type="range" min={0} max={5000000} step={25000} value={lTail} onChange={(e) => setLTail(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input-4" name="ciq-labsanddocsview-input-4" type="range" min={0} max={0.15} step={0.002} value={pTail} onChange={(e) => setPTail(parseFloat(e.target.value))} className="w-full" />
+              <input id="ciq-labsanddocsview-input-5" name="ciq-labsanddocsview-input-5" type="range" min={0} max={5000000} step={25000} value={lTail} onChange={(e) => setLTail(parseFloat(e.target.value))} className="w-full" />
             </label>
           </div>
         </div>

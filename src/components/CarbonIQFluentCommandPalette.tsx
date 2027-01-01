@@ -356,7 +356,7 @@ export default function CarbonIQFluentCommandPalette({
           <span className="ciq-fl-palette-search-icon" aria-hidden="true">
             {"\u2315"}
           </span>
-          <input
+          <input id="ciq-carboniqfluentcommandpalette-input" name="ciq-carboniqfluentcommandpalette-input"
             ref={inputRef}
             type="text"
             value={query}

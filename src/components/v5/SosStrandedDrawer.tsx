@@ -222,7 +222,7 @@ export default function SosStrandedDrawer({
             </button>
           </div>
 
-          <input
+          <input id="ciq-sosstrandeddrawer-input" name="ciq-sosstrandeddrawer-input"
             type="text"
             value={situation}
             onChange={(e) => setSituation(e.target.value)}
