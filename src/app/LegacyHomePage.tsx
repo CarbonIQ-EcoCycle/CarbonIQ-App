@@ -197,7 +197,7 @@ export default function SourcePage() {
       {/* Artisanal Hero Banner */}
       <section className="rounded-2xl border border-[#D6D3CD] dark:border-[#262B36] bg-[#FFFFFF] dark:bg-[#11141B] p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2.5 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EFECE6] dark:bg-[#2B1E18] px-3 py-1 text-[11px] font-semibold text-[#D97706] dark:text-[#F5C28B]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#EFECE6] dark:bg-[#2B1E18] px-3 py-1 text-[11px] font-semibold text-[#92400E] dark:text-[#F5C28B]">
             <PotterSealIcon className="h-3.5 w-3.5" />
             Real Ghanaian Craftsmanship &middot; Zero Melamine &middot; Zero Styrofoam
           </div>
@@ -305,14 +305,14 @@ export default function SourcePage() {
 
             {advice && (
               <div className="rounded-xl bg-[#F7F6F2] dark:bg-[#0E1117] border border-[#D6D3CD] dark:border-[#262B36] p-4 text-xs space-y-1.5">
-                <div className="font-display font-bold text-sm text-[#D97706] dark:text-[#F59E0B]">
+                <div className="font-display font-bold text-sm text-[#92400E] dark:text-[#F59E0B]">
                   Best Swap: {advice.best_swap}
                 </div>
                 <p>{advice.why_it_fits}</p>
                 <p className="text-[#9E2A2B] dark:text-[#F49A8A] font-semibold">
                   Avoid: {advice.trap_to_avoid}
                 </p>
-                <p className="text-[#D97706] dark:text-[#F5C28B] font-medium flex items-start gap-1.5 pt-1">
+                <p className="text-[#92400E] dark:text-[#F5C28B] font-medium flex items-start gap-1.5 pt-1">
                   <Recycle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                   <span>{advice.pre_sort_backhaul_tip}</span>
                 </p>
@@ -401,7 +401,7 @@ export default function SourcePage() {
               </button>
 
               {statusMsg && (
-                <p className="text-xs font-semibold text-[#D97706] dark:text-[#F5C28B]">
+                <p className="text-xs font-semibold text-[#92400E] dark:text-[#F5C28B]">
                   {statusMsg}
                 </p>
               )}
@@ -474,7 +474,7 @@ export default function SourcePage() {
                         onClick={() => setBowlCheck("heavy_ceramic")}
                         className={`py-1.5 rounded border text-[11px] font-semibold ${
                           bowlCheck === "heavy_ceramic"
-                            ? "bg-[#D97706] text-white border-[#D97706]"
+                            ? "bg-[#003654] text-white border-[#003654]"
                             : "bg-white border-[#D6D3CD]"
                         }`}
                       >
@@ -488,7 +488,7 @@ export default function SourcePage() {
                         }}
                         className={`py-1.5 rounded border text-[11px] font-semibold ${
                           bowlCheck === "light_melamine"
-                            ? "bg-[#D97706] text-white border-[#D97706]"
+                            ? "bg-[#003654] text-white border-[#003654]"
                             : "bg-white border-[#D6D3CD]"
                         }`}
                       >
@@ -504,7 +504,7 @@ export default function SourcePage() {
                 )}
 
                 <p>{packResult.verdict_note}</p>
-                <p className="text-[#D97706] dark:text-[#F5C28B] font-medium">
+                <p className="text-[#92400E] dark:text-[#F5C28B] font-medium">
                   Pre-Sort Tip: {packResult.sorting_guidance}
                 </p>
               </div>
@@ -518,7 +518,7 @@ export default function SourcePage() {
               </h3>
               <Link
                 href="/board?onboard=1"
-                className="text-xs font-bold text-[#D97706] dark:text-[#F59E0B] hover:underline"
+                className="text-xs font-bold text-[#92400E] dark:text-[#F59E0B] hover:underline"
               >
                 Register as a local supplier &rarr;
               </Link>
@@ -543,7 +543,7 @@ export default function SourcePage() {
                       <h4 className="font-display text-sm font-bold">{s.business_name}</h4>
                       <p className="text-[11px] text-[#57534E] dark:text-[#94A3B8]">{s.accra_zone}</p>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#D97706] dark:text-[#F5C28B] bg-[#EFECE6] dark:bg-[#2B1E18] px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-[#92400E] dark:text-[#F5C28B] bg-[#EFECE6] dark:bg-[#2B1E18] px-2 py-0.5 rounded">
                       GHS {Number(s.indicative_price_ghs).toFixed(2)}/{s.unit_label}
                     </span>
                   </div>
