@@ -20,15 +20,32 @@ interface SuiteAppSpec {
   id: AppId;
   name: string;
   shortName: string;
+  hostLabel: string;
   tagline: string;
   status: string;
   statusTone: "live" | "prototype";
   accentHex: string;
-  summary: string;
+  summary: React.ReactNode;
   primaryHref: string;
   external?: boolean;
   capabilities: string[];
   modules: ModuleLink[];
+}
+
+function Co2EdgeWordmark({ goldSub = true }: { goldSub?: boolean }) {
+  return (
+    <span className="inline-flex items-baseline whitespace-nowrap">
+      <span>CO</span>
+      <sub
+        className={`relative top-[0.22em] ml-[0.03em] text-[0.72em] font-extrabold leading-none align-baseline ${
+          goldSub ? "text-[#FFCC05]" : "text-current"
+        }`}
+      >
+        2
+      </sub>
+      <span className="ml-1.5 tracking-[0.12em]">E.D.G.E.</span>
+    </span>
+  );
 }
 
 const SUITE_APPS: SuiteAppSpec[] = [
@@ -36,12 +53,22 @@ const SUITE_APPS: SuiteAppSpec[] = [
     id: "carboniq",
     name: "CarbonIQ",
     shortName: "CarbonIQ",
+    hostLabel: "carbon-iq-app.vercel.app",
     tagline: "Clean supply, meal footprint & VIN compliance",
     status: "Live Web PWA",
     statusTone: "live",
     accentHex: "#D97706",
-    summary:
-      "Connects Accra food vendors with clayware, sanitized leaf, and clean briquette suppliers, calculates meal packaging footprints, runs offline street PM2.5 hotspot checks, and screens vehicle VINs.",
+    summary: (
+      <>
+        Connects Accra food vendors with clayware, sanitized leaf, and clean
+        briquette suppliers, calculates meal packaging footprints, runs offline
+        street PM
+        <sub className="relative top-[0.2em] text-[0.72em] align-baseline">
+          2.5
+        </sub>{" "}
+        hotspot checks, and screens vehicle VINs.
+      </>
+    ),
     primaryHref: "/",
     external: false,
     capabilities: [
@@ -59,6 +86,7 @@ const SUITE_APPS: SuiteAppSpec[] = [
     id: "ecocycle",
     name: "EcoCycle",
     shortName: "EcoCycle",
+    hostLabel: "eco-cycle-app-iota.vercel.app",
     tagline: "Waste scanner, symbol guide & hub weigh-ins",
     status: "Live Web PWA",
     statusTone: "live",
@@ -99,6 +127,7 @@ const SUITE_APPS: SuiteAppSpec[] = [
     id: "edge",
     name: "CarbonIQ Edge",
     shortName: "Edge",
+    hostLabel: "carboniq-edge.vercel.app",
     tagline: "Grill thermal telemetry & water safety interlocks",
     status: "SIM Bench Prototype",
     statusTone: "prototype",
@@ -193,88 +222,81 @@ export default function SuiteOrbitalHub() {
     SUITE_APPS.find((a) => a.id === selectedId) ?? SUITE_APPS[0];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 pb-20">
-      {/* Kente hairline accent */}
-      <div
-        className="h-0.5 w-full bg-gradient-to-r from-[#FFCC05] via-[#D97706] to-[#06B6D4]"
-        aria-hidden="true"
-      />
-
+    <div className="text-slate-900 pb-10 space-y-10">
       {/* Hero + Orbital Hub */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6 lg:pt-12">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Left: Architectural Orbital Diagram */}
+      <section className="rounded-3xl border border-slate-200/90 bg-white px-5 py-8 shadow-sm sm:px-8 lg:py-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Left: Symmetric 120-Degree Orbital Diagram */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-[360px] aspect-square select-none">
-              {/* Concentric rings & 120-degree spokes */}
+            <div className="relative w-full max-w-[380px] aspect-square select-none">
               <svg
-                viewBox="0 0 360 360"
+                viewBox="0 0 380 380"
                 className="h-full w-full"
                 aria-hidden="true"
               >
                 <defs>
                   <radialGradient id="suiteOrbitGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#003654" stopOpacity="0.12" />
-                    <stop offset="68%" stopColor="#06B6D4" stopOpacity="0.04" />
+                    <stop offset="0%" stopColor="#003654" stopOpacity="0.11" />
+                    <stop offset="70%" stopColor="#06B6D4" stopOpacity="0.04" />
                     <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
                   </radialGradient>
                 </defs>
 
-                <circle cx="180" cy="180" r="162" fill="url(#suiteOrbitGlow)" />
+                <circle cx="190" cy="190" r="172" fill="url(#suiteOrbitGlow)" />
                 <circle
-                  cx="180"
-                  cy="180"
-                  r="152"
+                  cx="190"
+                  cy="190"
+                  r="160"
                   fill="none"
                   stroke="#CBD5E1"
                   strokeWidth="1"
                   strokeDasharray="4 6"
                 />
                 <circle
-                  cx="180"
-                  cy="180"
-                  r="118"
+                  cx="190"
+                  cy="190"
+                  r="126"
                   fill="none"
                   stroke="#003654"
-                  strokeOpacity="0.2"
+                  strokeOpacity="0.18"
                   strokeWidth="1.5"
                 />
 
-                {/* Spokes from center hub to 3 orbital apps */}
+                {/* Equal-length spokes at exact 120-degree angles (-90, +30, +150) */}
                 <line
-                  x1="180"
-                  y1="180"
-                  x2="180"
-                  y2="58"
+                  x1="190"
+                  y1="190"
+                  x2="190"
+                  y2="64"
                   stroke={selectedId === "carboniq" ? "#D97706" : "#94A3B8"}
-                  strokeWidth={selectedId === "carboniq" ? "2.4" : "1.2"}
+                  strokeWidth={selectedId === "carboniq" ? "2.4" : "1.25"}
                   strokeDasharray={selectedId === "carboniq" ? undefined : "3 4"}
                 />
                 <line
-                  x1="180"
-                  y1="180"
-                  x2="286"
-                  y2="241"
-                  stroke={selectedId === "edge" ? "#FFCC05" : "#94A3B8"}
-                  strokeWidth={selectedId === "edge" ? "2.4" : "1.2"}
+                  x1="190"
+                  y1="190"
+                  x2="299"
+                  y2="253"
+                  stroke={selectedId === "edge" ? "#003654" : "#94A3B8"}
+                  strokeWidth={selectedId === "edge" ? "2.4" : "1.25"}
                   strokeDasharray={selectedId === "edge" ? undefined : "3 4"}
                 />
                 <line
-                  x1="180"
-                  y1="180"
-                  x2="74"
-                  y2="241"
+                  x1="190"
+                  y1="190"
+                  x2="81"
+                  y2="253"
                   stroke={selectedId === "ecocycle" ? "#06B6D4" : "#94A3B8"}
-                  strokeWidth={selectedId === "ecocycle" ? "2.4" : "1.2"}
+                  strokeWidth={selectedId === "ecocycle" ? "2.4" : "1.25"}
                   strokeDasharray={selectedId === "ecocycle" ? undefined : "3 4"}
                 />
               </svg>
 
-              {/* Center Master Suite Medallion */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-28 w-28 flex-col items-center justify-center rounded-2xl border border-[#003654]/20 bg-[#003654] px-2 text-center text-white shadow-lg">
+              {/* Circular Center Hub (equal radius in all directions) */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-[#FFCC05]/45 bg-[#003654] px-2 text-center text-white shadow-lg ring-4 ring-white">
                 <svg
                   viewBox="0 0 36 36"
-                  className="h-8 w-8 mb-1"
+                  className="h-7 w-7 mb-1"
                   fill="none"
                   aria-hidden="true"
                 >
@@ -291,20 +313,20 @@ export default function SuiteOrbitalHub() {
                   />
                   <circle cx="18" cy="18" r="2.6" fill="#FFCC05" />
                 </svg>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFCC05]">
-                  CO2 E.D.G.E.
+                <span className="text-[10px] font-bold uppercase text-[#FFCC05]">
+                  <Co2EdgeWordmark goldSub={true} />
                 </span>
-                <span className="text-xs font-semibold text-white/90">
+                <span className="mt-0.5 text-[11px] font-semibold text-white/90">
                   3-App Suite
                 </span>
               </div>
 
-              {/* Orbit Node 1 (Top): CarbonIQ */}
+              {/* Orbit Node 1 (Top: -90 deg): CarbonIQ */}
               <button
                 type="button"
                 onClick={() => setSelectedId("carboniq")}
                 aria-pressed={selectedId === "carboniq"}
-                className={`absolute left-1/2 top-[16%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#D97706] ${
+                className={`absolute left-1/2 top-[16.8%] -translate-x-1/2 -translate-y-1/2 flex min-w-[82px] flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#D97706] ${
                   selectedId === "carboniq"
                     ? "border-[#D97706] bg-white shadow-md scale-105"
                     : "border-slate-200 bg-white/95 hover:border-slate-300 shadow-sm"
@@ -316,12 +338,12 @@ export default function SuiteOrbitalHub() {
                 </span>
               </button>
 
-              {/* Orbit Node 2 (Bottom-Right): CarbonIQ Edge */}
+              {/* Orbit Node 2 (Bottom-Right: +30 deg): CarbonIQ Edge */}
               <button
                 type="button"
                 onClick={() => setSelectedId("edge")}
                 aria-pressed={selectedId === "edge"}
-                className={`absolute left-[80%] top-[67%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#003654] ${
+                className={`absolute left-[78.7%] top-[66.6%] -translate-x-1/2 -translate-y-1/2 flex min-w-[82px] flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#003654] ${
                   selectedId === "edge"
                     ? "border-[#003654] bg-white shadow-md scale-105"
                     : "border-slate-200 bg-white/95 hover:border-slate-300 shadow-sm"
@@ -333,12 +355,12 @@ export default function SuiteOrbitalHub() {
                 </span>
               </button>
 
-              {/* Orbit Node 3 (Bottom-Left): EcoCycle */}
+              {/* Orbit Node 3 (Bottom-Left: +150 deg): EcoCycle */}
               <button
                 type="button"
                 onClick={() => setSelectedId("ecocycle")}
                 aria-pressed={selectedId === "ecocycle"}
-                className={`absolute left-[20%] top-[67%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#06B6D4] ${
+                className={`absolute left-[21.3%] top-[66.6%] -translate-x-1/2 -translate-y-1/2 flex min-w-[82px] flex-col items-center rounded-2xl border px-3 py-2 transition focus:outline-none focus:ring-2 focus:ring-[#06B6D4] ${
                   selectedId === "ecocycle"
                     ? "border-[#06B6D4] bg-white shadow-md scale-105"
                     : "border-slate-200 bg-white/95 hover:border-slate-300 shadow-sm"
@@ -351,16 +373,17 @@ export default function SuiteOrbitalHub() {
               </button>
             </div>
 
-            <p className="mt-2 text-center text-xs text-slate-500">
+            <p className="mt-2 text-center text-xs text-slate-600">
               Select an app in the orbit to inspect its modules and live links.
             </p>
           </div>
 
-          {/* Right: Suite Pitch + Live Selected App Spotlight */}
+          {/* Right: Suite Overview + Live Selected App Spotlight */}
           <div className="lg:col-span-6 space-y-5">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#003654]/15 bg-[#003654]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#003654]">
-                CO2 E.D.G.E. App Suite &middot; Accra Field Stack
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#003654]/20 bg-[#003654]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#003654]">
+                <Co2EdgeWordmark goldSub={false} />
+                <span>APP SUITE &middot; ACCRA FIELD STACK</span>
               </span>
               <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#003654] sm:text-4xl">
                 One Suite for Clean Supply, Circular Recovery &amp; Edge Telemetry
@@ -373,7 +396,7 @@ export default function SuiteOrbitalHub() {
             </div>
 
             {/* Active App Spotlight Panel */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {renderAppLogo(activeApp.id, "h-11 w-11 shrink-0")}
@@ -381,21 +404,21 @@ export default function SuiteOrbitalHub() {
                     <h2 className="text-lg font-bold text-slate-900">
                       {activeApp.name}
                     </h2>
-                    <p className="text-xs text-slate-500">{activeApp.tagline}</p>
+                    <p className="text-xs text-slate-600">{activeApp.tagline}</p>
                   </div>
                 </div>
                 <span
-                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     activeApp.statusTone === "live"
                       ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                      : "bg-amber-50 text-amber-800 border border-amber-200"
+                      : "bg-amber-50 text-amber-900 border border-amber-300"
                   }`}
                 >
                   {activeApp.status}
                 </span>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <p className="mt-3 text-sm leading-relaxed text-slate-700">
                 {activeApp.summary}
               </p>
 
@@ -405,7 +428,7 @@ export default function SuiteOrbitalHub() {
                     key={mod.label}
                     href={mod.href}
                     external={mod.external}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-[#003654]/40 hover:bg-white hover:text-[#003654] transition"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:border-[#003654]/40 hover:text-[#003654] transition"
                   >
                     <span>{mod.label}</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -413,7 +436,7 @@ export default function SuiteOrbitalHub() {
                 ))}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
                 <ActionLink
                   href={activeApp.primaryHref}
                   external={activeApp.external}
@@ -422,8 +445,8 @@ export default function SuiteOrbitalHub() {
                   <span>Open {activeApp.name}</span>
                   <span aria-hidden="true">&rarr;</span>
                 </ActionLink>
-                <span className="text-xs text-slate-400">
-                  {activeApp.external ? "Opens sister app" : "Current origin"}
+                <span className="font-mono text-xs text-slate-600">
+                  {activeApp.hostLabel}
                 </span>
               </div>
             </div>
@@ -432,12 +455,12 @@ export default function SuiteOrbitalHub() {
       </section>
 
       {/* All 3 Apps Grid */}
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section>
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-lg font-bold text-[#003654]">
             All Applications in the Suite
           </h2>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs font-medium text-slate-600">
             3 deployments &middot; verified routes
           </span>
         </div>
@@ -455,31 +478,29 @@ export default function SuiteOrbitalHub() {
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      {renderAppLogo(app.id, "h-10 w-10 shrink-0")}
-                      <div>
-                        <h3 className="text-base font-bold text-slate-900">
-                          {app.name}
-                        </h3>
-                        <p className="text-xs text-slate-500">{app.tagline}</p>
-                      </div>
+                  <div className="flex items-center gap-3">
+                    {renderAppLogo(app.id, "h-10 w-10 shrink-0")}
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">
+                        {app.name}
+                      </h3>
+                      <p className="text-xs text-slate-600">{app.tagline}</p>
                     </div>
                   </div>
 
                   <div className="mt-3">
                     <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         app.statusTone === "live"
                           ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                          : "bg-amber-50 text-amber-800 border border-amber-200"
+                          : "bg-amber-50 text-amber-900 border border-amber-300"
                       }`}
                     >
                       {app.status}
                     </span>
                   </div>
 
-                  <ul className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600">
+                  <ul className="mt-4 space-y-2 text-xs leading-relaxed text-slate-700">
                     {app.capabilities.map((cap) => (
                       <li key={cap} className="flex items-start gap-2">
                         <span
@@ -505,7 +526,7 @@ export default function SuiteOrbitalHub() {
                   <button
                     type="button"
                     onClick={() => setSelectedId(app.id)}
-                    className="text-xs font-medium text-slate-500 hover:text-slate-800"
+                    className="text-xs font-semibold text-slate-600 hover:text-slate-900"
                   >
                     {isSelected ? "Focused" : "Inspect"}
                   </button>
@@ -517,7 +538,7 @@ export default function SuiteOrbitalHub() {
       </section>
 
       {/* Connected 3-Step Workflow Strip */}
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section>
         <div className="rounded-2xl border border-slate-200 bg-[#003654] p-6 text-white shadow-sm">
           <div className="mb-5">
             <span className="text-xs font-bold uppercase tracking-wider text-[#FFCC05]">
@@ -538,14 +559,14 @@ export default function SuiteOrbitalHub() {
                   <span className="font-mono font-bold text-[#FFCC05]">
                     STEP {item.step}
                   </span>
-                  <span className="rounded bg-white/10 px-2 py-0.5 font-medium text-white/90">
+                  <span className="rounded bg-white/10 px-2 py-0.5 font-medium text-white/95">
                     {item.app}
                   </span>
                 </div>
                 <h3 className="mt-2 text-sm font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                <p className="mt-1.5 text-xs leading-relaxed text-white/80">
                   {item.detail}
                 </p>
               </div>
@@ -555,10 +576,10 @@ export default function SuiteOrbitalHub() {
       </section>
 
       {/* Operational Transparency Strip */}
-      <section className="mx-auto max-w-6xl px-4 pt-2 pb-6 sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="font-semibold text-slate-800">
+      <section>
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-semibold text-slate-900">
               Suite Posture:
             </span>
             <span>Strict CSP &amp; Security Headers</span>
