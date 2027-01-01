@@ -257,7 +257,7 @@ export default function SourcePage() {
                   Commercial Grill Kiosk Loop &middot; Smoke + Cooling + Briquettes
                 </div>
                 <p className="text-stone-300 leading-relaxed">
-                  Pair Old Fadama coconut-husk briquettes with a <strong className="text-white">CarbonIQ Edge</strong> dual-relay node (Relay 1 auto-exhaust cooling + Relay 2 midday chiller VPP) to cut indoor soot and unlock merchant credits.
+                  Pair Old Fadama coconut-husk briquettes with a <strong className="text-white">CarbonIQ Edge</strong> dual-relay node (Relay 1 auto-exhaust cooling + Relay 2 midday chiller VPP) to reduce indoor soot and log verified kitchen telemetry.
                 </p>
               </div>
             )}

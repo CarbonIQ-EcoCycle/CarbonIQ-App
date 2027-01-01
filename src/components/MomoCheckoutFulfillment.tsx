@@ -70,7 +70,7 @@ const TIER_CATALOG: TierSpec[] = [
     scaleTag: "Up to 2,000 CSV rows · 500-draw MC",
     voucherScope: "CSV_STUDIO",
     executiveSummary:
-      "Turns a single uploaded fleet, utility, microgrid, or industrial CSV spreadsheet into an auditable baseline-vs-mitigation report with deterministic row hashes and uncertainty intervals.",
+      "Processes an uploaded fleet, utility, microgrid, or industrial CSV into a baseline-vs-mitigation report with deterministic row hashes and uncertainty intervals.",
     engineDetails: [
       "Client-side CSV parser (comma, semicolon, or tab delimited; raw rows never leave your device).",
       "Computes row-by-row CO2e (kg) and PM2.5 / SLCP hotspot flags with clean-corridor & solar shift savings.",
@@ -103,7 +103,7 @@ const TIER_CATALOG: TierSpec[] = [
     scaleTag: "Exact n≤12 + 30q VPP + 10k Units",
     voucherScope: "QUBIT_PRO",
     executiveSummary:
-      "Unlocks the full Climate Scientist QUBO Studio, 10,000-unit global corridor/grid optimization exports, custom matrix benchmarking, and publication-ready QPU & manuscript files.",
+      "Includes Climate Scientist QUBO Studio access, 10,000-unit corridor and grid optimization exports, custom matrix benchmarks, and QPU/manuscript output files.",
     engineDetails: [
       "Exact 2^n exhaustive enumeration (0.00% optimality gap) for custom uploaded QUBO matrices up to n = 12 (4,096 states).",
       "Automatic QUBO-to-Ising Hamiltonian mapping H_C = sum(h_p Z_p) + sum(J_pq Z_p Z_q) compiled directly into OpenQASM 3.0.",
@@ -136,7 +136,7 @@ const TIER_CATALOG: TierSpec[] = [
     scaleTag: "N = 1,000,000 Units · Sparse HPC",
     voucherScope: "PLANETARY_1M",
     executiveSummary:
-      "Built for national-scale and continental decarbonization modeling: unlocks N = 1,000,000 coupled carbon/grid degrees of freedom via O(N) block-aggregated & sparse HPC workflows, plus every Tier 1 & Tier 2 export.",
+      "Supports large-scale modeling up to N = 1,000,000 coupled carbon and grid variables via O(N) block-aggregated and sparse HPC workflows, plus all Tier 1 and Tier 2 exports.",
     engineDetails: [
       "O(N) block-aggregated planetary optimization across 1,000,000 coupled corridor, microgrid, and industrial abatement units.",
       "Variance-reduced antithetic Welford Monte Carlo scaling (designed for audit-grade P10/P50/P90 uncertainty convergence).",

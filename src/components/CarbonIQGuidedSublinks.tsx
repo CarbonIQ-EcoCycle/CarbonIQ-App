@@ -98,7 +98,7 @@ const ROLE_CARDS: {
     audience: "Citizens, Commuters & Waste Collectors",
     accent: "#10b981",
     plainPitch:
-      "Find cleaner low-PM2.5 routes, connect to electric trotros (SmartTransyt), and turn sorted plastics, metals, or food scraps into verified value.",
+      "Compare lower-PM2.5 commuter corridors, locate SmartTransyt electric trotros, and log sorted plastics, metals, or organic scraps for hub weigh-in.",
     sublinks: [
       { label: "3D Earth & Accra Map →", hint: "Open interactive map", tab: "map" },
       { label: "Scan Recyclables (EcoCycle) ↗", hint: "AI waste scanner", href: "https://eco-cycle-app-iota.vercel.app/scan" },

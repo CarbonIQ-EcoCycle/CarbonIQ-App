@@ -88,7 +88,7 @@ const PACKAGES: PackageSpec[] = [
     priceEur: "€1.40",
     badge: "Modest Starter",
     summary:
-      "Turns any fleet, commute, fuel, or utility CSV into verified CO2e & PM2.5 hotspot rankings with actionable reduction targets.",
+      "Processes fleet, commute, fuel, or utility CSV files to rank CO2e and PM2.5 hotspots and estimate reduction targets.",
     deliverables: [
       "Row-by-row CO2e (kg) & SLCP intensity table",
       "Top emission hotspots & solar/corridor reduction estimates",
