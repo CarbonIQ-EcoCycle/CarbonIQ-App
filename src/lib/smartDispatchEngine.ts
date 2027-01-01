@@ -705,7 +705,7 @@ export function runAdaptiveDispatchPlan(
       items.push({
         id: `edge-${e}`,
         label: edge.name,
-        detail: `${edge.distKm.toFixed(1)} km Â· est. ${edge.blackCarbonUg.toFixed(1)} ug/m3 black carbon`,
+        detail: `${edge.distKm.toFixed(1)} km · est. ${edge.blackCarbonUg.toFixed(1)} ug/m3 black carbon`,
         selected: sel,
         baselineSelected: baseSel,
         impactTag: sel ? "Selected Clean Link" : "Avoided Heavy Idling",
