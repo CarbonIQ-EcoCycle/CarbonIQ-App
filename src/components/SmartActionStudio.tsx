@@ -16,6 +16,7 @@ type StudioTab = "hotspot" | "planner";
 
 export default function SmartActionStudio() {
   const [activeTab, setActiveTab] = useState<StudioTab>("hotspot");
+  const [snapshotsExpanded, setSnapshotsExpanded] = useState(false);
 
   const [scenarioId, setScenarioId] = useState<SweepScenarioId>("rush_hour");
   const [batchSize, setBatchSize] = useState<number>(16);
@@ -292,7 +293,7 @@ export default function SmartActionStudio() {
               <p className="ciq-sas-card-copy">
                 Simple averaging dilutes one toxic spike across all{" "}
                 <span className="ciq-sas-num">{batchSize}</span> snapshots. Slide batch size to
-                25â€“30 to watch basic averaging lose the signal while Smart Focus stays locked.
+                25&ndash;30 to watch basic averaging lose the signal while Smart Focus stays locked.
               </p>
             </article>
 
@@ -302,62 +303,129 @@ export default function SmartActionStudio() {
             </article>
           </div>
 
-          <div className="ciq-sas-panel">
-            <div className="ciq-sas-panel-head">
-              <h3 className="ciq-sas-panel-title">Live Focus Share Across Street Snapshots</h3>
-              <span className="ciq-sas-panel-note">
-                Higher bar = stronger exhaust &amp; idling spike
-              </span>
-            </div>
+          {(() => {
+            const peakIdx = Math.max(
+              0,
+              Math.min(sweepResult.topIndex, sweepResult.snapshots.length - 1)
+            );
+            const peakSnap = sweepResult.snapshots[peakIdx];
+            const peakShare = Math.round((sweepResult.focusShares[peakIdx] ?? 0) * 100);
+            const peakPm = peakSnap
+              ? humidityFilterOn
+                ? peakSnap.pm25Corrected
+                : peakSnap.pm25Raw
+              : 0;
 
-            <div className="ciq-sas-snap-grid">
-              {sweepResult.snapshots.map((snap, idx) => {
-                const sharePct = Math.round((sweepResult.focusShares[idx] ?? 0) * 100);
-                const isPeak = idx === sweepResult.topIndex && sweepResult.smartDetected;
-                const shownPm = humidityFilterOn ? snap.pm25Corrected : snap.pm25Raw;
-                const barWidth = Math.max(4, Math.min(100, sharePct));
+            return (
+              <div className="ciq-sas-panel">
+                <div className="ciq-sas-panel-head">
+                  <div>
+                    <h3 className="ciq-sas-panel-title">
+                      Live Focus Share Across Street Snapshots
+                    </h3>
+                    <span className="ciq-sas-panel-note">
+                      {snapshotsExpanded
+                        ? "Higher bar = stronger exhaust & idling spike"
+                        : peakSnap && sweepResult.smartDetected
+                          ? `Peak: #${peakSnap.id} ${peakSnap.zoneLabel} · PM2.5 ${peakPm} ug/m3 · ${peakShare}% focus`
+                          : `${sweepResult.snapshots.length} street snapshots collapsed — tap Expand to inspect`}
+                    </span>
+                  </div>
 
-                return (
-                  <div
-                    key={snap.id}
-                    className={`ciq-sas-snap-card ${isPeak ? "is-peak" : ""}`}
+                  <button
+                    type="button"
+                    aria-expanded={snapshotsExpanded}
+                    aria-controls="ciq-sas-snap-grid"
+                    onClick={() => setSnapshotsExpanded((prev) => !prev)}
+                    className="ciq-sas-btn ciq-sas-btn-ghost"
                   >
-                    <div className="ciq-sas-snap-top">
-                      <span className="ciq-sas-snap-zone">
-                        #{snap.id} {snap.zoneLabel}
-                      </span>
-                      <span className={`ciq-sas-snap-share ciq-sas-num ${isPeak ? "is-peak" : ""}`}>
-                        {sharePct}%
-                      </span>
-                    </div>
-
+                    <span>
+                      {snapshotsExpanded
+                        ? "Collapse"
+                        : `Expand (${sweepResult.snapshots.length})`}
+                    </span>
                     <svg
-                      viewBox="0 0 100 6"
-                      preserveAspectRatio="none"
-                      className="ciq-sas-meter"
+                      viewBox="0 0 20 20"
+                      className={`ciq-sas-icon transition-transform duration-150 ${
+                        snapshotsExpanded ? "rotate-180" : ""
+                      }`}
                       aria-hidden="true"
                     >
-                      <rect x="0" y="0" width="100" height="6" rx="3" className="ciq-sas-meter-bg" />
-                      <rect
-                        x="0"
-                        y="0"
-                        width={barWidth}
-                        height="6"
-                        rx="3"
-                        className={isPeak ? "ciq-sas-meter-fill-peak" : "ciq-sas-meter-fill"}
+                      <path
+                        d="M5 7.5L10 12.5L15 7.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </svg>
+                  </button>
+                </div>
 
-                    <div className="ciq-sas-snap-meta ciq-sas-num">
-                      <span>PM2.5 {shownPm} ug/m3</span>
-                      <span>Idle {Math.round(snap.idleRatio * 100)}%</span>
-                      <span>RH {snap.humidityPct}%</span>
-                    </div>
+                {snapshotsExpanded && (
+                  <div id="ciq-sas-snap-grid" className="ciq-sas-snap-grid">
+                    {sweepResult.snapshots.map((snap, idx) => {
+                      const sharePct = Math.round((sweepResult.focusShares[idx] ?? 0) * 100);
+                      const isPeak = idx === sweepResult.topIndex && sweepResult.smartDetected;
+                      const shownPm = humidityFilterOn ? snap.pm25Corrected : snap.pm25Raw;
+                      const barWidth = Math.max(4, Math.min(100, sharePct));
+
+                      return (
+                        <div
+                          key={snap.id}
+                          className={`ciq-sas-snap-card ${isPeak ? "is-peak" : ""}`}
+                        >
+                          <div className="ciq-sas-snap-top">
+                            <span className="ciq-sas-snap-zone">
+                              #{snap.id} {snap.zoneLabel}
+                            </span>
+                            <span
+                              className={`ciq-sas-snap-share ciq-sas-num ${isPeak ? "is-peak" : ""}`}
+                            >
+                              {sharePct}%
+                            </span>
+                          </div>
+
+                          <svg
+                            viewBox="0 0 100 6"
+                            preserveAspectRatio="none"
+                            className="ciq-sas-meter"
+                            aria-hidden="true"
+                          >
+                            <rect
+                              x="0"
+                              y="0"
+                              width="100"
+                              height="6"
+                              rx="3"
+                              className="ciq-sas-meter-bg"
+                            />
+                            <rect
+                              x="0"
+                              y="0"
+                              width={barWidth}
+                              height="6"
+                              rx="3"
+                              className={
+                                isPeak ? "ciq-sas-meter-fill-peak" : "ciq-sas-meter-fill"
+                              }
+                            />
+                          </svg>
+
+                          <div className="ciq-sas-snap-meta ciq-sas-num">
+                            <span>PM2.5 {shownPm} ug/m3</span>
+                            <span>Idle {Math.round(snap.idleRatio * 100)}%</span>
+                            <span>RH {snap.humidityPct}%</span>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
       )}
 
