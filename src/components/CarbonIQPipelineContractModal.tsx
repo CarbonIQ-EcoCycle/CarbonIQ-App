@@ -535,7 +535,7 @@ export default function CarbonIQPipelineContractModal() {
                   </tr>
                   <tr>
                     <td><strong>Antithetic Welford Monte Carlo</strong></td>
-                    <td>Sensor <code>.csv</code>, GAMA PM2.5, {"\u03C3"}, RH %, N, seed</td>
+                    <td>Sensor <code>.csv</code>, GAMA PM<sub>2.5</sub>, {"\u03C3"}, RH %, N, seed</td>
                     <td>Variance-reduced Welford mean/variance &amp; RH bias correction</td>
                     <td>Mean %, 95% CI (O(N^-1/2)), P10/P50/P90, SVG plot, .csv &amp; NumPy .py</td>
                   </tr>
@@ -547,9 +547,9 @@ export default function CarbonIQPipelineContractModal() {
                   </tr>
                   <tr>
                     <td><strong>30-Qubit VPP Binary VCA vs. SA</strong></td>
-                    <td>5 clusters x 6 slots (30 binary vars) + grid CO2</td>
+                    <td>5 clusters x 6 slots (30 binary vars) + grid CO<sub>2</sub></td>
                     <td>Variational Classical Annealing vs. Simulated Annealing</td>
-                    <td>20:00 GMT peak-shaving %, kg CO2 avoided, 3-series chart &amp; PyTorch script</td>
+                    <td>20:00 GMT peak-shaving %, kg CO<sub>2</sub> avoided, 3-series chart &amp; PyTorch script</td>
                   </tr>
                 </tbody>
               </table>

@@ -489,7 +489,7 @@ export default function QuantumCarbonOptimizer() {
               <div className="ciq-tile">
                 <div className="ciq-kicker">Shortest GPS (Okponglo–Shiashie)</div>
                 <div className="ciq-value-lg">{routing.gpsCost.toFixed(3)} cost · {routing.gpsDistanceKm.toFixed(1)} km</div>
-                <p className="ciq-note">Routes directly through peak stop-and-go PM2.5 / NOx idling corridors.</p>
+                <p className="ciq-note">Routes directly through peak stop-and-go PM<sub>2.5</sub> / NOx idling corridors.</p>
               </div>
               <div className="ciq-tile ciq-tile-cbam">
                 <div className="ciq-kicker" style={{ color: "var(--ciq-accent, #2dd4bf)" }}>QUBO Ground State (lambda_1 = {lambda1})</div>
@@ -625,7 +625,7 @@ export default function QuantumCarbonOptimizer() {
                     <li key={e.id}>
                       <span className="ciq-mono-id">q[{e.id}]</span>
                       <span>
-                        <strong>{e.label}</strong> — idling {routing.idlingIndex[idx].toFixed(2)}x, PM2.5 {e.pm25UgM3} ug/m3,{" "}
+                        <strong>{e.label}</strong> — idling {routing.idlingIndex[idx].toFixed(2)}x, PM<sub>2.5</sub> {e.pm25UgM3} ug/m3,{" "}
                         <strong>W = {routing.edgeWeights[idx].toFixed(2)}</strong>
                       </span>
                     </li>
@@ -651,7 +651,7 @@ export default function QuantumCarbonOptimizer() {
                   {vpp.peakUncoordKw.toFixed(0)} &rarr; {vpp.peakVppKw.toFixed(0)} kW (-{vpp.peakShavingPct.toFixed(2)}%)
                 </div>
                 <p className="ciq-note">
-                  Ground Fidelity: {vpp.groundFidelityPct.toFixed(0)}% ({vpp.sweeps} sweeps) · Residual: {vpp.finalResidual.toFixed(2)} · CO2: -{vpp.emissionsReductionPct.toFixed(2)}%
+                  Ground Fidelity: {vpp.groundFidelityPct.toFixed(0)}% ({vpp.sweeps} sweeps) · Residual: {vpp.finalResidual.toFixed(2)} · CO<sub>2</sub>: -{vpp.emissionsReductionPct.toFixed(2)}%
                 </p>
               </div>
               <div className="ciq-tile ciq-tile-cbam">
@@ -660,7 +660,7 @@ export default function QuantumCarbonOptimizer() {
                   {vppVca.peakUncoordKw.toFixed(0)} &rarr; {vppVca.peakVcaKw.toFixed(0)} kW (-{vppVca.peakShavingPct.toFixed(2)}%)
                 </div>
                 <p className="ciq-note">
-                  Ground Fidelity: {vppVca.groundFidelityPct.toFixed(0)}% ({vppVca.totalAdamSteps} Adam steps, {vppVca.elapsedMs} ms) · CO2: -{vppVca.emissionsReductionPct.toFixed(2)}%
+                  Ground Fidelity: {vppVca.groundFidelityPct.toFixed(0)}% ({vppVca.totalAdamSteps} Adam steps, {vppVca.elapsedMs} ms) · CO<sub>2</sub>: -{vppVca.emissionsReductionPct.toFixed(2)}%
                 </p>
               </div>
               <div className="ciq-tile">
@@ -1131,7 +1131,7 @@ export default function QuantumCarbonOptimizer() {
                   <div className="ciq-tile ciq-tile-cbam">
                     <div className="ciq-kicker" style={{ color: "var(--ciq-accent, #2dd4bf)" }}>Verified Weekly Cohort Credits (100 Households)</div>
                     <div className="ciq-value-lg">
-                      {mrvRisk.meanCreditsKg.toFixed(0)} &plusmn; {mrvRisk.ci95CreditsKg.toFixed(1)} kg CO2e
+                      {mrvRisk.meanCreditsKg.toFixed(0)} &plusmn; {mrvRisk.ci95CreditsKg.toFixed(1)} kg CO<sub>2</sub>e
                     </div>
                     <p className="ciq-note">
                       P10: {mrvRisk.p10CreditsKg.toFixed(0)} kg · P50: {mrvRisk.p50CreditsKg.toFixed(0)} kg · P90: {mrvRisk.p90CreditsKg.toFixed(0)} kg.
@@ -1430,7 +1430,7 @@ export default function QuantumCarbonOptimizer() {
                 </p>
               </div>
               <div className="ciq-tile">
-                <div className="ciq-kicker">Global CO2 Abatement Footprint</div>
+                <div className="ciq-kicker">Global CO<sub>2</sub> Abatement Footprint</div>
                 <div className="ciq-value-lg">{global10k.co2AbatedTonnes.toFixed(0)} tCO2e / cycle</div>
                 <p className="ciq-note">
                   Mirrors Accra's ST-GNN idling &amp; VPP peak-shaving logic across 6 planetary corridor hubs.

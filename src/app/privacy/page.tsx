@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2 rounded-xl border border-neutral-200 bg-white p-5">
           <h2 className="text-lg font-semibold text-neutral-900">2. Information Processed</h2>
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-neutral-700">
-            <li><strong>Supply &amp; Footprint Inputs:</strong> Food packaging quantities (Margarine, Half, Olonka, Apapaye, Bundle, Sack, Bay), FLEGT/FSC timber selections, and import freight parameters entered to calculate estimated CO2e footprints.</li>
+            <li><strong>Supply &amp; Footprint Inputs:</strong> Food packaging quantities (Margarine, Half, Olonka, Apapaye, Bundle, Sack, Bay), FLEGT/FSC timber selections, and import freight parameters entered to calculate estimated CO<sub>2</sub>e footprints.</li>
             <li><strong>Container Safety Photos (Optional):</strong> Photos captured via Quick Pack Safety Check are sent over HTTPS solely for instant packaging classification and are not permanently stored.</li>
             <li><strong>Local Preferences:</strong> Offline swap recommendations and app settings cached locally on the device.</li>
           </ul>
