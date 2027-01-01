@@ -123,12 +123,12 @@ export default function SmartActionStudio() {
         <div className="ciq-sas-title-group">
           <div className="ciq-sas-kicker">
             <span className="ciq-sas-kicker-dot" aria-hidden="true" />
-            <span>100% OFFLINE ON-DEVICE ENGINE Â· ZERO CLOUD SERVER</span>
+            <span>100% OFFLINE ON-DEVICE ENGINE · ZERO CLOUD SERVER</span>
           </div>
           <h2 className="ciq-sas-title">CarbonIQ Live Action Studio</h2>
           <p className="ciq-sas-subtitle">
             Run live street-air anomaly checks and clean-corridor or solar-shift planning
-            directly inside your browser or offline Android appâ€”with zero internet required.
+            directly inside your browser or offline Android app—with zero internet required.
           </p>
         </div>
 
