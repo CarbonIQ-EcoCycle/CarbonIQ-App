@@ -518,7 +518,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-q-lambda" className="ciq-label">
                   Flow Penalty lambda_1 = {lambda1} (Critical = {routing.lambdaCrit.toFixed(3)})
                 </label>
-                <input
+                <input name="ciq-q-lambda"
                   id="ciq-q-lambda"
                   type="range"
                   min="2"
@@ -534,7 +534,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-q-depth" className="ciq-label">
                   QAOA Depth (p = {layers} layers · {layers * routing.ising.couplings.length * 2} CNOTs)
                 </label>
-                <select
+                <select name="ciq-q-depth"
                   id="ciq-q-depth"
                   className="ciq-select"
                   value={layers}
@@ -552,7 +552,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-q-g0" className="ciq-label">
                   Layer-1 Phase gamma_1 ({gammas[0].toFixed(2)}) · Mixer beta_1 ({betas[0].toFixed(2)})
                 </label>
-                <input
+                <input name="ciq-q-g0"
                   id="ciq-q-g0"
                   type="range"
                   min="0.1"
@@ -677,7 +677,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-vpp-sweeps" className="ciq-label">
                   SA Cooling Schedule ({annealSweeps} Metropolis sweeps)
                 </label>
-                <input
+                <input name="ciq-vpp-sweeps"
                   id="ciq-vpp-sweeps"
                   type="range"
                   min="20"
@@ -693,7 +693,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-vpp-vca-steps" className="ciq-label">
                   Binary VCA Neural Schedule ({vppVcaSteps} annealing steps)
                 </label>
-                <input
+                <input name="ciq-vpp-vca-steps"
                   id="ciq-vpp-vca-steps"
                   type="range"
                   min="15"
@@ -897,7 +897,7 @@ export default function QuantumCarbonOptimizer() {
                     <label htmlFor="ciq-mc-frames" className="ciq-label">
                       Sensor Stream Length N ({mcFrames} frames)
                     </label>
-                    <select
+                    <select name="ciq-mc-frames"
                       id="ciq-mc-frames"
                       className="ciq-select"
                       value={mcFrames}
@@ -914,7 +914,7 @@ export default function QuantumCarbonOptimizer() {
                     <label htmlFor="ciq-mc-sigma" className="ciq-label">
                       Log-Normal Sensor Noise sigma = {mcSigma.toFixed(2)}
                     </label>
-                    <input
+                    <input name="ciq-mc-sigma"
                       id="ciq-mc-sigma"
                       type="range"
                       min="0.06"
@@ -931,7 +931,7 @@ export default function QuantumCarbonOptimizer() {
                       Accra Relative Humidity ({mcRhPct}% RH)
                     </label>
                     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                      <input
+                      <input name="ciq-mc-rh"
                         id="ciq-mc-rh"
                         type="range"
                         min="45"
@@ -1057,7 +1057,7 @@ export default function QuantumCarbonOptimizer() {
                     <label htmlFor="ciq-pt-sweeps" className="ciq-label">
                       Metropolis Sweeps ({ptSweeps} · 25% burn-in)
                     </label>
-                    <input
+                    <input name="ciq-pt-sweeps"
                       id="ciq-pt-sweeps"
                       type="range"
                       min="100"
@@ -1161,7 +1161,7 @@ export default function QuantumCarbonOptimizer() {
                       <label htmlFor="ciq-cbam-eur" className="ciq-label">
                         Mean EU ETS / CBAM Reference Price (EUR {cbamPriceEur}/tCO2e)
                       </label>
-                      <input
+                      <input name="ciq-cbam-eur"
                         id="ciq-cbam-eur"
                         type="range"
                         min="45"
@@ -1176,7 +1176,7 @@ export default function QuantumCarbonOptimizer() {
                       <label htmlFor="ciq-bsf-pass" className="ciq-label">
                         BSF Hub Weighbridge Verification Pass Probability ({(bsfPassProb * 100).toFixed(0)}%)
                       </label>
-                      <input
+                      <input name="ciq-bsf-pass"
                         id="ciq-bsf-pass"
                         type="range"
                         min="0.6"
@@ -1264,7 +1264,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-vna-mode" className="ciq-label">
                   Annealing Protocol (Hibat-Allah et al., 2021)
                 </label>
-                <select
+                <select name="ciq-vna-mode"
                   id="ciq-vna-mode"
                   className="ciq-select"
                   value={vnaMode}
@@ -1280,7 +1280,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-vna-t0" className="ciq-label">
                   Initial T_0 = {vnaT0.toFixed(1)} · Field Gamma_0 = {vnaGamma0.toFixed(1)}
                 </label>
-                <input
+                <input name="ciq-vna-t0"
                   id="ciq-vna-t0"
                   type="range"
                   min="0.4"
@@ -1297,7 +1297,7 @@ export default function QuantumCarbonOptimizer() {
                   Annealing Schedule ({vnaSteps} steps) · RNN Hidden d_h = {vnaHidden}
                 </label>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <select
+                  <select name="ciq-vna-steps"
                     id="ciq-vna-steps"
                     className="ciq-select"
                     value={vnaSteps}
@@ -1307,7 +1307,7 @@ export default function QuantumCarbonOptimizer() {
                     <option value={40}>40 Annealing Steps (Balanced)</option>
                     <option value={65}>65 Annealing Steps (Deep Adiabatic)</option>
                   </select>
-                  <select
+                  <select id="ciq-quantumcarbonoptimizer-rnn-hidden-units" name="ciq-quantumcarbonoptimizer-rnn-hidden-units"
                     aria-label="RNN Hidden Units"
                     className="ciq-select"
                     value={vnaHidden}
@@ -1452,7 +1452,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-g10k-mode" className="ciq-label">
                   Global Solver Engine ({g10kScaleUnits.toLocaleString()} Units)
                 </label>
-                <select
+                <select name="ciq-g10k-mode"
                   id="ciq-g10k-mode"
                   className="ciq-select"
                   value={g10kMode}
@@ -1467,7 +1467,7 @@ export default function QuantumCarbonOptimizer() {
                 <label htmlFor="ciq-g10k-budget" className="ciq-label">
                   Global Dispatch Budget ({Math.round(g10kBudgetRatio * g10kScaleUnits).toLocaleString()} / {g10kScaleUnits.toLocaleString()} units)
                 </label>
-                <input
+                <input name="ciq-g10k-budget"
                   id="ciq-g10k-budget"
                   type="range"
                   min="0.15"
@@ -1484,7 +1484,7 @@ export default function QuantumCarbonOptimizer() {
                   Annealing Iterations ({g10kSteps} steps)
                 </label>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <input
+                  <input name="ciq-g10k-steps"
                     id="ciq-g10k-steps"
                     type="range"
                     min="60"

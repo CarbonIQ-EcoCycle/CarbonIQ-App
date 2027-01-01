@@ -627,7 +627,7 @@ export default function RsaShorResearchLab() {
                 <label htmlFor="ciq-shor-a" className="ciq-label block text-xs font-bold">
                   Base a (coprime to {shorN}): <span className="ciq-tabular">{shorA}</span>
                 </label>
-                <input
+                <input name="ciq-shor-a"
                   id="ciq-shor-a"
                   type="range"
                   min={2}
@@ -642,7 +642,7 @@ export default function RsaShorResearchLab() {
                 <label htmlFor="ciq-shor-e" className="ciq-label block text-xs font-bold">
                   Public Exponent e (to recover private d)
                 </label>
-                <input
+                <input name="ciq-shor-e"
                   id="ciq-shor-e"
                   type="number"
                   min={3}
@@ -779,7 +779,7 @@ export default function RsaShorResearchLab() {
                     <label htmlFor="ciq-fermat-n" className="ciq-label block text-xs font-bold">
                       Odd Composite N (try 100440259 or 1211809)
                     </label>
-                    <input
+                    <input name="ciq-fermat-n"
                       id="ciq-fermat-n"
                       type="number"
                       className="ciq-input mt-1 ciq-tabular"
@@ -815,7 +815,7 @@ export default function RsaShorResearchLab() {
                     <label htmlFor="ciq-rho-n" className="ciq-label block text-xs font-bold">
                       Composite Integer N (up to 10^12 in browser)
                     </label>
-                    <input
+                    <input name="ciq-rho-n"
                       id="ciq-rho-n"
                       type="number"
                       className="ciq-input mt-1 ciq-tabular"
@@ -855,7 +855,7 @@ export default function RsaShorResearchLab() {
                 >
                   <div>
                     <label htmlFor="ciq-w-p" className="ciq-label block text-xs font-bold">Prime p</label>
-                    <input
+                    <input name="ciq-w-p"
                       id="ciq-w-p"
                       type="number"
                       className="ciq-input mt-1 w-full ciq-tabular"
@@ -865,7 +865,7 @@ export default function RsaShorResearchLab() {
                   </div>
                   <div>
                     <label htmlFor="ciq-w-q" className="ciq-label block text-xs font-bold">Prime q</label>
-                    <input
+                    <input name="ciq-w-q"
                       id="ciq-w-q"
                       type="number"
                       className="ciq-input mt-1 w-full ciq-tabular"
@@ -875,7 +875,7 @@ export default function RsaShorResearchLab() {
                   </div>
                   <div>
                     <label htmlFor="ciq-w-d" className="ciq-label block text-xs font-bold">Small Private d</label>
-                    <input
+                    <input name="ciq-w-d"
                       id="ciq-w-d"
                       type="number"
                       className="ciq-input mt-1 w-full ciq-tabular"

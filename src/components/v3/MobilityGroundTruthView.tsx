@@ -150,15 +150,15 @@ export default function MobilityGroundTruthView({
           <div className="grid gap-3 text-xs sm:grid-cols-3">
             <label className={`rounded-2xl border p-3 space-y-1 ${inner}`}>
               <span className="font-bold">Trip Distance: {distanceKm} km</span>
-              <input type="range" min={2} max={45} step={1} value={distanceKm} onChange={(e) => setDistanceKm(parseInt(e.target.value, 10))} className="w-full" />
+              <input id="ciq-mobilitygroundtruthview-input" name="ciq-mobilitygroundtruthview-input" type="range" min={2} max={45} step={1} value={distanceKm} onChange={(e) => setDistanceKm(parseInt(e.target.value, 10))} className="w-full" />
             </label>
             <label className={`rounded-2xl border p-3 space-y-1 ${inner}`}>
               <span className="font-bold">Trotro Occupancy: {trotroPax} pax</span>
-              <input type="range" min={5} max={20} step={1} value={trotroPax} onChange={(e) => setTrotroPax(parseInt(e.target.value, 10))} className="w-full" />
+              <input id="ciq-mobilitygroundtruthview-input-1" name="ciq-mobilitygroundtruthview-input-1" type="range" min={5} max={20} step={1} value={trotroPax} onChange={(e) => setTrotroPax(parseInt(e.target.value, 10))} className="w-full" />
             </label>
             <label className={`rounded-2xl border p-3 space-y-1 ${inner}`}>
               <span className="font-bold">Aayalolo QBS Occupancy: {qbsPax} pax</span>
-              <input type="range" min={15} max={75} step={1} value={qbsPax} onChange={(e) => setQbsPax(parseInt(e.target.value, 10))} className="w-full" />
+              <input id="ciq-mobilitygroundtruthview-input-2" name="ciq-mobilitygroundtruthview-input-2" type="range" min={15} max={75} step={1} value={qbsPax} onChange={(e) => setQbsPax(parseInt(e.target.value, 10))} className="w-full" />
             </label>
           </div>
 
@@ -265,7 +265,7 @@ export default function MobilityGroundTruthView({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1 text-xs font-bold">
               <span>Corridor / Flight</span>
-              <select
+              <select id="ciq-mobilitygroundtruthview-select" name="ciq-mobilitygroundtruthview-select"
                 value={tripRoute}
                 onChange={(e) => setTripRoute(e.target.value)}
                 className={`h-11 w-full rounded-xl border px-3 text-xs font-semibold ${inner}`}
@@ -278,7 +278,7 @@ export default function MobilityGroundTruthView({
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>Departure Date</span>
-              <input
+              <input id="ciq-mobilitygroundtruthview-input-3" name="ciq-mobilitygroundtruthview-input-3"
                 type="date"
                 value={tripDate}
                 onChange={(e) => setTripDate(e.target.value)}

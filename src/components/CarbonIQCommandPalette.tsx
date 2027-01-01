@@ -190,7 +190,7 @@ export default function CarbonIQCommandPalette() {
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <input
+          <input id="ciq-carboniqcommandpalette-command-palette-search" name="ciq-carboniqcommandpalette-command-palette-search"
             ref={inputRef}
             type="text"
             value={query}

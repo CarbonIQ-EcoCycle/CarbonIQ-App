@@ -601,7 +601,7 @@ export default function MomoCheckoutFulfillment(props: Record<string, unknown>) 
 
         {/* Mandatory Pre-Payment Review Confirmation */}
         <label className="ciq-dossier-ack">
-          <input
+          <input id="ciq-momocheckoutfulfillment-input" name="ciq-momocheckoutfulfillment-input"
             type="checkbox"
             checked={scopeAck}
             onChange={(e) => setScopeAck(e.target.checked)}
@@ -728,7 +728,7 @@ export default function MomoCheckoutFulfillment(props: Record<string, unknown>) 
             checkout in a new tab:
           </p>
           <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-            <input
+            <input id="ciq-momocheckoutfulfillment-hosted-payment-gateway-https" name="ciq-momocheckoutfulfillment-hosted-payment-gateway-https"
               type="url"
               value={gatewayUrl}
               onChange={(e) => setGatewayUrl(e.target.value)}
@@ -762,7 +762,7 @@ export default function MomoCheckoutFulfillment(props: Record<string, unknown>) 
         <div className="ciq-pay-form-grid">
           <label className="ciq-pay-label">
             <span>{t.payFieldName}</span>
-            <input
+            <input id="ciq-momocheckoutfulfillment-e-g-university-climate-physi" name="ciq-momocheckoutfulfillment-e-g-university-climate-physi"
               type="text"
               value={payerName}
               onChange={(e) => setPayerName(e.target.value)}
@@ -773,7 +773,7 @@ export default function MomoCheckoutFulfillment(props: Record<string, unknown>) 
 
           <label className="ciq-pay-label">
             <span>{t.payFieldContact}</span>
-            <input
+            <input id="ciq-momocheckoutfulfillment-researcher-institution-edu" name="ciq-momocheckoutfulfillment-researcher-institution-edu"
               type="text"
               value={payerContact}
               onChange={(e) => setPayerContact(e.target.value)}
@@ -786,7 +786,7 @@ export default function MomoCheckoutFulfillment(props: Record<string, unknown>) 
             <span>
               {rail === "CIQ1_VOUCHER" ? t.payFieldVoucher : t.payFieldRef}
             </span>
-            <input
+            <input id="ciq-momocheckoutfulfillment-input-1" name="ciq-momocheckoutfulfillment-input-1"
               type="text"
               value={referenceInput}
               onChange={(e) => setReferenceInput(e.target.value)}

@@ -32,7 +32,7 @@ export default function DvlaVinCheckerPanel() {
 
         {/* Input Row */}
         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-          <input
+          <input id="ciq-dvlavincheckerpanel-enter-17-char-vin-or-jdm-fra" name="ciq-dvlavincheckerpanel-enter-17-char-vin-or-jdm-fra" aria-label={"Enter 17-char VIN or JDM frame (e.g. NZE141-6045123)"}
             type="text"
             value={vinInput}
             onChange={(e) => setVinInput(e.target.value)}

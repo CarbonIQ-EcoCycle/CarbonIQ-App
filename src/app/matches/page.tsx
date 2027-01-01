@@ -258,7 +258,7 @@ export default function MatchesPage() {
 
             <label className="block text-xs font-semibold">
               Verified EPS Packs Displaced (count)
-              <input
+              <input id="ciq-page-input" name="ciq-page-input"
                 type="number"
                 min="0"
                 value={epsCut}
@@ -269,7 +269,7 @@ export default function MatchesPage() {
 
             <label className="block text-xs font-semibold">
               Pre-Sorted Backhaul Weighed (kg)
-              <input
+              <input id="ciq-page-input-1" name="ciq-page-input-1"
                 type="number"
                 step="0.1"
                 min="0"
@@ -281,7 +281,7 @@ export default function MatchesPage() {
 
             <label className="block text-xs font-semibold">
               Sorter Workdays Paid / Supported
-              <input
+              <input id="ciq-page-input-2" name="ciq-page-input-2"
                 type="number"
                 step="0.5"
                 min="0"

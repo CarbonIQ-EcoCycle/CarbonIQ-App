@@ -342,12 +342,12 @@ export default function AdminTreasuryConsole({ onExitAdmin }: { onExitAdmin?: ()
 
           <div style={{ marginBottom: 16 }}>
             <label htmlFor="ciq-admin-key-file" style={labelStyle}>Option A — Select Local Private Key File (.jwk.json)</label>
-            <input id="ciq-admin-key-file" type="file" accept=".json,application/json" onChange={handleFileUpload} style={inputStyle} />
+            <input name="ciq-admin-key-file" id="ciq-admin-key-file" type="file" accept=".json,application/json" onChange={handleFileUpload} style={inputStyle} />
           </div>
 
           <div style={{ marginBottom: 14 }}>
             <label htmlFor="ciq-admin-key-paste" style={labelStyle}>Option B — Paste Private JWK JSON (Cleared Immediately)</label>
-            <textarea
+            <textarea name="ciq-admin-key-paste"
               id="ciq-admin-key-paste"
               rows={4}
               value={pasteJwk}
@@ -379,21 +379,21 @@ export default function AdminTreasuryConsole({ onExitAdmin }: { onExitAdmin?: ()
             >
               <div>
                 <label htmlFor="adm-order-id" style={labelStyle}>Order ID</label>
-                <input id="adm-order-id" type="text" value={orderId} onChange={(e) => setOrderId(e.target.value)} placeholder="CIQ-ORD-482910" style={inputStyle} />
+                <input name="adm-order-id" id="adm-order-id" type="text" value={orderId} onChange={(e) => setOrderId(e.target.value)} placeholder="CIQ-ORD-482910" style={inputStyle} />
               </div>
               <div>
                 <label htmlFor="adm-category" style={labelStyle}>Pass Category</label>
-                <select id="adm-category" value={category} onChange={(e) => handleCategoryChange(e.target.value)} style={inputStyle}>
+                <select name="adm-category" id="adm-category" value={category} onChange={(e) => handleCategoryChange(e.target.value)} style={inputStyle}>
                   {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
                 </select>
               </div>
               <div>
                 <label htmlFor="adm-amount" style={labelStyle}>Amount (GHS)</label>
-                <input id="adm-amount" type="number" min="0" step="0.01" value={amountGhs} onChange={(e) => setAmountGhs(e.target.value)} style={inputStyle} />
+                <input name="adm-amount" id="adm-amount" type="number" min="0" step="0.01" value={amountGhs} onChange={(e) => setAmountGhs(e.target.value)} style={inputStyle} />
               </div>
               <div>
                 <label htmlFor="adm-runs" style={labelStyle}>Runs Granted</label>
-                <input id="adm-runs" type="number" min="1" value={runsGranted} onChange={(e) => setRunsGranted(e.target.value)} style={inputStyle} />
+                <input name="adm-runs" id="adm-runs" type="number" min="1" value={runsGranted} onChange={(e) => setRunsGranted(e.target.value)} style={inputStyle} />
               </div>
               <div>
                 <button type="submit" className="ciq-btn ciq-btn-active" style={{ width: "100%", padding: "9px 12px" }}>
@@ -404,8 +404,8 @@ export default function AdminTreasuryConsole({ onExitAdmin }: { onExitAdmin?: ()
 
             {singleToken && (
               <div style={{ marginTop: 14 }}>
-                <label style={labelStyle}>Signed Unlock Token</label>
-                <textarea readOnly rows={3} value={singleToken} style={{ ...inputStyle, fontFamily: "ui-monospace, monospace", fontSize: 12 }} />
+                <label htmlFor="ciq-admintreasuryconsole-textarea" style={labelStyle}>Signed Unlock Token</label>
+                <textarea id="ciq-admintreasuryconsole-textarea" name="ciq-admintreasuryconsole-textarea" readOnly rows={3} value={singleToken} style={{ ...inputStyle, fontFamily: "ui-monospace, monospace", fontSize: 12 }} />
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
                   <button type="button" className="ciq-btn ciq-btn-active" onClick={handleCopySingle}>Copy Token</button>
                   {copyStatus && <span style={{ fontSize: 12, color: "var(--ciq-signal)" }}>{copyStatus}</span>}
@@ -422,15 +422,15 @@ export default function AdminTreasuryConsole({ onExitAdmin }: { onExitAdmin?: ()
             >
               <div>
                 <label htmlFor="adm-batch-count" style={labelStyle}>Seats (1-200)</label>
-                <input id="adm-batch-count" type="number" min="1" max="200" value={batchCount} onChange={(e) => setBatchCount(e.target.value)} style={inputStyle} />
+                <input name="adm-batch-count" id="adm-batch-count" type="number" min="1" max="200" value={batchCount} onChange={(e) => setBatchCount(e.target.value)} style={inputStyle} />
               </div>
               <div>
                 <label htmlFor="adm-cohort" style={labelStyle}>Cohort Label</label>
-                <input id="adm-cohort" type="text" value={cohortLabel} onChange={(e) => setCohortLabel(e.target.value)} style={inputStyle} />
+                <input name="adm-cohort" id="adm-cohort" type="text" value={cohortLabel} onChange={(e) => setCohortLabel(e.target.value)} style={inputStyle} />
               </div>
               <div>
                 <label htmlFor="adm-valid-days" style={labelStyle}>Valid Days (0 = No Expiry)</label>
-                <input id="adm-valid-days" type="number" min="0" value={validDays} onChange={(e) => setValidDays(e.target.value)} style={inputStyle} />
+                <input name="adm-valid-days" id="adm-valid-days" type="number" min="0" value={validDays} onChange={(e) => setValidDays(e.target.value)} style={inputStyle} />
               </div>
               <div>
                 <button type="submit" className="ciq-btn ciq-btn-active" style={{ width: "100%", padding: "9px 12px" }}>
@@ -463,7 +463,7 @@ export default function AdminTreasuryConsole({ onExitAdmin }: { onExitAdmin?: ()
           <div className="ciq-card">
             <h2 style={{ margin: "0 0 10px", fontSize: 17 }}>3. Verify / Inspect CIQ1 Token &amp; Device Maintenance</h2>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-              <input type="text" value={inspectInput} onChange={(e) => setInspectInput(e.target.value)} placeholder="Paste any CIQ1.<payload>.<signature> token to audit" style={{ ...inputStyle, flex: 1, minWidth: 240 }} />
+              <input id="ciq-admintreasuryconsole-paste-any-ciq1-payload-signa" name="ciq-admintreasuryconsole-paste-any-ciq1-payload-signa" aria-label={"Paste any CIQ1.<payload>.<signature> token to audit"} type="text" value={inspectInput} onChange={(e) => setInspectInput(e.target.value)} placeholder="Paste any CIQ1.<payload>.<signature> token to audit" style={{ ...inputStyle, flex: 1, minWidth: 240 }} />
               <button type="button" className="ciq-btn ciq-btn-active" onClick={handleInspectToken}>Verify &amp; Decode</button>
             </div>
             {inspectOutput && (

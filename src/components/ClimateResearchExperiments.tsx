@@ -524,7 +524,7 @@ export default function ClimateResearchExperiments() {
               <label htmlFor="ciq-exp-trials" className="ciq-label block text-xs font-bold">
                 Trials per Arm: <span className="ciq-tabular">{trials}</span>
               </label>
-              <input
+              <input name="ciq-exp-trials"
                 id="ciq-exp-trials"
                 type="range"
                 min={200}
@@ -540,7 +540,7 @@ export default function ClimateResearchExperiments() {
               <label htmlFor="ciq-exp-stress" className="ciq-label block text-xs font-bold">
                 Climate Stress: <span className="ciq-tabular">{stress.toFixed(2)}x</span>
               </label>
-              <input
+              <input name="ciq-exp-stress"
                 id="ciq-exp-stress"
                 type="range"
                 min={0.6}
@@ -556,7 +556,7 @@ export default function ClimateResearchExperiments() {
               <label htmlFor="ciq-exp-lift" className="ciq-label block text-xs font-bold">
                 Intervention Lift: <span className="ciq-tabular">{liftFactor.toFixed(2)}x</span>
               </label>
-              <input
+              <input name="ciq-exp-lift"
                 id="ciq-exp-lift"
                 type="range"
                 min={0.0}
@@ -572,7 +572,7 @@ export default function ClimateResearchExperiments() {
               <label htmlFor="ciq-exp-alpha" className="ciq-label block text-xs font-bold">
                 Significance Level (alpha)
               </label>
-              <select
+              <select name="ciq-exp-alpha"
                 id="ciq-exp-alpha"
                 className="ciq-select mt-1 w-full ciq-tabular"
                 value={alpha}
@@ -587,7 +587,7 @@ export default function ClimateResearchExperiments() {
               <label htmlFor="ciq-exp-seed" className="ciq-label block text-xs font-bold">
                 Reproducible Seed
               </label>
-              <input
+              <input name="ciq-exp-seed"
                 id="ciq-exp-seed"
                 type="number"
                 className="ciq-input mt-1 w-full ciq-tabular"

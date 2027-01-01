@@ -207,7 +207,7 @@ export default function SmartActionStudio() {
                 Street Snapshots in Batch:{" "}
                 <strong className="ciq-sas-num">{batchSize} locations</strong>
               </span>
-              <input
+              <input id="ciq-smartactionstudio-number-of-street-snapshots-i" name="ciq-smartactionstudio-number-of-street-snapshots-i"
                 type="range"
                 min={5}
                 max={30}

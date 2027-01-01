@@ -330,7 +330,7 @@ export default function EcoCycleEcosystemHub() {
 
         <label className="ciq-eco-search-wrap">
           <span className="sr-only">{t.ecoSearchAria}</span>
-          <input
+          <input id="ciq-ecocycleecosystemhub-input" name="ciq-ecocycleecosystemhub-input"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

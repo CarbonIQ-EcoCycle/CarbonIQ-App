@@ -23,7 +23,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
     >
       <span aria-hidden="true">🌐</span>
       {!compact && <span style={{ fontSize: 11, color: "var(--ciq-muted, #57534e)" }}>{t.langLabel}:</span>}
-      <select
+      <select id="ciq-languageswitcher-select" name="ciq-languageswitcher-select"
         aria-label={t.langLabel}
         value={locale}
         onChange={(e) => setLocale(e.target.value as LocaleCode)}

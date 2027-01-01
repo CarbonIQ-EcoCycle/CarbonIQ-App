@@ -213,7 +213,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
             <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
               <label className="block font-bold">
                 <span>CO<sub>2</sub> Abated: {co2KtYr} kt/yr</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input" name="ciq-climatesciencelabworkbench-input"
                   type="range"
                   min={0}
                   max={250}
@@ -226,7 +226,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <label className="block font-bold">
                 <span>Landfill CH<sub>4</sub> Diverted: {ch4TonYr} t/yr</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input-1" name="ciq-climatesciencelabworkbench-input-1"
                   type="range"
                   min={0}
                   max={2500}
@@ -239,7 +239,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <label className="block font-bold">
                 <span>Black Carbon (BC) Cut: {bcTonYr} t/yr</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input-2" name="ciq-climatesciencelabworkbench-input-2"
                   type="range"
                   min={0}
                   max={100}
@@ -252,7 +252,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <label className="block font-bold">
                 <span>NOx Smog Precursor Cut: {noxTonYr} t/yr</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input-3" name="ciq-climatesciencelabworkbench-input-3"
                   type="range"
                   min={0}
                   max={600}
@@ -265,7 +265,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <label className="block font-bold">
                 <span>Ambient CO<sub>2</sub>: {ambientCo2Ppm} ppm</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input-4" name="ciq-climatesciencelabworkbench-input-4"
                   type="range"
                   min={280}
                   max={560}
@@ -278,7 +278,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <label className="block font-bold">
                 <span>Climate Sensitivity (ECS): {ecsDegC.toFixed(1)} °C</span>
-                <input
+                <input id="ciq-climatesciencelabworkbench-input-5" name="ciq-climatesciencelabworkbench-input-5"
                   type="range"
                   min={2.0}
                   max={4.5}
@@ -339,7 +339,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <label className="block font-bold">
                   <span>Raw Optical PM<sub>2.5</sub>: {rawPm25} µg/m³</span>
-                  <input
+                  <input id="ciq-climatesciencelabworkbench-input-6" name="ciq-climatesciencelabworkbench-input-6"
                     type="range"
                     min={5}
                     max={180}
@@ -352,7 +352,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
                 <label className="block font-bold">
                   <span>Coastal Relative Humidity: {rhPct}%</span>
-                  <input
+                  <input id="ciq-climatesciencelabworkbench-input-7" name="ciq-climatesciencelabworkbench-input-7"
                     type="range"
                     min={30}
                     max={95}
@@ -365,7 +365,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
                 <label className="block font-bold">
                   <span>Hygroscopic κ Parameter: {kappaRh.toFixed(2)}</span>
-                  <input
+                  <input id="ciq-climatesciencelabworkbench-input-8" name="ciq-climatesciencelabworkbench-input-8"
                     type="range"
                     min={0.05}
                     max={0.55}
@@ -378,7 +378,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
                 <label className="block font-bold">
                   <span>Ambient Temperature: {tempC} °C</span>
-                  <input
+                  <input id="ciq-climatesciencelabworkbench-input-9" name="ciq-climatesciencelabworkbench-input-9"
                     type="range"
                     min={10}
                     max={45}
