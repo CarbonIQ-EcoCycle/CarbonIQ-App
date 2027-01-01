@@ -400,7 +400,7 @@ export default function NewUserOnboarding() {
                   <div className="ciq-app-card-kicker">01 · CLIMATE SCIENCE &amp; OPTIMIZATION</div>
                   <div style={{ fontSize: 14, fontWeight: 750, marginTop: 4 }}>Climate Researcher</div>
                   <p style={{ margin: "6px 0 0", fontSize: 12.5, lineHeight: 1.5, color: "var(--ciq-muted)" }}>
-                    GHG/SLCP radiative forcing, hygroscopic optical PM2.5 calibration, custom QUBO benchmarks,
+                    GHG/SLCP radiative forcing, hygroscopic optical PM<sub>2.5</sub> calibration, custom QUBO benchmarks,
                     and 500-draw Monte Carlo uncertainty exports.
                   </p>
                 </button>

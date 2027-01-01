@@ -16,7 +16,7 @@ export default function DvlaVinCheckerPanel() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#FFCC05]">
-              CO2 E.D.G.E. &middot; Mobility &amp; Abossey Okai Triage
+              CO<sub>2</sub> E.D.G.E. &middot; Mobility &amp; Abossey Okai Triage
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-white md:text-3xl">
               VIN / Frame Decoder &amp; DVLA 2027 RFID Prep

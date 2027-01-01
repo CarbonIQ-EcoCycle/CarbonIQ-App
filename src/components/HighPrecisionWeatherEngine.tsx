@@ -595,7 +595,7 @@ export default function HighPrecisionWeatherEngine() {
             className="rounded-lg border p-3 text-xs"
           >
             <div style={{ color: "var(--ciq-accent, #b45309)" }} className="text-[10px] font-bold uppercase">
-              Hygroscopic PM2.5 Calibration
+              Hygroscopic PM<sub>2.5</sub> Calibration
             </div>
             <p className="mt-1 leading-relaxed">{hygroscopicMsg}</p>
           </div>

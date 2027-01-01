@@ -163,15 +163,15 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               }}
               className="inline-flex rounded-full border px-3 py-0.5 text-[11px] font-bold"
             >
-              Climate Science Lab · WMO 2026 Baseline (+1.47 °C · 427 ppm CO2 · 339.1 ppb N2O)
+              Climate Science Lab · WMO 2026 Baseline (+1.47 °C · 427 ppm CO<sub>2</sub> · 339.1 ppb N<sub>2</sub>O)
             </span>
             <h2 className="mt-2 text-lg font-extrabold">
               Global Warming Mitigation Physics, SLCP Forcing &amp; Sensor Calibration Workbench
             </h2>
             <p style={{ color: "var(--ciq-muted, #475569)" }} className="mt-1 text-xs leading-relaxed">
               Built specifically for climate scientists tackling near-term and multi-century warming: compare
-              GWP20 vs. GWP100 mitigation portfolios (CO2, CH4, Black Carbon, NOx), evaluate Myhre radiative
-              forcing, and correct coastal hygroscopic drift on optical PM2.5 monitors.
+              GWP20 vs. GWP100 mitigation portfolios (CO<sub>2</sub>, CH<sub>4</sub>, Black Carbon, NOx), evaluate Myhre radiative
+              forcing, and correct coastal hygroscopic drift on optical PM<sub>2.5</sub> monitors.
             </p>
           </div>
 
@@ -212,7 +212,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
             <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
               <label className="block font-bold">
-                <span>CO2 Abated: {co2KtYr} kt/yr</span>
+                <span>CO<sub>2</sub> Abated: {co2KtYr} kt/yr</span>
                 <input
                   type="range"
                   min={0}
@@ -225,7 +225,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               </label>
 
               <label className="block font-bold">
-                <span>Landfill CH4 Diverted: {ch4TonYr} t/yr</span>
+                <span>Landfill CH<sub>4</sub> Diverted: {ch4TonYr} t/yr</span>
                 <input
                   type="range"
                   min={0}
@@ -264,7 +264,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               </label>
 
               <label className="block font-bold">
-                <span>Ambient CO2: {ambientCo2Ppm} ppm</span>
+                <span>Ambient CO<sub>2</sub>: {ambientCo2Ppm} ppm</span>
                 <input
                   type="range"
                   min={280}
@@ -302,11 +302,11 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               <div style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-border, #d8e2ee)" }} className="rounded-lg border p-2.5">
                 <div className="text-[10px] opacity-75">100-Yr Impact (GWP100)</div>
                 <div className="mt-0.5 text-sm font-extrabold">{forcing.totalGwp100Kt.toFixed(1)} kt</div>
-                <div className="text-[10px] opacity-75">CO2e avoided/yr</div>
+                <div className="text-[10px] opacity-75">CO<sub>2</sub>e avoided/yr</div>
               </div>
 
               <div style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-border, #d8e2ee)" }} className="rounded-lg border p-2.5">
-                <div className="text-[10px] opacity-75">Myhre ΔF (CO2)</div>
+                <div className="text-[10px] opacity-75">Myhre ΔF (CO<sub>2</sub>)</div>
                 <div className="mt-0.5 text-sm font-extrabold">+{forcing.deltaFCo2.toFixed(2)} W/m²</div>
                 <div className="text-[10px] opacity-75">Eq: +{forcing.eqWarmingC.toFixed(2)} °C</div>
               </div>
@@ -316,8 +316,8 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
               style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-border, #d8e2ee)" }}
               className="mt-2.5 rounded-lg border p-2.5 font-mono text-[10px] leading-relaxed opacity-90"
             >
-              <div>• Soot (Shortwave Absorber): CnHm + O2 → αCO2 + βCO + γC(BC) + H2O</div>
-              <div>• Ozone Smog Photolysis: NO2 + hν (λ &lt; 420 nm) → NO + O(³P); O(³P) + O2 + M → O3 + M</div>
+              <div>• Soot (Shortwave Absorber): CnHm + O2 → αCO<sub>2</sub> + βCO + γC(BC) + H2O</div>
+              <div>• Ozone Smog Photolysis: NO<sub>2</sub> + hν (λ &lt; 420 nm) → NO + O(³P); O(³P) + O2 + M → O3 + M</div>
               <div>• Anaerobic Methanogenesis: C6H12O6 → 3CO2 + 3CH4 (GWP20 ≈ 82.5; diverted aerobically via BSF)</div>
             </div>
           </div>
@@ -329,7 +329,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
           >
             <div>
               <div style={{ color: "var(--ciq-accent, #0f766e)" }} className="text-[11px] font-extrabold uppercase">
-                2. Coastal Aerosol Physics: Optical PM2.5 Hygroscopic Drift Calibration
+                2. Coastal Aerosol Physics: Optical PM<sub>2.5</sub> Hygroscopic Drift Calibration
               </div>
               <p style={{ color: "var(--ciq-muted, #475569)" }} className="mt-1 text-xs leading-relaxed">
                 In humid coastal cities (75%–90% RH), hygroscopic aerosol water uptake swells fine soot and biases
@@ -338,7 +338,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
 
               <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <label className="block font-bold">
-                  <span>Raw Optical PM2.5: {rawPm25} µg/m³</span>
+                  <span>Raw Optical PM<sub>2.5</sub>: {rawPm25} µg/m³</span>
                   <input
                     type="range"
                     min={5}
@@ -394,7 +394,7 @@ print(f"Raw PM2.5={${rawPm25}} ug/m3 at RH={${rhPct}}% -> Calibrated={correct_pm
             <div>
               <div className="mt-3.5 grid grid-cols-3 gap-2 font-mono text-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <div style={{ background: "var(--ciq-surface, #ffffff)", borderColor: "var(--ciq-accent, #0f766e)" }} className="rounded-lg border p-2.5">
-                  <div className="text-[10px] opacity-75">Calibrated PM2.5</div>
+                  <div className="text-[10px] opacity-75">Calibrated PM<sub>2.5</sub></div>
                   <div style={{ color: "var(--ciq-accent, #0f766e)" }} className="mt-0.5 text-sm font-extrabold">
                     {cal.calibratedPm25.toFixed(1)} µg/m³
                   </div>

@@ -279,7 +279,7 @@ export default function FeaturesComplianceHub() {
             <span className="ciq-chip"><span className="ciq-chip-star">★</span> EU CBAM 2026</span>
             <span className="ciq-chip"><span className="ciq-chip-star">★</span> GDPR &amp; DPP</span>
             <span className="ciq-chip"><span className="ciq-chip-star">★</span> BoG Act 987 Zero-PIN</span>
-            <span className="ciq-chip"><span className="ciq-chip-star">★</span> Ghana EPA EPS &amp; PM2.5</span>
+            <span className="ciq-chip"><span className="ciq-chip-star">★</span> Ghana EPA EPS &amp; PM<sub>2.5</sub></span>
             <span className="ciq-chip"><span className="ciq-chip-star">★</span> NIST ML-KEM-768</span>
           </div>
 

@@ -211,7 +211,7 @@ export default function MobilityGroundTruthView({
                   </span>
                 </div>
                 <div className="flex items-center gap-3 font-mono">
-                  <span className="font-black">{row.kg.toFixed(2)} kg CO2e</span>
+                  <span className="font-black">{row.kg.toFixed(2)} kg CO<sub>2</sub>e</span>
                   {row.savedVsSuv > 0 && (
                     <span className="rounded-lg bg-[#003399] px-2 py-0.5 text-[11px] font-bold text-[#FFCC00]">
                       -{row.savedVsSuv.toFixed(2)} kg {t.mvVsSuv}

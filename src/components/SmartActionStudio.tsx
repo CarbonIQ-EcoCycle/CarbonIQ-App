@@ -414,7 +414,7 @@ export default function SmartActionStudio() {
                           </svg>
 
                           <div className="ciq-sas-snap-meta ciq-sas-num">
-                            <span>PM2.5 {shownPm} ug/m3</span>
+                            <span>PM<sub>2.5</sub> {shownPm} ug/m3</span>
                             <span>Idle {Math.round(snap.idleRatio * 100)}%</span>
                             <span>RH {snap.humidityPct}%</span>
                           </div>

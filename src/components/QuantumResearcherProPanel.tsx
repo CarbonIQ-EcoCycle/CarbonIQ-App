@@ -450,7 +450,7 @@ export default function QuantumResearcherProPanel() {
               $29 / mo · €27 · ₵450
             </div>
             <div style={{ color: "var(--ciq-muted, #475569)" }} className="text-[11px]">
-              SLCP/VPP/CH4 QUBO exports · 10k-node climate scripts · LaTeX tables
+              SLCP/VPP/CH<sub>4</sub> QUBO exports · 10k-node climate scripts · LaTeX tables
             </div>
           </div>
         </div>

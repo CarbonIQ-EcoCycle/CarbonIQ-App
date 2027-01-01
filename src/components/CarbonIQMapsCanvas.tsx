@@ -1414,7 +1414,7 @@ export default function CarbonIQMapsCanvas() {
                 {agreementPct !== null ? `${agreementPct}% Agreement` : "Syncing"}
               </div>
               <p className="mt-1 font-mono text-[11px] opacity-85">
-                PM2.5: {climate.pm25 !== null ? `${climate.pm25.toFixed(1)} µg/m³` : "—"} · CO2:{" "}
+                PM<sub>2.5</sub>: {climate.pm25 !== null ? `${climate.pm25.toFixed(1)} µg/m³` : "—"} · CO<sub>2</sub>:{" "}
                 {climate.co2Ppm !== null ? `${climate.co2Ppm.toFixed(0)} ppm` : "—"} · RH:{" "}
                 {climate.rhPct !== null ? `${climate.rhPct.toFixed(0)}%` : "—"}
               </p>

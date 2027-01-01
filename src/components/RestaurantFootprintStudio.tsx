@@ -106,7 +106,7 @@ export default function RestaurantFootprintStudio() {
           </p>
         </div>
         <span className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">
-          Sea Freight Default &middot; Hover grades for g CO2e
+          Sea Freight Default &middot; Hover grades for g CO<sub>2</sub>e
         </span>
       </div>
 
@@ -295,7 +295,7 @@ export default function RestaurantFootprintStudio() {
                   role="tooltip"
                   className="pointer-events-none hidden sm:block absolute right-0 bottom-full z-50 mb-2 whitespace-nowrap rounded-lg bg-[#0A0C10] px-2.5 py-1 font-mono text-[11px] font-medium text-white opacity-0 shadow-lg ring-1 ring-white/20 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
-                  Saves {wholesale.netSavedKgCo2} kg CO2e
+                  Saves {wholesale.netSavedKgCo2} kg CO<sub>2</sub>e
                 </span>
               </div>
             </div>
@@ -437,7 +437,7 @@ export default function RestaurantFootprintStudio() {
                 role="tooltip"
                 className="pointer-events-none hidden sm:block absolute right-0 bottom-full z-50 mb-2 whitespace-nowrap rounded-lg bg-[#0A0C10] px-2.5 py-1 font-mono text-[11px] font-medium text-amber-300 opacity-0 shadow-lg ring-1 ring-white/20 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
               >
-                {individual.annualKgCo2} kg CO2e/yr (saves {individual.annualSavedKgCo2} kg/yr)
+                {individual.annualKgCo2} kg CO<sub>2</sub>e/yr (saves {individual.annualSavedKgCo2} kg/yr)
               </span>
             </div>
           </div>
@@ -450,7 +450,7 @@ export default function RestaurantFootprintStudio() {
         className="mt-4 rounded-2xl border border-stone-700/70 bg-stone-900/90 p-4 text-xs text-stone-300"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-white">
-          <span>Numbers &amp; Sources (Exact g/kg CO2e, IPCC / WHO / DESNZ 2025)</span>
+          <span>Numbers &amp; Sources (Exact g/kg CO<sub>2</sub>e, IPCC / WHO / DESNZ 2025)</span>
           <span className="rounded-full border border-emerald-500/40 bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300">
             Expand audit view
           </span>
@@ -461,20 +461,20 @@ export default function RestaurantFootprintStudio() {
           <div className="grid gap-2.5 sm:grid-cols-2 font-mono text-[11px] tabular-nums">
             <div className="rounded-xl border border-stone-800 bg-stone-950/70 p-3 space-y-1">
               <p className="font-sans font-semibold text-amber-300">Exact Per-Meal Numbers</p>
-              <p>Total: <strong className="text-white">{individual.totalMealGramsCo2.toLocaleString("en-US")} g CO2e / meal</strong> (Grade {mealGrade.grade})</p>
+              <p>Total: <strong className="text-white">{individual.totalMealGramsCo2.toLocaleString("en-US")} g CO<sub>2</sub>e / meal</strong> (Grade {mealGrade.grade})</p>
               <p className="text-stone-400">
                 Pack: {individual.packagingGramsCo2} g &middot; Freight: {individual.freightGramsCo2} g &middot; Fuel: {individual.fuelGramsCo2} g
               </p>
               <p className="text-stone-400">
-                Annual ({mealsPerWeek}x/wk): {individual.annualKgCo2} kg CO2e/yr (saves {individual.annualSavedKgCo2} kg/yr)
+                Annual ({mealsPerWeek}x/wk): {individual.annualKgCo2} kg CO<sub>2</sub>e/yr (saves {individual.annualSavedKgCo2} kg/yr)
               </p>
             </div>
             <div className="rounded-xl border border-stone-800 bg-stone-950/70 p-3 space-y-1">
               <p className="font-sans font-semibold text-amber-300">Exact Wholesale Order Numbers</p>
-              <p>Current rubber + freight: <strong className="text-white">{wholesale.totalCurrentKgCo2} kg CO2e</strong> ({wholesale.importFreightKgCo2} kg freight)</p>
-              <p>Local swap + haul: <strong className="text-white">{wholesale.totalLocalSwapKgCo2} kg CO2e</strong> ({wholesale.localFreightKgCo2} kg haul)</p>
+              <p>Current rubber + freight: <strong className="text-white">{wholesale.totalCurrentKgCo2} kg CO<sub>2</sub>e</strong> ({wholesale.importFreightKgCo2} kg freight)</p>
+              <p>Local swap + haul: <strong className="text-white">{wholesale.totalLocalSwapKgCo2} kg CO<sub>2</sub>e</strong> ({wholesale.localFreightKgCo2} kg haul)</p>
               <p className="text-emerald-300">
-                Net cut: -{wholesale.netSavedKgCo2} kg CO2e ({wholesale.pctReduction}% reduction)
+                Net cut: -{wholesale.netSavedKgCo2} kg CO<sub>2</sub>e ({wholesale.pctReduction}% reduction)
               </p>
             </div>
           </div>

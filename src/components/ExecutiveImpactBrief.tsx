@@ -401,7 +401,7 @@ export default function ExecutiveImpactBrief() {
 
           <div className="rounded-xl border border-[#C5D5EC] bg-[#F6F9FE] p-4 dark:border-[#24437A] dark:bg-[#0F1F3D]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#475A78] dark:text-[#9EB6D4]">
-              Metal Embedded CO2e Delta
+              Metal Embedded CO<sub>2</sub>e Delta
             </div>
             <div className="mt-1 text-lg font-extrabold text-[#0B1B36] dark:text-white">
               {metrics.metalCo2AvoidedTonnes.toFixed(1)} tCO2e
